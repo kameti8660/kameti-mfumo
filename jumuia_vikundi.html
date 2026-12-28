@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+<style>
+/* =====================================================
+   KKKT KAMETI — JUMUIA & VITENGO
+   PROFESSIONAL UI DESIGN
+===================================================== */
+
+:root {
+    --j-primary: #073b72;
+    --j-primary-dark: #003366;
+    --j-primary-light: #eaf2fb;
+    --j-accent: #bd6900;
+    --j-bg: #f4f7fb;
+    --j-white: #ffffff;
+    --j-text: #263445;
+    --j-muted: #718096;
+    --j-border: #e2e8f0;
+    --j-success: #198754;
+    --j-danger: #dc3545;
+    --j-radius: 12px;
+    --j-shadow: 0 4px 18px rgba(15, 40, 70, .06);
+}
+
+/* =====================================================
+   1. GENERAL
+===================================================== */
+
+.jumuia-body-wrapper,
+.jumuia-body-wrapper * {
+    box-sizing: border-box;
+}
+
+.jumuia-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* =====================================================
+   2. MAIN CONTENT
+===================================================== */
+
+main.content-area {
+    min-width: 0;
+    height: calc(100vh - 110px);
+    padding: 30px;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: var(--j-bg);
+    border-radius: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #aabbd0 #edf1f6;
+}
+
+main.content-area::-webkit-scrollbar {
+    width: 7px;
+}
+
+main.content-area::-webkit-scrollbar-track {
+    background: #edf1f6;
+}
+
+main.content-area::-webkit-scrollbar-thumb {
+    background: #aabbd0;
+    border-radius: 20px;
+}
+
+main.content-area::-webkit-scrollbar-thumb:hover {
+    background: var(--j-primary);
+}
+
+.content-area .jumuia-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+/* =====================================================
+   3. PAGE HEADER
+===================================================== */
+
+.content-area .dash-header {
+    padding: 22px 15px;
+    margin-bottom: 25px;
+    text-align: center;
+    background: var(--j-white);
+    border: 1px solid var(--j-border);
+    border-radius: 14px;
+    box-shadow: var(--j-shadow);
+}
+
+.content-area .dash-header h2 {
+    margin-bottom: 8px;
+    color: var(--j-primary);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.content-area .dash-header h3 {
+    color: var(--j-muted);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+/* =====================================================
+   4. NAVIGATION TABS
+===================================================== */
+
+.content-area .jumuia-navigation-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.content-area .jumuia-tab-btn {
+    min-width: 115px;
+    padding: 11px 20px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    background: #fff;
+    color: #52657a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.content-area .jumuia-tab-btn:hover {
+    background: var(--j-primary-light);
+    border-color: #b7cbe3;
+    color: var(--j-primary);
+}
+
+.content-area .jumuia-tab-btn.jumuia-active {
+    background: var(--j-primary);
+    color: #fff;
+    border-color: var(--j-primary);
+    box-shadow: 0 4px 10px rgba(7, 59, 114, .18);
+}
+
+/* =====================================================
+   5. MAIN GRID
+===================================================== */
+
+.content-area .jumuia-layout-grid > div {
+    display: grid;
+    grid-template-columns: minmax(270px, .85fr) minmax(0, 1.15fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.content-area .jumuia-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 23px;
+    background: #fff;
+    border: 1px solid var(--j-border);
+    border-radius: 14px;
+    box-shadow: var(--j-shadow);
+}
+
+.content-area .jumuia-card h3 {
+    margin: 0 0 22px;
+    padding-bottom: 13px;
+    color: var(--j-primary);
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--j-border);
+}
+
+.content-area .jumuia-card:nth-child(2) h3 {
+    text-align: left;
+}
+
+/* =====================================================
+   6. FORM ELEMENTS
+===================================================== */
+
+.content-area .jumuia-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    margin-bottom: 19px;
+}
+
+.content-area .jumuia-form-group label {
+    display: block;
+    color: #344b63;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.content-area .jumuia-form-group input,
+.content-area .jumuia-form-group select,
+.content-area .jumuia-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #263445;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+
+.content-area .jumuia-form-group input::placeholder {
+    color: #a0acb9;
+    font-weight: 400;
+}
+
+.content-area .jumuia-form-group input:focus,
+.content-area .jumuia-form-group select:focus,
+.content-area .jumuia-form-group textarea:focus {
+    border-color: #2876c7;
+    box-shadow: 0 0 0 3px rgba(40, 118, 199, .11);
+}
+
+.content-area .jumuia-form-group select {
+    cursor: pointer;
+}
+
+/* Select pamoja na button */
+
+.content-area .jumuia-select-with-btn-container,
+.content-area .jumuia-input-with-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+}
+
+.content-area .jumuia-select-with-btn-container select,
+.content-area .jumuia-input-with-btn select,
+.content-area .jumuia-input-with-btn input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =====================================================
+   7. BUTTONS
+===================================================== */
+
+.content-area .jumuia-btn-trigger-modal,
+.content-area .jumuia-btn-inline {
+    min-height: 40px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--j-primary-light);
+    color: var(--j-primary);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.content-area .jumuia-btn-trigger-modal:hover,
+.content-area .jumuia-btn-inline:hover {
+    background: #d6e6f8;
+}
+
+.content-area .jumuia-card form > .jumuia-btn {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    min-height: 45px;
+    margin: 25px auto 0;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--j-accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.content-area .jumuia-card form > .jumuia-btn:hover {
+    background: #995400;
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+   8. SEARCH RESULTS & SELECTED MEMBER
+===================================================== */
+
+.content-area .jumuia-search-results {
+    width: 100%;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.content-area .jumuia-selected-muumini-badge {
+    margin-top: 5px;
+}
+
+/* =====================================================
+   9. TABLES
+===================================================== */
+
+.content-area .jumuia-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--j-border);
+    border-radius: 10px;
+}
+
+.content-area .jumuia-card table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 12px;
+}
+
+.content-area .jumuia-card thead th {
+    padding: 14px 12px;
+    background: #edf3fa;
+    color: var(--j-primary);
+    border-bottom: 1px solid #dce5ef;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.content-area .jumuia-card tbody td {
+    padding: 13px 12px;
+    color: #46576a;
+    border-bottom: 1px solid #edf0f4;
+    vertical-align: middle;
+}
+
+.content-area .jumuia-card tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.content-area .jumuia-card tbody tr:hover {
+    background: #f7faff;
+}
+
+.content-area .jumuia-card table button {
+    padding: 7px 11px;
+    border: 1px solid #d5dfeb;
+    border-radius: 7px;
+    background: #edf3fa;
+    color: var(--j-primary);
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.content-area .jumuia-card table button:hover {
+    background: var(--j-primary);
+    color: #fff;
+}
+
+/* =====================================================
+   10. MODAL OVERLAY
+===================================================== */
+
+.jumuia-modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 20px;
+    background: rgba(10, 24, 42, .65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* =====================================================
+   11. MODAL CONTENT
+===================================================== */
+
+.jumuia-modal-content {
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+    max-width: 680px !important;
+    max-height: 90vh !important;
+    margin: auto;
+    overflow: hidden;
+    background: #fff !important;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .22);
+    animation: jumuiaModalIn .25s ease;
+}
+
+@keyframes jumuiaModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal header */
+
+.jumuia-modal-header {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 24px;
+    background: var(--j-primary);
+    color: #fff;
+}
+
+.jumuia-modal-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+/* Close button */
+
+.jumuia-modal-close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.jumuia-modal-close:hover {
+    background: rgba(255,255,255,.25);
+    transform: rotate(90deg);
+}
+
+/* =====================================================
+   12. MODAL BODY
+===================================================== */
+
+.jumuia-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px !important;
+    min-height: 0;
+    padding: 24px !important;
+    overflow-y: auto !important;
+    background: #f8fafc;
+}
+
+.jumuia-modal-body .jumuia-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.jumuia-modal-body .jumuia-form-group label {
+    color: #344b63;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.jumuia-modal-body input,
+.jumuia-modal-body select,
+.jumuia-modal-body textarea {
+    width: 100%;
+    min-height: 43px !important;
+    padding: 10px 13px !important;
+    border: 1px solid #d5deea !important;
+    border-radius: 8px !important;
+    outline: none;
+    background: #fff;
+    color: #263445;
+    font-size: 13px !important;
+    transition: .2s ease;
+}
+
+.jumuia-modal-body input:focus,
+.jumuia-modal-body select:focus,
+.jumuia-modal-body textarea:focus {
+    border-color: #2876c7 !important;
+    box-shadow: 0 0 0 3px rgba(40, 118, 199, .11);
+}
+
+/* Custom category box */
+
+#registerAinaCustomBox {
+    padding: 16px !important;
+    background: #edf4fc !important;
+    border: 1px dashed #a8bfdc !important;
+    border-radius: 10px !important;
+}
+
+#registerAinaCustomBox label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+.jumuia-modal-body .jumuia-input-with-btn button {
+    min-height: 42px;
+}
+
+/* =====================================================
+   13. MODAL INFORMATION SECTIONS
+===================================================== */
+
+.jumuia-modal-section {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--j-border);
+    border-radius: 12px;
+    box-shadow: var(--j-shadow);
+}
+
+.jumuia-modal-section h4 {
+    margin-bottom: 17px;
+    padding-bottom: 12px;
+    color: var(--j-primary);
+    border-bottom: 1px solid var(--j-border);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+/* =====================================================
+   14. FINANCIAL SUMMARY CARDS
+===================================================== */
+
+.sadaka-summary-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.sadaka-card {
+    min-width: 0;
+    padding: 19px;
+    background: #edf4fc;
+    border: 1px solid #dce8f5;
+    border-radius: 11px;
+}
+
+.sadaka-card-title {
+    margin-bottom: 10px;
+    color: #64778d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sadaka-card-amount {
+    color: var(--j-primary);
+    font-size: 23px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.sadaka-card.type-card {
+    background: #f8fafc;
+    border-color: var(--j-border);
+}
+
+#sadakaByTypeList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #46576a;
+    font-size: 13px;
+}
+
+/* =====================================================
+   15. MODAL TABLES
+===================================================== */
+
+.jumuia-modal-body .jumuia-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--j-border);
+    border-radius: 9px;
+}
+
+.jumuia-modal-body table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 12px;
+}
+
+.jumuia-modal-body thead th {
+    padding: 13px 11px;
+    background: #edf3fa;
+    color: var(--j-primary);
+    font-weight: 750;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.jumuia-modal-body tbody td {
+    padding: 12px 11px;
+    color: #46576a;
+    border-top: 1px solid #edf0f4;
+}
+
+.jumuia-modal-body tbody tr:hover {
+    background: #f7faff;
+}
+
+/* =====================================================
+   16. MODAL FOOTER
+===================================================== */
+
+.jumuia-modal-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    background: #fff;
+    border-top: 1px solid var(--j-border);
+}
+
+.jumuia-modal-footer button {
+    min-height: 39px;
+    width: auto;
+    padding: 9px 17px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.jumuia-modal-footer .jumuia-btn {
+    background: var(--j-primary);
+    color: #fff;
+}
+
+.jumuia-modal-footer .jumuia-btn:hover {
+    background: #052d56;
+}
+
+.jumuia-modal-footer .jumuia-btn-del {
+    background: #fff0f0;
+    color: var(--j-danger);
+    border: 1px solid #f3cccc;
+}
+
+.jumuia-modal-footer .jumuia-btn-del:hover {
+    background: var(--j-danger);
+    color: #fff;
+}
+
+/* =====================================================
+   17. INFORMATION MODAL — WIDE VERSION
+===================================================== */
+
+#vitengoInfoModal .jumuia-modal-content {
+    width: 100% !important;
+    max-width: 1050px !important;
+    max-height: 92vh !important;
+}
+
+/* =====================================================
+   18. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 950px) {
+
+    main.content-area {
+        padding: 22px;
+    }
+
+    .content-area .jumuia-layout-grid > div {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .content-area .jumuia-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    main.content-area {
+        height: calc(100vh - 100px);
+        padding: 14px;
+    }
+
+    .content-area .dash-header {
+        padding: 17px 12px;
+    }
+
+    .content-area .dash-header h2 {
+        font-size: 17px;
+    }
+
+    .content-area .dash-header h3 {
+        font-size: 12px;
+    }
+
+    .content-area .jumuia-tab-btn {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+
+    .content-area .jumuia-card {
+        padding: 16px;
+    }
+
+    .content-area .jumuia-card h3 {
+        font-size: 15px;
+    }
+
+    .content-area .jumuia-select-with-btn-container,
+    .content-area .jumuia-input-with-btn {
+        flex-wrap: wrap;
+    }
+
+    .sadaka-summary-box {
+        grid-template-columns: 1fr;
+    }
+
+    .jumuia-modal-overlay {
+        padding: 10px;
+    }
+
+    .jumuia-modal-content,
+    #vitengoInfoModal .jumuia-modal-content {
+        width: 100% !important;
+        max-height: 95vh !important;
+        border-radius: 12px;
+    }
+
+    .jumuia-modal-header {
+        padding: 15px 17px;
+    }
+
+    .jumuia-modal-header h3 {
+        font-size: 15px;
+    }
+
+    .jumuia-modal-body {
+        padding: 15px !important;
+        gap: 14px !important;
+    }
+
+    .jumuia-modal-section {
+        padding: 14px;
+    }
+
+    .jumuia-modal-footer {
+        padding: 13px 15px;
+    }
+
+    .sadaka-card-amount {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .content-area .jumuia-navigation-tabs {
+        gap: 5px;
+    }
+
+    .content-area .jumuia-tab-btn {
+        padding: 9px 5px;
+        font-size: 10px;
+    }
+
+    .jumuia-modal-footer {
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+    <script src="auth.js"></script>
+</head>
+<body>
+<script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+<nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item active">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+<div class="jumuia-container">
+    <div class="dash-header">
+        <h2>USIMAMIZI WA JUMUIA, VIKUNDI NA IDARA USH-KAMETI</h2>
+        <h3>KUSAJILI JUMUIA, VIKUNDI NA IDARA</h3>
+    </div>
+
+    <div class="jumuia-navigation-tabs">
+        <button class="jumuia-tab-btn jumuia-active" id="btnTabJumuia" onclick="switchTab('Jumuia')">JUMUIA</button>
+        <button class="jumuia-tab-btn" id="btnTabKikundi" onclick="switchTab('Kikundi')">VIKUNDI</button>
+        <button class="jumuia-tab-btn" id="btnTabIdara" onclick="switchTab('Idara')">IDARA</button>
+    </div>
+
+    <div class="jumuia-layout-grid">
+        <div>
+            <!-- Form ya Mwingize Muumini -->
+            <div class="jumuia-card">
+                <h3 id="formTitleMember">Ingiza Muumini Kwenye Jumuia</h3>
+                <form id="vitengoAddMemberToGroupForm">
+                    <div class="jumuia-form-group">
+                        <label id="lblSelectGroup">Chagua Jumuia *</label>
+                        <div class="jumuia-select-with-btn-container">
+                            <select id="vitengoSelectGroup" required>
+                                <option value="">-- Chagua --</option>
+                            </select>
+                            <button type="button" class="jumuia-btn-trigger-modal" id="btnOpenCreateModal" onclick="openCreateModal()">+ Unda</button>
+                        </div>
+                    </div>
+
+                    <div class="jumuia-form-group">
+                        <label>Tafuta Muumini (Jina au Namba ya Kadi) *</label>
+                        <input type="text" id="vitengoMuuminiSearchInput" placeholder="Andika jina au namba ya kadi/bahasha..." autocomplete="off">
+                        <input type="hidden" id="vitengoSelectedMuuminiId" required>
+                        <div class="jumuia-search-results" id="vitengoSearchResults"></div>
+                        <div class="jumuia-selected-muumini-badge" id="vitengoSelectedMuuminiBadge"></div>
+                    </div>
+
+                    <div class="jumuia-form-group">
+                        <label>Cheo au Wajibu *</label>
+                        <select id="vitengoMemberRole" required>
+                            <option value="Mwanachama">Mwanachama Kawaida</option>
+                            <option value="Mwenyekiti">Mwenyekiti / Kiongozi</option>
+                            <option value="Makamu Mwenyekiti">Makamu Mwenyekiti</option>
+                            <option value="Katibu">Katibu</option>
+                            <option value="Katibu Msaidizi">Katibu Msaidizi</option>
+                            <option value="Mweka Hazina">Mweka Hazina</option>
+                            <option value="Mkurugenzi/Mkuu wa Idara">Mkurugenzi / Mkuu wa Idara</option>
+                            <option value="Mlezi">Mlezi</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="jumuia-btn jumuia-btn-success">+ Unganisha Muumini</button>
+                </form>
+            </div>
+
+            <!-- Meza ya Orodha -->
+            <div class="jumuia-card">
+                <h3 id="tableTitleEntities">Orodha ya Jumuia Zilizosajiliwa</h3>
+                <div class="jumuia-table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jina</th>
+                                <th>Aina</th>
+                                <th id="thMeetingCol">Siku na Saa za Mkutano</th>
+                                <th>Vitendo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vitengoGroupsTableBody">
+                            <tr><td colspan="4" style="text-align:center; color:#888;">Hakuna taarifa.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL YA UNDA JUMUIA / KIKUNDI / IDARA MPYA -->
+<div class="jumuia-modal-overlay" id="vitengoCreateModal">
+    <div class="jumuia-modal-content">
+        <div class="jumuia-modal-header">
+            <h3 id="formTitleCreate">Unda Jumuia Mpya</h3>
+            <button class="jumuia-modal-close" onclick="closeCreateModal()">&times;</button>
+        </div>
+        <div class="jumuia-modal-body">
+            <div id="registerAinaCustomBox" style="display: none; background: #eef2f7; padding: 12px; border-radius: 6px; border: 1px dashed var(--jumuia-primary-light);">
+                <label id="lblRegisterAinaTitle" style="font-size: 0.78rem; color: var(--jumuia-primary-color);">Weka Aina Mpya:</label>
+                <div class="jumuia-input-with-btn" style="margin-top: 5px;">
+                    <input type="text" id="vitengoNewAinaCustomInput" placeholder="k.m. Jumuia ya Kanda">
+                    <button type="button" class="jumuia-btn-success" style="padding: 0 12px; border-radius: 6px; border:none; color:white; font-weight:bold; cursor:pointer;" onclick="hifadhiAinaMpyaCustom()">Save</button>
+                </div>
+            </div>
+
+            <form id="vitengoCreateGroupForm">
+                <div class="jumuia-form-group" id="groupNameContainer">
+                    <label id="lblGroupName">Jina la Jumuia *</label>
+                    <div id="dynamicNameInputWrapper">
+                        <input type="text" id="vitengoGroupName" placeholder="k.m. Jumuia ya Mt. Yohana" required>
+                    </div>
+                </div>
+                
+                <div class="jumuia-form-group">
+                    <label id="lblGroupType">Aina ya Jumuia *</label>
+                    <div class="jumuia-input-with-btn">
+                        <select id="vitengoGroupTypeSelect" required></select>
+                        <button type="button" class="jumuia-btn-inline" onclick="toggleAinaCustomInputForm()">+ Weka Mpya</button>
+                    </div>
+                </div>
+
+                <div class="jumuia-form-group" id="meetingInputContainer"></div>
+
+                <button type="submit" class="jumuia-btn" id="btnSaveEntity">+ Hifadhi Jumuia</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL YA ONA TAARIFA -->
+<div class="jumuia-modal-overlay" id="vitengoInfoModal">
+    <div class="jumuia-modal-content">
+        <div class="jumuia-modal-header">
+            <h3 id="vitengoModalTitle">Taarifa</h3>
+            <button class="jumuia-modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="jumuia-modal-body">
+            <div class="jumuia-modal-section" id="vitengoModalGeneralInfo"></div>
+
+            <!-- SEHEMU MPYA YA SADAKA NA MICHANGO -->
+            <div class="jumuia-modal-section">
+                <h4>💰 Taarifa za Sadaka na Michango ya Jumuia</h4>
+                
+                <!-- Kadi za Muhtasari wa Fedha -->
+                <div class="sadaka-summary-box">
+                    <div class="sadaka-card">
+                        <div class="sadaka-card-title">Jumla Kuu ya Sadaka Zote</div>
+                        <div class="sadaka-card-amount" id="totalSadakaKamili">0 TZS</div>
+                    </div>
+                    <div class="sadaka-card type-card">
+                        <div class="sadaka-card-title">Uchanganuzi wa Aina za Sadaka</div>
+                        <div id="sadakaByTypeList">
+                            <span style="font-size: 0.85rem; color: #888;">Hakuna taarifa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jedwali la Mchanganuo wa Sadaka -->
+                <div class="jumuia-table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tarehe</th>
+                                <th>Aina ya Sadaka / Mchango</th>
+                                <th>Kiasi Kilichowasilishwa (TZS)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vitengoModalSadakaTableBody">
+                            <tr><td colspan="3" style="text-align:center; color:#888;">Hakuna taarifa za sadaka.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="jumuia-modal-section">
+                <h4>👥 Orodha ya Waumini Waliosajiliwa</h4>
+                <div class="jumuia-table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jina la Muumini</th>
+                                <th>Cheo</th>
+                                <th>Simu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vitengoModalMembersTableBody">
+                            <tr><td colspan="4" style="text-align:center; color:#888;">Hakuna waumini waliosajiliwa.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="jumuia-modal-footer">
+            <button class="jumuia-btn-del" id="vitengoModalDeleteBtn">Futa Hii</button>
+            <button class="jumuia-btn" style="width: auto; background-color: #6c757d;" onclick="closeModal()">Funga</button>
+        </div>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+    <script>
+let jumuiaCurrentTab = "Jumuia";
+let jumuiaCurrentActiveGroupId = null;
+
+let jumuiaTypesList = JSON.parse(localStorage.getItem("kkkt_jumuia_types")) || ["Jumuia ya Kawaida", "Jumuia ya Kanda"];
+let kikundiTypesList = JSON.parse(localStorage.getItem("kkkt_kikundi_types")) || ["Kwaya", "Vijana", "Wanawake", "Wanaume"];
+let idaraTypesList = JSON.parse(localStorage.getItem("kkkt_idara_types")) || ["Idara ya Uinjilisti", "Idara ya Fedha", "Idara ya Watoto"];
+
+const jumuiaDaysOfWeek = ["Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi", "Jumapili"];
+
+document.addEventListener("DOMContentLoaded", function () {
+    const vitengoCreateGroupForm = document.getElementById("vitengoCreateGroupForm");
+    const vitengoAddMemberToGroupForm = document.getElementById("vitengoAddMemberToGroupForm");
+    const vitengoSelectGroup = document.getElementById("vitengoSelectGroup");
+    const vitengoMuuminiSearchInput = document.getElementById("vitengoMuuminiSearchInput");
+    const vitengoSelectedMuuminiId = document.getElementById("vitengoSelectedMuuminiId");
+    const vitengoSearchResults = document.getElementById("vitengoSearchResults");
+    const vitengoSelectedMuuminiBadge = document.getElementById("vitengoSelectedMuuminiBadge");
+
+    let jumuiaWasharika = [];
+
+
+let jumuiaGroups = [];
+
+async function jumuiaLoadGroups() {
+    try {
+        const response = await fetch(
+            `https://kms-api-f5rm.onrender.com/api/groups?category=${encodeURIComponent(jumuiaCurrentTab)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Imeshindikana kupata makundi.");
+        }
+
+        const data = await response.json();
+
+        jumuiaGroups = data.groups || [];
+
+        console.log("Makundi kutoka MongoDB:", jumuiaGroups);
+
+    } catch (error) {
+        console.error("Hitilafu ya kupakua makundi:", error);
+        alert("Imeshindikana kupata makundi kutoka kwenye Database.");
+        jumuiaGroups = [];
+    }
+}
+
+
+    async function jumuiaLoadWasharika() {
+    try {
+        const response = await fetch("https://kms-api-f5rm.onrender.com/api/members");
+
+        if (!response.ok) {
+            throw new Error("Imeshindwa kupata taarifa za waumini.");
+        }
+
+        const data = await response.json();
+
+        jumuiaWasharika = Array.isArray(data)
+            ? data
+            : (data.members || []);
+
+        console.log("Waumini waliopatikana MongoDB:", jumuiaWasharika);
+
+    } catch (error) {
+        console.error("Hitilafu ya kupata waumini:", error);
+        alert("Imeshindikana kupata taarifa za waumini.");
+    }
+}
+
+    function jumuiaGetEntitiesKey() {
+        if (jumuiaCurrentTab === "Jumuia") return "kkkt_jumuia";
+        if (jumuiaCurrentTab === "Kikundi") return "kkkt_vikundi";
+        return "kkkt_idara";
+    }
+
+    function jumuiaGetMembersKey() {
+        if (jumuiaCurrentTab === "Jumuia") return "kkkt_jumuia_members";
+        if (jumuiaCurrentTab === "Kikundi") return "kkkt_vikundi_members";
+        return "kkkt_idara_members";
+    }
+
+    function jumuiaGetStorageData(key) {
+        return JSON.parse(localStorage.getItem(key)) || [];
+    }
+
+    function jumuiaSetStorageData(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    window.openCreateModal = function() {
+        document.getElementById("vitengoCreateModal").style.display = "flex";
+    };
+
+    window.closeCreateModal = function() {
+        document.getElementById("vitengoCreateModal").style.display = "none";
+    };
+
+    window.closeModal = function() {
+        document.getElementById("vitengoInfoModal").style.display = "none";
+    };
+
+    window.switchTab = async function(tabName) {
+        jumuiaCurrentTab = tabName;
+        
+        document.getElementById("btnTabJumuia").classList.toggle("jumuia-active", tabName === 'Jumuia');
+        document.getElementById("btnTabKikundi").classList.toggle("jumuia-active", tabName === 'Kikundi');
+        document.getElementById("btnTabIdara").classList.toggle("jumuia-active", tabName === 'Idara');
+
+        const registerAinaCustomBox = document.getElementById("registerAinaCustomBox");
+        registerAinaCustomBox.style.display = "none";
+
+        document.getElementById("lblRegisterAinaTitle").innerText = `Weka Aina Mpya ya ${tabName}:`;
+        document.getElementById("vitengoNewAinaCustomInput").placeholder = tabName === 'Jumuia' ? "k.m. Jumuia ya Kanda" : (tabName === 'Kikundi' ? "k.m. Kwaya ya Uinjilisti" : "k.m. Idara ya Utawala");
+
+        const inputName = document.getElementById("vitengoGroupName");
+        if(inputName) {
+            inputName.placeholder = tabName === 'Jumuia' ? 'k.m. Jumuia ya Mt. Yohana' : (tabName === 'Kikundi' ? 'k.m. Kwaya Kuu' : 'k.m. Idara ya Vijana');
+        }
+
+        const meetingContainer = document.getElementById("meetingInputContainer");
+        let daysHtml = `<label>Chagua Siku za Kukutana na Muda *</label>
+                        <div class="jumuia-schedule-days-container">`;
+        jumuiaDaysOfWeek.forEach((day, index) => {
+            daysHtml += `
+                <div class="jumuia-day-row">
+                    <label class="jumuia-day-checkbox-label">
+                        <input type="checkbox" id="vitengoDayChk_${index}" value="${day}" onchange="toggleDayTimeInput(${index})"> ${day}
+                    </label>
+                    <input type="time" id="vitengoDayTime_${index}" class="jumuia-day-time-input" disabled>
+                </div>
+            `;
+        });
+        daysHtml += `</div>`;
+        meetingContainer.innerHTML = daysHtml;
+
+        document.getElementById("formTitleCreate").innerText = `Unda ${tabName} Mpya`;
+        document.getElementById("btnOpenCreateModal").innerText = `+ Unda`;
+        document.getElementById("lblGroupName").innerText = `Jina la ${tabName} *`;
+        document.getElementById("lblGroupType").innerText = `Aina ya ${tabName} *`;
+        document.getElementById("btnSaveEntity").innerText = `+ Hifadhi ${tabName}`;
+        
+        document.getElementById("formTitleMember").innerText = `Ingiza Muumini Kwenye ${tabName}`;
+        document.getElementById("lblSelectGroup").innerText = `Chagua ${tabName} *`;
+
+        document.getElementById("tableTitleEntities").innerText = `Orodha ya ${tabName === 'Jumuia' ? 'Jumuia' : (tabName === 'Kikundi' ? 'Vikundi' : 'Idara')} Zilizosajiliwa`;
+
+        jumuiaPopulateTypesDropdown();
+
+await jumuiaLoadGroups();
+
+jumuiaPopulateGroupsDropdown();
+jumuiaRenderGroupsTable();
+    };
+
+    window.toggleDayTimeInput = function(index) {
+        const chk = document.getElementById(`vitengoDayChk_${index}`);
+        const timeInput = document.getElementById(`vitengoDayTime_${index}`);
+        if (chk.checked) {
+            timeInput.disabled = false;
+            timeInput.focus();
+        } else {
+            timeInput.disabled = true;
+            timeInput.value = "";
+        }
+    };
+
+    window.toggleAinaCustomInputForm = function() {
+        const box = document.getElementById("registerAinaCustomBox");
+        if (box.style.display === "none") {
+            box.style.display = "block";
+            document.getElementById("vitengoNewAinaCustomInput").focus();
+        } else {
+            box.style.display = "none";
+        }
+    };
+
+    window.hifadhiAinaMpyaCustom = function() {
+        const inputVal = document.getElementById("vitengoNewAinaCustomInput").value.trim();
+        if (!inputVal) {
+            alert("Tafadhali andika jina la aina mpya kwanza!");
+            return;
+        }
+
+        if (jumuiaCurrentTab === "Jumuia") {
+            jumuiaTypesList = JSON.parse(localStorage.getItem("kkkt_jumuia_types")) || jumuiaTypesList;
+            if (!jumuiaTypesList.includes(inputVal)) jumuiaTypesList.push(inputVal);
+            localStorage.setItem("kkkt_jumuia_types", JSON.stringify(jumuiaTypesList));
+        } else if (jumuiaCurrentTab === "Kikundi") {
+            kikundiTypesList = JSON.parse(localStorage.getItem("kkkt_kikundi_types")) || kikundiTypesList;
+            if (!kikundiTypesList.includes(inputVal)) kikundiTypesList.push(inputVal);
+            localStorage.setItem("kkkt_kikundi_types", JSON.stringify(kikundiTypesList));
+        } else {
+            idaraTypesList = JSON.parse(localStorage.getItem("kkkt_idara_types")) || idaraTypesList;
+            if (!idaraTypesList.includes(inputVal)) idaraTypesList.push(inputVal);
+            localStorage.setItem("kkkt_idara_types", JSON.stringify(idaraTypesList));
+        }
+
+        document.getElementById("vitengoNewAinaCustomInput").value = "";
+        document.getElementById("registerAinaCustomBox").style.display = "none";
+        jumuiaPopulateTypesDropdown();
+        document.getElementById("vitengoGroupTypeSelect").value = inputVal;
+        alert("Aina mpya imehifadhiwa!");
+    };
+
+    function jumuiaPopulateTypesDropdown() {
+        const select = document.getElementById("vitengoGroupTypeSelect");
+        select.innerHTML = '<option value="">-- Chagua Aina --</option>';
+        let list = [];
+        if (jumuiaCurrentTab === "Jumuia") list = JSON.parse(localStorage.getItem("kkkt_jumuia_types")) || jumuiaTypesList;
+        else if (jumuiaCurrentTab === "Kikundi") list = JSON.parse(localStorage.getItem("kkkt_kikundi_types")) || kikundiTypesList;
+        else list = JSON.parse(localStorage.getItem("kkkt_idara_types")) || idaraTypesList;
+
+        list.forEach(item => {
+            const opt = document.createElement("option");
+            opt.value = item;
+            opt.innerText = item;
+            select.appendChild(opt);
+        });
+    }
+
+    
+function jumuiaPopulateGroupsDropdown() {
+    vitengoSelectGroup.innerHTML = '<option value="">-- Chagua --</option>';
+
+    jumuiaGroups.forEach(item => {
+        const opt = document.createElement("option");
+
+        opt.value = item._id;
+        opt.innerText = item.name;
+
+        vitengoSelectGroup.appendChild(opt);
+    });
+}
+
+
+    
+function jumuiaRenderGroupsTable() {
+    const tbody = document.getElementById("vitengoGroupsTableBody");
+
+    tbody.innerHTML = "";
+
+    if (jumuiaGroups.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" style="text-align:center; color:#888;">
+                    Hakuna ${jumuiaCurrentTab} iliyosajiliwa bado.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    jumuiaGroups.forEach(item => {
+        const tr = document.createElement("tr");
+
+        const id = item._id;
+        const name = item.name || "";
+        const type = item.type || "N/A";
+        const meeting = item.meetingSchedule || "Haijawekwa";
+
+        tr.innerHTML = `
+            <td><strong>${name}</strong></td>
+            <td><span class="jumuia-badge">${type}</span></td>
+            <td>${meeting}</td>
+            <td>
+                <button class="jumuia-btn-info"
+                    onclick="viewEntityDetails('${id}', '${name.replace(/'/g, "\\'")}')">
+                    Ona Taarifa
+                </button>
+            </td>
+        `;
+
+        tbody.appendChild(tr);
+    });
+}
+
+    // --- FUNCTION YENYE MABORESHO YA MCHANGANUO WA AINA ZA SADAKA ---
+    window.viewEntityDetails = async function(id, name) {
+        jumuiaCurrentActiveGroupId = id;
+        document.getElementById("vitengoInfoModal").style.display = "flex";
+        // 1. Taarifa za Kawaida kutoka MongoDB
+        const entity = jumuiaGroups.find(e => e._id === id);
+        let genHtml = `<p><strong>Jina:</strong> ${name}</p>`;
+        if(entity && typeof entity === 'object') {
+            genHtml += `<p><strong>Aina:</strong> ${entity.type || 'N/A'}</p>`;
+            genHtml += `<p><strong>Ratiba ya Mikutano:</strong> ${entity.meetingSchedule || 'Haijawekwa'}</p>`;
+        }
+        document.getElementById("vitengoModalGeneralInfo").innerHTML = genHtml;
+
+        
+        // 2. KUVUTA SADAKA ZA KITENGO KUTOKA MONGODB
+        const sadakaTableBody = document.getElementById("vitengoModalSadakaTableBody");
+        const totalSadakaKamiliEl = document.getElementById("totalSadakaKamili");
+        const sadakaByTypeListEl = document.getElementById("sadakaByTypeList");
+
+        sadakaTableBody.innerHTML = `
+            <tr>
+                <td colspan="3" style="text-align:center; color:#888;">
+                    Inapakia taarifa za sadaka...
+                </td>
+            </tr>
+        `;
+
+        totalSadakaKamiliEl.innerText = "0 TZS";
+        sadakaByTypeListEl.innerHTML = "";
+
+        try {
+            const response = await fetch(
+                `https://kms-api-f5rm.onrender.com/api/offerings?category=${encodeURIComponent(jumuiaCurrentTab)}&ownerId=${encodeURIComponent(id)}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Imeshindikana kupata sadaka.");
+            }
+
+            const sadakaRecords = data.offerings || [];
+
+            sadakaTableBody.innerHTML = "";
+
+            if (sadakaRecords.length === 0) {
+                sadakaTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="3" style="text-align:center; color:#888;">
+                            Hakuna sadaka au mchango uliowasilishwa kwa ${jumuiaCurrentTab} hii.
+                        </td>
+                    </tr>
+                `;
+
+                totalSadakaKamiliEl.innerText = "0 TZS";
+
+                sadakaByTypeListEl.innerHTML = `
+                    <span style="font-size: 0.85rem; color: #888;">
+                        Hakuna taarifa za sadaka
+                    </span>
+                `;
+
+            } else {
+                let totalAmount = 0;
+                const amountsByType = {};
+
+                sadakaRecords.forEach(s => {
+                    const amt = Number(s.amount || 0);
+                    const typeName = s.mchangoType || "Sadaka ya Kawaida";
+                    const dateVal = s.date
+                        ? new Date(s.date).toLocaleDateString("en-GB")
+                        : "---";
+
+                    totalAmount += amt;
+
+                    if (!amountsByType[typeName]) {
+                        amountsByType[typeName] = 0;
+                    }
+
+                    amountsByType[typeName] += amt;
+
+                    const tr = document.createElement("tr");
+
+                    tr.innerHTML = `
+                        <td>${dateVal}</td>
+                        <td><strong>${typeName}</strong></td>
+                        <td style="color:green; font-weight:bold;">
+                            ${amt.toLocaleString()} TZS
+                        </td>
+                    `;
+
+                    sadakaTableBody.appendChild(tr);
+                });
+
+                totalSadakaKamiliEl.innerText =
+                    `${totalAmount.toLocaleString()} TZS`;
+
+                for (const [type, sum] of Object.entries(amountsByType)) {
+                    const typeRow = document.createElement("div");
+
+                    typeRow.className = "sadaka-type-item";
+
+                    typeRow.innerHTML = `
+                        <span>${type}:</span>
+                        <strong style="color:var(--jumuia-primary-color);">
+                            ${sum.toLocaleString()} TZS
+                        </strong>
+                    `;
+
+                    sadakaByTypeListEl.appendChild(typeRow);
+                }
+            }
+
+        } catch (error) {
+            console.error("Hitilafu ya kupata sadaka:", error);
+
+            sadakaTableBody.innerHTML = `
+                <tr>
+                    <td colspan="3" style="text-align:center; color:red;">
+                        Imeshindikana kupata taarifa za sadaka.
+                    </td>
+                </tr>
+            `;
+
+            totalSadakaKamiliEl.innerText = "0 TZS";
+
+            sadakaByTypeListEl.innerText = "Hitilafu ya kupata taarifa.";
+        }
+
+// 3. Orodha ya Waumini Waliosajiliwa kutoka MongoDB
+const membersTableBody = document.getElementById("vitengoModalMembersTableBody");
+
+membersTableBody.innerHTML = `
+    <tr>
+        <td colspan="4" style="text-align:center; color:#888;">
+            Inapakia waumini...
+        </td>
+    </tr>
+`;
+
+try {
+    const response = await fetch(
+        `https://kms-api-f5rm.onrender.com/api/group-members?groupId=${encodeURIComponent(id)}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(data.message || "Imeshindikana kupata waumini.");
+    }
+
+    const entityMembers = (data.members || []).map(item => {
+        const muumini = item.memberId || {};
+
+        return {
+            name: `${muumini.firstName || ''} ${muumini.middleName || ''} ${muumini.lastName || ''}`.trim(),
+            role: item.role || 'Mwanachama',
+            phone: muumini.phone || '---'
+        };
+    });
+
+    // Ondoa ujumbe wa Inapakia kabla ya kuonyesha matokeo
+    membersTableBody.innerHTML = "";
+
+    if (entityMembers.length === 0) {
+        membersTableBody.innerHTML = `
+            <tr>
+                <td colspan="4" style="text-align:center; color:#888;">
+                    Hakuna waumini waliosajiliwa kwenye ${jumuiaCurrentTab} hii.
+                </td>
+            </tr>
+        `;
+    } else {
+        entityMembers.forEach((m, idx) => {
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>${idx + 1}</td>
+                <td><strong>${m.name}</strong></td>
+                <td><span class="jumuia-badge">${m.role}</span></td>
+                <td>${m.phone}</td>
+            `;
+
+            membersTableBody.appendChild(tr);
+        });
+    }
+
+} catch (error) {
+    console.error("Hitilafu ya kupata waumini wa kundi:", error);
+
+    membersTableBody.innerHTML = `
+        <tr>
+            <td colspan="4" style="text-align:center; color:red;">
+                Imeshindikana kupata taarifa za waumini.
+            </td>
+        </tr>
+    `;
+}
+
+        document.getElementById("vitengoModalDeleteBtn").onclick = async function() {
+    if (!confirm(`Una uhakika unataka kufuta ${jumuiaCurrentTab}: ${name}?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `https://kms-api-f5rm.onrender.com/api/groups/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Imeshindikana kufuta kundi.");
+        }
+
+        alert(`${jumuiaCurrentTab} limefutwa kikamilifu!`);
+
+        closeModal();
+
+        await jumuiaLoadGroups();
+        jumuiaPopulateGroupsDropdown();
+        jumuiaRenderGroupsTable();
+
+    } catch (error) {
+        console.error("Hitilafu ya kufuta kundi:", error);
+        alert(error.message);
+    }
+};
+
+        document.getElementById("vitengoInfoModal").style.display = "flex";
+    };
+
+    
+// FORM SUBMIT: UNDA KITENGO KIPYA MONGODB
+vitengoCreateGroupForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const nameInput = document.getElementById("vitengoGroupName").value.trim();
+    const typeSelect = document.getElementById("vitengoGroupTypeSelect").value;
+
+    if (!nameInput || !typeSelect) {
+        alert("Tafadhali jaza taarifa zote zinazotakiwa!");
+        return;
+    }
+
+    let meetingSchedules = [];
+
+    jumuiaDaysOfWeek.forEach((day, index) => {
+        const chk = document.getElementById(`vitengoDayChk_${index}`);
+        const timeInput = document.getElementById(`vitengoDayTime_${index}`);
+
+        if (chk && chk.checked && timeInput.value) {
+            meetingSchedules.push(`${day} (${timeInput.value})`);
+        }
+    });
+
+    console.log("JINA:", nameInput);
+    console.log("KUNDI KUU:", jumuiaCurrentTab);
+    console.log("AINA YA KUNDI:", typeSelect);
+
+    const newEntity = {
+    name: nameInput,
+    groupCategory: jumuiaCurrentTab,
+    type: typeSelect,
+    meetingSchedule: meetingSchedules.length > 0
+            ? meetingSchedules.join(", ")
+            : "Haijawekwa"
+    };
+
+    try {
+        const response = await fetch("https://kms-api-f5rm.onrender.com/api/groups", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newEntity)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Imeshindikana kuhifadhi kundi.");
+        }
+
+        alert(`${jumuiaCurrentTab} mpya imesajiliwa kikamilifu!`);
+
+        this.reset();
+
+        closeCreateModal();
+
+        await jumuiaLoadGroups();
+
+        jumuiaPopulateGroupsDropdown();
+        jumuiaRenderGroupsTable();
+
+    } catch (error) {
+        console.error("Hitilafu ya kuhifadhi kundi:", error);
+        alert(error.message);
+    }
+});
+
+    
+// SEARCH MUUMINI FOR LINKING
+vitengoMuuminiSearchInput.addEventListener("input", function() {
+    const query = this.value.toLowerCase().trim();
+    vitengoSearchResults.innerHTML = "";
+
+    // Ondoa chaguo la awali kama mtumiaji anabadilisha utafutaji
+    vitengoSelectedMuuminiId.value = "";
+    vitengoSelectedMuuminiBadge.style.display = "none";
+
+    if (query.length < 1) {
+        vitengoSearchResults.style.display = "none";
+        return;
+    }
+
+    const filtered = jumuiaWasharika.filter(m => {
+        const fullName = `${m.firstName || ''} ${m.middleName || ''} ${m.lastName || ''}`.toLowerCase();
+
+        const buildingCard = String(
+            m.building_card_number ||
+            m.buildingCardNumber ||
+            m.envelopeNumber ||
+            m.envelope_number ||
+            ""
+        ).toLowerCase();
+
+        const pledgeCard = String(
+            m.pledge_card_number ||
+            m.pledgeCardNumber ||
+            ""
+        ).toLowerCase();
+
+        return fullName.includes(query) ||
+               buildingCard.includes(query) ||
+               pledgeCard.includes(query);
+    });
+
+    if (filtered.length > 0) {
+        filtered.forEach(m => {
+            const div = document.createElement("div");
+
+            const fullName = `${m.firstName || ''} ${m.middleName || ''} ${m.lastName || ''}`.trim();
+
+            const cardNumber = m.building_card_number ||
+                               m.buildingCardNumber ||
+                               m.envelopeNumber ||
+                               m.envelope_number ||
+                               "N/A";
+
+            div.innerText = `${fullName} (Bahasha: ${cardNumber})`;
+
+            div.addEventListener("click", function() {
+                vitengoSelectedMuuminiId.value = m._id;
+
+                vitengoMuuminiSearchInput.value = fullName;
+
+                vitengoSelectedMuuminiBadge.innerText =
+                    `Muumini Aliyechaguliwa: ${fullName}`;
+
+                vitengoSelectedMuuminiBadge.style.display = "block";
+                vitengoSearchResults.style.display = "none";
+            });
+
+            vitengoSearchResults.appendChild(div);
+        });
+
+        vitengoSearchResults.style.display = "block";
+    } else {
+        vitengoSearchResults.innerHTML =
+            "<div>Hakuna muumini aliyepatikana.</div>";
+        vitengoSearchResults.style.display = "block";
+    }
+});
+
+    
+
+// FORM SUBMIT: ADD MEMBER TO GROUP
+vitengoAddMemberToGroupForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const groupId = vitengoSelectGroup.value;
+    const muuminiId = vitengoSelectedMuuminiId.value;
+    const role = document.getElementById("vitengoMemberRole").value;
+
+    if (!groupId || !muuminiId) {
+        alert("Tafadhali chagua kitengo na muumini!");
+        return;
+    }
+
+    // Hakikisha muumini anatoka MongoDB
+    const muumini = jumuiaWasharika.find(w => w._id === muuminiId);
+
+    if (!muumini) {
+        alert("Muumini hajapatikana. Tafadhali jaribu tena.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/group-members",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    groupId: groupId,
+                    memberId: muuminiId,
+                    role: role
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Imeshindikana kuongeza msharika.");
+        }
+
+        alert(`Muumini ameunganishwa kikamilifu na ${jumuiaCurrentTab}!`);
+
+        this.reset();
+
+        vitengoSelectedMuuminiId.value = "";
+        vitengoSelectedMuuminiBadge.style.display = "none";
+
+    } catch (error) {
+        console.error("Hitilafu ya kuunganisha muumini:", error);
+        alert(error.message);
+    }
+});
+
+    // STARTUP INIT
+jumuiaLoadWasharika();
+switchTab("Jumuia");
+});
+</script>
+</body>
+</html>

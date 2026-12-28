@@ -1,0 +1,1907 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI | Backup Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+ <style>
+:root {
+    --backup-primary: #003366;
+    --backup-primary-light: #1e88e5;
+    --backup-bg: #f4f6f9;
+    --backup-card: #ffffff;
+    --backup-text: #333;
+    --backup-border: #e1e7ef;
+    --backup-success: #2e7d32;
+    --backup-danger: #d32f2f;
+    --backup-warning: #ed6c02;
+    --backup-purple: #7b1fa2;
+    --backup-radius: 8px;
+    --backup-shadow: 0 4px 8px rgba(0,0,0,.06);
+}
+
+/* BACKUP PAGE */
+.backup-page {
+    padding: 22px;
+    width: 100%;
+    color: #26364a;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.backup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.backup-header h2 {
+    font-size: 23px;
+    color: #003366;
+    margin: 0 0 6px;
+}
+
+.backup-header p {
+    font-size: 12px;
+    color: #8994a3;
+    margin: 0;
+}
+
+.backup-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.backup-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: .2s;
+}
+
+.backup-btn:hover {
+    opacity: .8;
+    transform: translateY(-1px);
+}
+
+.backup-btn-primary {
+    background: #003f78;
+    color: white;
+}
+
+.backup-btn-light {
+    background: #edf2f7;
+    color: #526174;
+}
+
+.backup-btn-success {
+    background: #e8f7ed;
+    color: #25864b;
+}
+
+.backup-btn-warning {
+    background: #fff2df;
+    color: #bd791a;
+}
+
+.backup-btn-danger {
+    background: #ffeded;
+    color: #cf3e3e;
+}
+
+.backup-notice {
+    background: #edf5ff;
+    border: 1px solid #d4e5fa;
+    border-left: 4px solid #2676ba;
+    border-radius: 7px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+.backup-notice i {
+    color: #2676ba;
+    font-size: 17px;
+    margin-top: 2px;
+}
+
+.backup-notice strong {
+    display: block;
+    font-size: 11px;
+    color: #244b72;
+    margin-bottom: 5px;
+}
+
+.backup-notice p {
+    font-size: 10px;
+    color: #718096;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* STATISTICS */
+.backup-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.backup-stat {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.backup-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.backup-stat:nth-child(1) .backup-stat-icon {
+    background: #eaf2ff;
+    color: #2670c5;
+}
+
+.backup-stat:nth-child(2) .backup-stat-icon {
+    background: #e6f7f1;
+    color: #18876a;
+}
+
+.backup-stat:nth-child(3) .backup-stat-icon {
+    background: #fff2df;
+    color: #dc8b24;
+}
+
+.backup-stat:nth-child(4) .backup-stat-icon {
+    background: #f1eaff;
+    color: #8751b8;
+}
+
+.backup-stat h3 {
+    margin: 0;
+    font-size: 19px;
+    color: #173b60;
+}
+
+.backup-stat p {
+    margin: 4px 0 0;
+    font-size: 10px;
+    color: #8994a3;
+}
+
+/* PANELS */
+.backup-panel {
+    background: #fff;
+    border: 1px solid #e4e9f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.backup-panel-header {
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.backup-panel-header h3 {
+    font-size: 15px;
+    color: #183b60;
+    margin: 0 0 5px;
+}
+
+.backup-panel-header p {
+    font-size: 11px;
+    color: #8a96a5;
+    margin: 0;
+}
+
+.backup-panel-body {
+    padding: 18px;
+}
+
+/* STATUS */
+.backup-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.backup-status-card {
+    background: #f9fbfd;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.backup-status-card .status-title {
+    font-size: 10px;
+    color: #8793a2;
+    margin-bottom: 10px;
+}
+
+.backup-status-card .status-title i {
+    margin-right: 5px;
+}
+
+.backup-status-card strong {
+    display: block;
+    color: #173b60;
+    font-size: 13px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.backup-status-card small {
+    color: #99a3af;
+    font-size: 9px;
+}
+
+.backup-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    background: #fff2df;
+    color: #bd791a;
+}
+
+/* QUICK ACTIONS */
+.backup-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.backup-action-card {
+    border: 1px solid #e5eaf0;
+    border-radius: 9px;
+    padding: 16px;
+    transition: .2s;
+}
+
+.backup-action-card:hover {
+    border-color: #b8d3ed;
+    box-shadow: var(--backup-shadow);
+}
+
+.backup-action-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.backup-action-card h4 {
+    color: #173b60;
+    font-size: 12px;
+    margin: 0 0 7px;
+}
+
+.backup-action-card p {
+    color: #8994a3;
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.backup-action-card .backup-btn {
+    width: 100%;
+}
+
+/* HISTORY TABLE */
+.backup-table-wrap {
+    overflow-x: auto;
+    padding: 15px;
+}
+
+.backup-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.backup-table th {
+    background: #f5f7fa;
+    color: #627186;
+    padding: 13px 11px;
+    text-align: left;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.backup-table td {
+    padding: 13px 11px;
+    font-size: 11px;
+    color: #526174;
+    border-bottom: 1px solid #edf0f4;
+    vertical-align: middle;
+}
+
+.backup-table tr:hover td {
+    background: #fafcff;
+}
+
+.backup-file {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.backup-file-icon {
+    width: 33px;
+    height: 33px;
+    border-radius: 7px;
+    background: #eaf2ff;
+    color: #2670c5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.backup-file strong {
+    color: #30445d;
+    font-size: 10px;
+}
+
+.backup-file small {
+    display: block;
+    color: #99a3af;
+    margin-top: 4px;
+    font-size: 9px;
+}
+
+.backup-table-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.backup-icon-btn {
+    width: 29px;
+    height: 29px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #eaf2ff;
+    color: #2468ae;
+}
+
+.backup-icon-btn.restore {
+    background: #e8f7ed;
+    color: #25864b;
+}
+
+.backup-empty {
+    text-align: center;
+    padding: 45px 15px !important;
+    color: #8995a5 !important;
+}
+
+.backup-empty i {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #c3ccd6;
+}
+
+.backup-empty strong {
+    display: block;
+    color: #53657b;
+    margin-bottom: 5px;
+}
+
+.backup-empty small {
+    font-size: 10px;
+}
+
+/* TABS */
+.backup-tabs {
+    display: flex;
+    gap: 5px;
+    border-bottom: 1px solid #e2e8ef;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0 15px;
+}
+
+.backup-tab {
+    border: none;
+    background: transparent;
+    padding: 13px 16px;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+
+.backup-tab.active {
+    color: #003f78;
+    border-bottom-color: #1269b0;
+}
+
+/* SETTINGS */
+.backup-settings-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 22px;
+}
+
+.backup-setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.backup-setting-row:last-child {
+    border-bottom: none;
+}
+
+.backup-setting-info strong {
+    display: block;
+    color: #30445d;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.backup-setting-info small {
+    display: block;
+    color: #8994a3;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.backup-input,
+.backup-select {
+    height: 36px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    padding: 0 9px;
+    font-size: 10px;
+    color: #526174;
+    background: #fff;
+    outline: none;
+    font-family: inherit;
+}
+
+.backup-input:focus,
+.backup-select:focus {
+    border-color: #2676ba;
+}
+
+.backup-toggle {
+    position: relative;
+    width: 38px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.backup-toggle input {
+    display: none;
+}
+
+.backup-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.backup-toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: white;
+    border-radius: 50%;
+    left: 3px;
+    top: 3px;
+    transition: .2s;
+}
+
+.backup-toggle input:checked + .backup-toggle-slider {
+    background: #25864b;
+}
+
+.backup-toggle input:checked + .backup-toggle-slider::before {
+    transform: translateX(17px);
+}
+
+/* GOOGLE DRIVE */
+.backup-drive-card {
+    border: 1px solid #dce8f5;
+    background: #f7faff;
+    border-radius: 9px;
+    padding: 18px;
+}
+
+.backup-drive-logo {
+    width: 42px;
+    height: 42px;
+    background: white;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #4285f4;
+    margin-bottom: 13px;
+}
+
+.backup-drive-card h4 {
+    font-size: 13px;
+    color: #173b60;
+    margin: 0 0 7px;
+}
+
+.backup-drive-card p {
+    font-size: 10px;
+    color: #8994a3;
+    line-height: 1.7;
+    margin: 0 0 13px;
+}
+
+.backup-drive-status {
+    font-size: 10px;
+    font-weight: 700;
+    color: #bd791a;
+    margin-bottom: 13px;
+}
+
+/* FOOTER */
+.backup-footer {
+    padding: 14px 18px;
+    border-top: 1px solid #edf0f4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #8a96a5;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* MODAL */
+.backup-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,45,.58);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.backup-modal.show {
+    display: flex;
+}
+
+.backup-modal-box {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.backup-modal-head {
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.backup-modal-head h3 {
+    margin: 0;
+    color: #173b60;
+    font-size: 15px;
+}
+
+.backup-modal-head button {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #8793a1;
+    cursor: pointer;
+}
+
+.backup-modal-body {
+    padding: 20px;
+}
+
+.backup-modal-body p {
+    font-size: 11px;
+    color: #65758a;
+    line-height: 1.8;
+}
+
+.backup-modal-foot {
+    padding: 14px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid #edf0f4;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+    .backup-stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .backup-actions-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:750px) {
+    .backup-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .backup-status-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .backup-page {
+        padding: 12px;
+    }
+
+    .backup-header h2 {
+        font-size: 19px;
+    }
+
+    .backup-stats {
+        gap: 8px;
+    }
+
+    .backup-stat {
+        padding: 11px 8px;
+        gap: 7px;
+    }
+
+    .backup-stat-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+    }
+
+    .backup-stat h3 {
+        font-size: 16px;
+    }
+
+    .backup-stat p {
+        font-size: 9px;
+    }
+
+    .backup-actions-grid,
+    .backup-status-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+
+    <header class="top-bar">
+
+        <div class="logo-section">
+            <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+            <span class="logo-text">KKKT KAMETI</span>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+
+            <div class="user-profile">
+                <span id="loggedInUsername">User</span>
+                <div class="avatar" id="loggedInAvatar">U</div>
+            </div>
+
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="main-container">
+
+        <aside class="sidebar">
+            <nav class="nav-links">
+
+                <a href="index.html" class="nav-item" data-nav="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>NYUMBANI</span>
+                </a>
+
+                <a href="registration.html" class="nav-item" data-nav="registration">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>USAJILI</span>
+                </a>
+
+                <a href="ingiza_sadaka.html" class="nav-item" data-nav="sadaka">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <span>SADAKA</span>
+                </a>
+
+                <a href="jumuia_vikundi.html" class="nav-item" data-nav="vitengo">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>VITENGO</span>
+                </a>
+
+                <a href="washarika_list.html" class="nav-item" data-nav="washarika">
+                    <i class="fa-solid fa-address-card"></i>
+                    <span>WASHARIKA</span>
+                </a>
+
+                <a href="ndoa.html" class="nav-item" data-nav="ndoa">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>NDOA</span>
+                </a>
+
+                <a href="ubatizo.html" class="nav-item" data-nav="ubatizo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>UBATIZO</span>
+                </a>
+
+                <a href="kipaimara.html" class="nav-item" data-nav="kipaimara">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>KIPAIMARA</span>
+                </a>
+
+                <a href="sms.html" class="nav-item" data-nav="muumini">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>SMS</span>
+                </a>
+
+                <a href="matumizi.html" class="nav-item" data-nav="matumizi">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>MATUMIZI</span>
+                </a>
+
+                <a href="watumiaji.html" class="nav-item" data-admin-only="true">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>WATUMIAJI</span>
+                </a>
+
+                <a href="check.html" class="nav-item">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>SYSTEM HEALTH</span>
+                </a>
+
+                <a href="matangazo.html" class="nav-item">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>MATANGAZO</span>
+                </a>
+
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item active" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+
+            </nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+<main class="content-area">
+
+    <div class="backup-page">
+
+        <!-- HEADER -->
+        <div class="backup-header">
+            <div>
+                <h2>
+                    <i class="fa-solid fa-database"></i>
+                    Usimamizi wa Backup
+                </h2>
+                <p>Hifadhi, linda na rejesha taarifa zote za mfumo wa KKKT KAMETI.</p>
+            </div>
+
+            <div class="backup-header-actions">
+                <button class="backup-btn backup-btn-light" onclick="loadBackupData()">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+
+                <button class="backup-btn backup-btn-primary" onclick="createBackup()">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Tengeneza Backup Sasa
+                </button>
+            </div>
+        </div>
+
+        <!-- NOTICE -->
+        <div class="backup-notice">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <strong>Ulinzi wa Taarifa za Kanisa</strong>
+                <p>
+                    Hakikisha una backup za mara kwa mara ili kulinda taarifa
+                    za washirika, sadaka, matumizi, ndoa, ubatizo na taarifa nyingine.
+                </p>
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="backup-stats">
+
+            <div class="backup-stat">
+                <div class="backup-stat-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div>
+                    <h3 id="backupTotalCount">0</h3>
+                    <p>Backup Zilizohifadhiwa</p>
+                </div>
+            </div>
+
+            <div class="backup-stat">
+                <div class="backup-stat-icon">
+                    <i class="fa-solid fa-hard-drive"></i>
+                </div>
+                <div>
+                    <h3 id="backupTotalSize">0 MB</h3>
+                    <p>Jumla ya Ukubwa</p>
+                </div>
+            </div>
+
+            <div class="backup-stat">
+                <div class="backup-stat-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div>
+                    <h3 id="backupLastDate">Hakuna</h3>
+                    <p>Backup ya Mwisho</p>
+                </div>
+            </div>
+
+            <div class="backup-stat">
+                <div class="backup-stat-icon">
+                    <i class="fa-brands fa-google-drive"></i>
+                </div>
+                <div>
+                    <h3 id="backupDriveStatus">Haijaunganishwa</h3>
+                    <p>Google Drive</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BACKUP STATUS -->
+        <div class="backup-panel">
+
+            <div class="backup-panel-header">
+                <div>
+                    <h3><i class="fa-solid fa-chart-line"></i> Hali ya Backup</h3>
+                    <p>Muhtasari wa hali ya hifadhi ya taarifa za mfumo.</p>
+                </div>
+
+                <span class="backup-status-badge" id="backupOverallStatus">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Inasubiri taarifa
+                </span>
+            </div>
+
+            <div class="backup-panel-body">
+                <div class="backup-status-grid">
+
+                    <div class="backup-status-card">
+                        <div class="status-title">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            BACKUP YA MWISHO
+                        </div>
+                        <strong id="backupLastFullDate">Haijapatikana</strong>
+                        <small>Muda wa backup iliyokamilika mwisho</small>
+                    </div>
+
+                    <div class="backup-status-card">
+                        <div class="status-title">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            BACKUP INAYOFUATA
+                        </div>
+                        <strong id="backupNextDate">Haijapangwa</strong>
+                        <small>Kulingana na ratiba ya automatic backup</small>
+                    </div>
+
+                    <div class="backup-status-card">
+                        <div class="status-title">
+                            <i class="fa-brands fa-google-drive"></i>
+                            GOOGLE DRIVE CONNECTION
+                        </div>
+                        <strong id="backupDriveConnection">Haijaunganishwa</strong>
+                        <small>Hali ya muunganisho wa Google Drive</small>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="backup-panel">
+
+            <div class="backup-panel-header">
+                <div>
+                    <h3><i class="fa-solid fa-bolt"></i> Vitendo vya Backup</h3>
+                    <p>Chagua kitendo unachotaka kufanya.</p>
+                </div>
+            </div>
+
+            <div class="backup-panel-body">
+                <div class="backup-actions-grid">
+
+                    <div class="backup-action-card">
+                        <div class="backup-action-icon"
+                            style="background:#eaf2ff;color:#2670c5;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h4>Tengeneza Backup Sasa</h4>
+                        <p>
+                            Tengeneza nakala mpya ya taarifa zote za mfumo.
+                        </p>
+                        <button class="backup-btn backup-btn-primary"
+                            onclick="createBackup()">
+                            <i class="fa-solid fa-plus"></i> Tengeneza Backup
+                        </button>
+                    </div>
+
+                    <div class="backup-action-card">
+                        <div class="backup-action-icon"
+                            style="background:#fff2df;color:#dc8b24;">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <h4>Rejesha Backup</h4>
+                        <p>
+                            Rejesha taarifa kutoka kwenye backup iliyohifadhiwa.
+                        </p>
+                        <button class="backup-btn backup-btn-warning"
+                            onclick="openBackupRestore()">
+                            <i class="fa-solid fa-rotate-left"></i> Rejesha Backup
+                        </button>
+                    </div>
+
+                    <div class="backup-action-card">
+                        <div class="backup-action-icon"
+                            style="background:#e6f7f1;color:#18876a;">
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+                        <h4>Pakua Backup</h4>
+                        <p>
+                            Pakua nakala ya backup kwenye kompyuta yako.
+                        </p>
+                        <button class="backup-btn backup-btn-success"
+                            onclick="downloadLatestBackup()">
+                            <i class="fa-solid fa-download"></i> Pakua Backup
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BACKUP HISTORY -->
+        <div class="backup-panel">
+
+            <div class="backup-panel-header">
+                <div>
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Historia ya Backup</h3>
+                    <p>Orodha ya nakala zote zilizowahi kuhifadhiwa.</p>
+                </div>
+
+                <button class="backup-btn backup-btn-light"
+                    onclick="loadBackupHistory()">
+                    <i class="fa-solid fa-arrows-rotate"></i> Sasisha
+                </button>
+            </div>
+
+            <div class="backup-tabs">
+                <button class="backup-tab active"
+                    onclick="switchBackupTab('all',this)">
+                    <i class="fa-solid fa-layer-group"></i> ZOTE
+                </button>
+
+                <button class="backup-tab"
+                    onclick="switchBackupTab('local',this)">
+                    <i class="fa-solid fa-computer"></i> LOCAL
+                </button>
+
+                <button class="backup-tab"
+                    onclick="switchBackupTab('drive',this)">
+                    <i class="fa-brands fa-google-drive"></i> GOOGLE DRIVE
+                </button>
+            </div>
+
+            <div class="backup-table-wrap">
+                <table class="backup-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>JINA LA BACKUP</th>
+                            <th>TAREHE</th>
+                            <th>UKUBWA</th>
+                            <th>MAHALI</th>
+                            <th>HALI</th>
+                            <th>VITENDO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="backupHistoryBody">
+                        <tr>
+                            <td colspan="7" class="backup-empty">
+                                <i class="fa-solid fa-database"></i>
+                                <strong>Hakuna backup zilizopatikana</strong>
+                                <small>Backup zitakazotengenezwa zitaonekana hapa.</small>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="backup-footer">
+                <span id="backupRecordCount">Inaonyesha rekodi 0</span>
+                <span><i class="fa-solid fa-lock"></i> Data Protection</span>
+            </div>
+
+        </div>
+
+        <!-- AUTOMATIC BACKUP SETTINGS -->
+        <div class="backup-panel">
+
+            <div class="backup-panel-header">
+                <div>
+                    <h3><i class="fa-solid fa-gears"></i> Automatic Backup Settings</h3>
+                    <p>Panga mfumo utengeneze backup automatically.</p>
+                </div>
+            </div>
+
+            <div class="backup-panel-body">
+
+                <div class="backup-settings-grid">
+
+                    <div>
+
+                        <div class="backup-setting-row">
+                            <div class="backup-setting-info">
+                                <strong>Washa Automatic Backup</strong>
+                                <small>Ruhusu mfumo kutengeneza backup kwa ratiba.</small>
+                            </div>
+
+                            <label class="backup-toggle">
+                                <input type="checkbox" id="autoBackupEnabled">
+                                <span class="backup-toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="backup-setting-row">
+                            <div class="backup-setting-info">
+                                <strong>Aina ya Ratiba</strong>
+                                <small>Chagua muda wa kutengeneza backup.</small>
+                            </div>
+
+                            <select class="backup-select" id="backupFrequency">
+                                <option value="daily">Daily Backup</option>
+                                <option value="weekly">Weekly Backup</option>
+                                <option value="monthly">Monthly Backup</option>
+                            </select>
+                        </div>
+
+                        <div class="backup-setting-row">
+                            <div class="backup-setting-info">
+                                <strong>Muda wa Backup</strong>
+                                <small>Muda ambao backup itatengenezwa.</small>
+                            </div>
+
+                            <input type="time" class="backup-input"
+                                id="backupTime" value="02:00">
+                        </div>
+
+                        <div class="backup-setting-row">
+                            <div class="backup-setting-info">
+                                <strong>Automatic Deletion</strong>
+                                <small>Futa backup za zamani baada ya kufikia kiwango kilichowekwa.</small>
+                            </div>
+
+                            <label class="backup-toggle">
+                                <input type="checkbox" id="backupAutoDelete">
+                                <span class="backup-toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="backup-setting-row">
+                            <div class="backup-setting-info">
+                                <strong>Backup Retention</strong>
+                                <small>Idadi ya backup za mwisho za kuhifadhi.</small>
+                            </div>
+
+                            <input type="number" min="1" max="100"
+                                class="backup-input"
+                                id="backupRetention" value="10">
+                        </div>
+
+                        <div class="backup-setting-row">
+                            <div class="backup-setting-info">
+                                <strong>Thibitisha Backup Kabla ya Kufuta za Zamani</strong>
+                                <small>
+                                    Backup mpya ihakikiwe kabla ya kufuta backup za zamani.
+                                </small>
+                            </div>
+
+                            <label class="backup-toggle">
+                                <input type="checkbox"
+                                    id="backupVerifyBeforeDelete" checked>
+                                <span class="backup-toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <br>
+
+                        <button class="backup-btn backup-btn-primary"
+                            onclick="saveBackupSettings()">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Hifadhi Mipangilio
+                        </button>
+
+                    </div>
+
+                    <!-- GOOGLE DRIVE -->
+                    <div class="backup-drive-card">
+
+                        <div class="backup-drive-logo">
+                            <i class="fa-brands fa-google-drive"></i>
+                        </div>
+
+                        <h4>Google Drive Integration</h4>
+
+                        <p>
+                            Unganisha akaunti yako ya Google Drive ili kuhifadhi
+                            backup nje ya kompyuta inayotumia mfumo.
+                        </p>
+
+                        <div class="backup-drive-status" id="backupGoogleStatus">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            Haijaunganishwa
+                        </div>
+
+                        <button class="backup-btn backup-btn-primary"
+                            style="width:100%;"
+                            onclick="connectGoogleDrive()">
+                            <i class="fa-brands fa-google"></i>
+                            Unganisha Google Drive
+                        </button>
+
+                        <button class="backup-btn backup-btn-light"
+                            style="width:100%;margin-top:8px;"
+                            onclick="disconnectGoogleDrive()">
+                            <i class="fa-solid fa-link-slash"></i>
+                            Ondoa Muunganisho
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RESTORE MODAL -->
+    <div class="backup-modal" id="backupRestoreModal">
+
+        <div class="backup-modal-box">
+
+            <div class="backup-modal-head">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Rejesha Backup</h3>
+                <button onclick="closeBackupRestore()">&times;</button>
+            </div>
+
+            <div class="backup-modal-body">
+                <p>
+                    Chagua backup unayotaka kurejesha. Kurejesha backup
+                    kunaweza kubadilisha taarifa zilizopo sasa kwenye database.
+                </p>
+
+                <select class="backup-select" id="backupRestoreSelect"
+                    style="width:100%;">
+                    <option value="">Chagua backup...</option>
+                </select>
+            </div>
+
+            <div class="backup-modal-foot">
+                <button class="backup-btn backup-btn-light"
+                    onclick="closeBackupRestore()">Ghairi</button>
+
+                <button class="backup-btn backup-btn-warning"
+                    onclick="confirmBackupRestore()">
+                    <i class="fa-solid fa-rotate-left"></i> Rejesha
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <script>
+    /* =========================================
+       USER PROFILE
+    ========================================= */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const username =
+            sessionStorage.getItem("username") ||
+            sessionStorage.getItem("adminUsername") ||
+            "User";
+
+        document.getElementById("loggedInUsername").textContent = username;
+
+        document.getElementById("loggedInAvatar").textContent =
+            username.trim().charAt(0).toUpperCase() || "U";
+
+    });
+    </script>
+
+ <script>
+/* =========================================
+   KKKT KAMETI - BACKUP MANAGEMENT
+========================================= */
+
+(function () {
+
+    const API = "https://kms-api-f5rm.onrender.com/api/backup";
+
+    let backupData = [];
+    let currentBackupTab = "all";
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function formatBackupDate(value) {
+        if (!value) return "Haijulikani";
+
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) return "Haijulikani";
+
+        return date.toLocaleString("sw-TZ");
+    }
+
+    function formatBackupSize(bytes) {
+        bytes = Number(bytes) || 0;
+
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024)
+            return (bytes / 1024).toFixed(2) + " KB";
+
+        if (bytes < 1024 * 1024 * 1024)
+            return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+
+        return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+    }
+
+
+async function apiRequest(endpoint, options = {}) {
+
+    const token = sessionStorage.getItem("adminToken");
+
+    if (!token) {
+        window.location.replace("login.html");
+        throw new Error("Tafadhali ingia kwanza kwenye mfumo.");
+    }
+
+    const response = await fetch(API + endpoint, {
+        ...options,
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+            ...(options.headers || {})
+        }
+    });
+
+    if (!response.ok) {
+        let message = "Ombi halijafanikiwa.";
+
+        try {
+            const error = await response.json();
+            message = error.message || message;
+        } catch (_) {}
+
+        throw new Error(message);
+    }
+
+    const type = response.headers.get("content-type") || "";
+
+    if (type.includes("application/json")) {
+        return response.json();
+    }
+
+    return response;
+}
+
+    function updateBackupStatistics() {
+
+        const total = backupData.length;
+
+        const totalSize = backupData.reduce((sum, item) => {
+            return sum + (Number(item.sizeBytes) || 0);
+        }, 0);
+
+        const latest = [...backupData].sort((a, b) => {
+            return new Date(b.createdAt || 0) -
+                   new Date(a.createdAt || 0);
+        })[0];
+
+        document.getElementById("backupTotalCount").textContent = total;
+
+        document.getElementById("backupTotalSize").textContent =
+            formatBackupSize(totalSize);
+
+        document.getElementById("backupLastDate").textContent =
+            latest ? formatBackupDate(latest.createdAt) : "Hakuna";
+
+        document.getElementById("backupLastFullDate").textContent =
+            latest ? formatBackupDate(latest.createdAt) : "Hakuna";
+
+        const status = document.getElementById("backupOverallStatus");
+
+        if (latest && latest.status === "success") {
+            status.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> Backup imefanikiwa';
+
+            status.style.background = "#e6f7f1";
+            status.style.color = "#18876a";
+        } else if (latest) {
+            status.innerHTML =
+                '<i class="fa-solid fa-circle-exclamation"></i> Angalia backup';
+
+            status.style.background = "#fff2df";
+            status.style.color = "#bd791a";
+        } else {
+            status.innerHTML =
+                '<i class="fa-solid fa-circle-info"></i> Hakuna backup';
+        }
+    }
+
+ 
+function renderBackupHistory() {
+
+    const tbody = document.getElementById("backupHistoryBody");
+
+    let records = backupData;
+
+    if (currentBackupTab === "local") {
+        records = records.filter(item =>
+            item.location === "local" ||
+            item.location === "local_and_google_drive"
+        );
+    }
+
+    if (currentBackupTab === "drive") {
+        records = records.filter(item =>
+            item.location === "drive" ||
+            item.location === "local_and_google_drive"
+        );
+    }
+
+    document.getElementById("backupRecordCount").textContent =
+        "Inaonyesha rekodi " + records.length;
+
+    if (!records.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="backup-empty">
+                    <i class="fa-solid fa-database"></i>
+                    <strong>Hakuna backup zilizopatikana</strong>
+                    <small>Backup zitakazotengenezwa zitaonekana hapa.</small>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = records.map((item, index) => {
+
+        const status = item.status === "success"
+            ? '<span style="color:#25864b;font-weight:700;">Imefanikiwa</span>'
+            : '<span style="color:#cf3e3e;font-weight:700;">Imeshindwa</span>';
+
+        let location = "Local";
+
+        if (item.location === "drive") {
+            location = "Google Drive";
+        } else if (item.location === "local_and_google_drive") {
+            location = "Local + Google Drive";
+        }
+
+        return `
+            <tr>
+                <td>${index + 1}</td>
+
+                <td>
+                    <div class="backup-file">
+                        <div class="backup-file-icon">
+                            <i class="fa-solid fa-file-zipper"></i>
+                        </div>
+                        <div>
+                            <strong>${escapeHTML(item.name || "Backup")}</strong>
+                            <small>${escapeHTML(item.id || "")}</small>
+                        </div>
+                    </div>
+                </td>
+
+                <td>${escapeHTML(formatBackupDate(item.createdAt))}</td>
+
+                <td>${escapeHTML(formatBackupSize(item.sizeBytes))}</td>
+
+                <td>${escapeHTML(location)}</td>
+
+                <td>${status}</td>
+
+                <td>
+                    <div class="backup-table-actions">
+
+                        <button class="backup-icon-btn"
+                            title="Pakua"
+                            onclick="downloadBackup('${escapeHTML(item.id)}')">
+                            <i class="fa-solid fa-download"></i>
+                        </button>
+
+                        <button class="backup-icon-btn restore"
+                            title="Rejesha"
+                            onclick="restoreBackup('${escapeHTML(item.id)}')">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+
+                    </div>
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+}
+
+    window.loadBackupHistory = async function () {
+
+        try {
+            const result = await apiRequest("/history");
+
+            backupData = Array.isArray(result)
+                ? result
+                : (result.backups || []);
+
+            updateBackupStatistics();
+            renderBackupHistory();
+
+            const select = document.getElementById("backupRestoreSelect");
+
+            select.innerHTML = '<option value="">Chagua backup...</option>';
+
+            backupData
+                .filter(item => item.status === "success")
+                .forEach(item => {
+                    const option = document.createElement("option");
+
+                    option.value = item.id;
+                    option.textContent =
+                        `${item.name} - ${formatBackupDate(item.createdAt)}`;
+
+                    select.appendChild(option);
+                });
+
+        } catch (error) {
+            console.error("Backup history:", error);
+            console.warn("Backend backup API haijapatikana.");
+        }
+    };
+
+    window.loadBackupData = async function () {
+
+        await loadBackupHistory();
+
+        try {
+            const result = await apiRequest("");
+
+            const connected = Boolean(result.googleDriveConnected);
+
+            document.getElementById("backupDriveStatus").textContent =
+                connected ? "Imeunganishwa" : "Haijaunganishwa";
+
+            document.getElementById("backupDriveConnection").textContent =
+                connected ? "Imeunganishwa" : "Haijaunganishwa";
+
+            document.getElementById("backupGoogleStatus").innerHTML =
+                connected
+                    ? '<i class="fa-solid fa-circle-check"></i> Imeunganishwa'
+                    : '<i class="fa-solid fa-circle-exclamation"></i> Haijaunganishwa';
+
+            document.getElementById("backupNextDate").textContent =
+                result.nextBackupAt
+                    ? formatBackupDate(result.nextBackupAt)
+                    : "Haijapangwa";
+
+        } catch (error) {
+            console.warn("Backup status:", error.message);
+        }
+    };
+
+    window.switchBackupTab = function (type, button) {
+
+        currentBackupTab = type;
+
+        document.querySelectorAll(".backup-tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        renderBackupHistory();
+    };
+
+    window.createBackup = async function () {
+
+        if (!confirm("Una uhakika unataka kutengeneza backup sasa?")) {
+            return;
+        }
+
+        try {
+            const result = await apiRequest("/create", {
+                method: "POST",
+                body: JSON.stringify({})
+            });
+
+            alert(result.message || "Ombi la backup limepokelewa.");
+
+            await loadBackupData();
+
+        } catch (error) {
+            alert("Backup imeshindikana: " + error.message);
+        }
+    };
+
+    window.openBackupRestore = function () {
+        document.getElementById("backupRestoreModal").classList.add("show");
+    };
+
+    window.closeBackupRestore = function () {
+        document.getElementById("backupRestoreModal").classList.remove("show");
+    };
+
+    window.confirmBackupRestore = function () {
+
+        const id = document.getElementById("backupRestoreSelect").value;
+
+        if (!id) {
+            alert("Tafadhali chagua backup kwanza.");
+            return;
+        }
+
+        closeBackupRestore();
+        restoreBackup(id);
+    };
+
+
+window.restoreBackup = async function (id) {
+
+    const confirmationText = prompt(
+        "TAHADHARI KUBWA!\n\n" +
+        "Unakaribia kurejesha database nzima ya church_db.\n" +
+        "Taarifa zilizopo sasa zinaweza kubadilishwa.\n\n" +
+        "Kabla ya kuendelea, hakikisha una Backup salama.\n\n" +
+        "Andika maneno haya kuthibitisha:\nREJESHA church_db"
+    );
+
+    if (confirmationText === null) {
+        return;
+    }
+
+    if (confirmationText !== "REJESHA church_db") {
+        alert(
+            "Uthibitisho si sahihi. Restore haijafanyika."
+        );
+        return;
+    }
+
+    if (!confirm(
+        "UTHIBITISHO WA MWISHO:\n\n" +
+        "Una uhakika unataka kurejesha database nzima ya church_db?"
+    )) {
+        return;
+    }
+
+    try {
+        const result = await apiRequest(
+            `/${encodeURIComponent(id)}/restore`,
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    confirmationText: confirmationText
+                })
+            }
+        );
+
+        alert(
+            result.message ||
+            "Database imerejeshwa kwa mafanikio."
+        );
+
+    } catch (error) {
+        alert(
+            "Restore imeshindikana: " + error.message
+        );
+    }
+};
+
+ 
+window.downloadBackup = async function (id) {
+
+    try {
+        const token = sessionStorage.getItem("adminToken");
+
+        if (!token) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const response = await fetch(
+            `${API}/${encodeURIComponent(id)}/download`,
+            {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            let message = "Faili haijaweza kupakuliwa.";
+
+            try {
+                const error = await response.json();
+                message = error.message || message;
+            } catch (_) {}
+
+            throw new Error(message);
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `KKKT-KAMETI-${id}.kkbackup`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        alert("Download imeshindikana: " + error.message);
+    }
+};
+
+    window.downloadLatestBackup = function () {
+
+        const latest = [...backupData]
+            .filter(item => item.status === "success")
+            .sort((a, b) =>
+                new Date(b.createdAt) - new Date(a.createdAt)
+            )[0];
+
+        if (!latest) {
+            alert("Hakuna backup iliyofanikiwa kupatikana.");
+            return;
+        }
+
+        downloadBackup(latest.id);
+    };
+
+    window.saveBackupSettings = async function () {
+
+        const settings = {
+            enabled: document.getElementById("autoBackupEnabled").checked,
+            frequency: document.getElementById("backupFrequency").value,
+            time: document.getElementById("backupTime").value,
+            autoDelete: document.getElementById("backupAutoDelete").checked,
+            retention: Number(document.getElementById("backupRetention").value),
+            verifyBeforeDelete:
+                document.getElementById("backupVerifyBeforeDelete").checked
+        };
+
+        if (!settings.retention || settings.retention < 1) {
+            alert("Weka idadi sahihi ya backup za kuhifadhi.");
+            return;
+        }
+
+        try {
+            const result = await apiRequest("/settings", {
+                method: "PUT",
+                body: JSON.stringify(settings)
+            });
+
+            alert(result.message || "Mipangilio imehifadhiwa.");
+
+        } catch (error) {
+            alert("Imeshindikana kuhifadhi mipangilio: " + error.message);
+        }
+    };
+
+    
+window.connectGoogleDrive = async function () {
+    try {
+        const result = await apiRequest("/google-drive/auth-url");
+
+        if (!result.authUrl) {
+            throw new Error("Google OAuth URL haikupatikana.");
+        }
+
+        // Fungua ukurasa wa Google ili Super Admin athibitishe ruhusa.
+        window.location.href = result.authUrl;
+
+    } catch (error) {
+        alert("Imeshindikana kuunganisha Google Drive: " + error.message);
+    }
+};
+
+
+    window.disconnectGoogleDrive = async function () {
+
+        if (!confirm("Una uhakika unataka kuondoa muunganisho wa Google Drive?")) {
+            return;
+        }
+
+        try {
+            const result = await apiRequest("/google-drive/disconnect", {
+                method: "POST",
+                body: JSON.stringify({})
+            });
+
+            alert(result.message || "Muunganisho umeondolewa.");
+
+            await loadBackupData();
+
+        } catch (error) {
+            alert("Imeshindikana: " + error.message);
+        }
+    };
+
+    document.addEventListener("DOMContentLoaded", async function () {
+
+        await loadBackupData();
+
+        try {
+            const result = await apiRequest("/settings");
+            const settings = result.settings || result;
+
+            document.getElementById("autoBackupEnabled").checked =
+                Boolean(settings.enabled);
+
+            document.getElementById("backupFrequency").value =
+                settings.frequency || "daily";
+
+            document.getElementById("backupTime").value =
+                settings.time || "02:00";
+
+            document.getElementById("backupAutoDelete").checked =
+                Boolean(settings.autoDelete);
+
+            document.getElementById("backupRetention").value =
+                settings.retention || 10;
+
+            document.getElementById("backupVerifyBeforeDelete").checked =
+                settings.verifyBeforeDelete !== false;
+
+        } catch (error) {
+            console.warn("Backup settings hazijapatikana:", error.message);
+        }
+
+    });
+
+})();
+</script>
+
+</body>
+</html>

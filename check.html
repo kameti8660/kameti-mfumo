@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sacraments-primary: #003366;
+            --sacraments-primary-light: #1e88e5;
+            --sacraments-bg: #f4f6f9;
+            --sacraments-card: #ffffff;
+            --sacraments-border: #cbd5e1;
+            --sacraments-text: #333;
+            --sacraments-radius: 8px;
+            --sacraments-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+      
+        .sacraments-header { background: var(--sacraments-primary); color: white; padding: 20px; text-align: center; }
+        .sacraments-header h2 { font-size: 1.4rem; margin-bottom: 5px; }
+
+        .sacraments-content { padding: 25px; }
+
+        .sacraments-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .sacraments-form-group { display: flex; flex-direction: column; position: relative; }
+        .sacraments-form-group label { font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: var(--sacraments-primary); }
+        .sacraments-form-group input, .sacraments-form-group select { padding: 9px; border: 1px solid var(--sacraments-border); border-radius: 5px; font-size: 0.9rem; width: 100%; }
+
+        /* Styles za Autocomplete Search Bar */
+        .search-results-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid var(--sacraments-border);
+            border-radius: 0 0 5px 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .search-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.88rem;
+        }
+
+        .search-item:hover {
+            background-color: #f0f4f8;
+            color: var(--sacraments-primary);
+        }
+
+        .search-item small {
+            display: block;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+
+/* ==========================================
+   SYSTEM HEALTH & ERROR MONITORING
+   CSS HII NI YA UKURASA HUU PEKEE
+========================================== */
+
+.health-page {
+    padding: 25px;
+    background: #f4f6f9;
+    min-height: 100%;
+    color: #263445;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.health-page * {
+    box-sizing: border-box;
+}
+
+.health-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.health-header h2 {
+    color: #003366;
+    font-size: 21px;
+    margin: 0 0 6px;
+    font-weight: 800;
+}
+
+.health-header p {
+    color: #7b8798;
+    font-size: 12px;
+    margin: 0;
+}
+
+.health-header-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.health-btn {
+    padding: 10px 15px;
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+    background: #fff;
+    color: #003366;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.health-btn.primary {
+    background: #003366;
+    border-color: #003366;
+    color: white;
+}
+
+.health-btn:hover {
+    opacity: .85;
+}
+
+.health-demo-notice {
+    background: #fff8e8;
+    border: 1px solid #f1dfb8;
+    border-left: 4px solid #e6a23c;
+    padding: 12px 15px;
+    border-radius: 7px;
+    color: #805b19;
+    font-size: 11px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+/* SUMMARY CARDS */
+
+.health-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.health-stat-card {
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.035);
+}
+
+.health-stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    background: #eaf2fc;
+    color: #1e88e5;
+}
+
+.health-stat-card:nth-child(2) .health-stat-icon {
+    background: #fff0ed;
+    color: #e05252;
+}
+
+.health-stat-card:nth-child(3) .health-stat-icon {
+    background: #fff6e5;
+    color: #d99620;
+}
+
+.health-stat-card:nth-child(4) .health-stat-icon {
+    background: #e9f8f0;
+    color: #16a36a;
+}
+
+.health-stat-card small {
+    display: block;
+    color: #8492a6;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.health-stat-card strong {
+    color: #003366;
+    font-size: 22px;
+}
+
+/* SECTION */
+
+.health-section {
+    background: white;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.health-section-heading {
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #edf0f4;
+    flex-wrap: wrap;
+}
+
+.health-section-heading h3 {
+    font-size: 13px;
+    color: #003366;
+    margin: 0;
+    font-weight: 800;
+}
+
+.health-section-heading p {
+    color: #8492a6;
+    font-size: 10px;
+    margin: 5px 0 0;
+}
+
+/* SERVICE STATUS */
+
+.health-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 18px;
+}
+
+.health-service {
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.health-service-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.health-service-icon {
+    color: #1e88e5;
+    font-size: 17px;
+}
+
+.health-service-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #34445a;
+    margin-bottom: 8px;
+}
+
+.health-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 5px 8px;
+    background: #f1f3f6;
+    color: #6b7788;
+}
+
+.health-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.health-status.online {
+    color: #138653;
+    background: #e8f7ef;
+}
+
+.health-status.offline {
+    color: #d04444;
+    background: #fff0f0;
+}
+
+.health-status.warning {
+    color: #b77a13;
+    background: #fff6e5;
+}
+
+.health-status.unknown {
+    color: #68778a;
+    background: #f0f3f7;
+}
+
+/* ALERT */
+
+.health-alert {
+    display: flex;
+    gap: 12px;
+    padding: 15px 18px;
+    background: #fff8e9;
+    border: 1px solid #f2e2bd;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    color: #8a641e;
+}
+
+.health-alert i {
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+.health-alert strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.health-alert p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* FILTERS */
+
+.health-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 15px 18px;
+}
+
+.health-filters {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.health-input,
+.health-select {
+    border: 1px solid #dfe5ed;
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 10px;
+    outline: none;
+    background: white;
+    color: #34445a;
+}
+
+.health-input {
+    min-width: 220px;
+}
+
+.health-input:focus,
+.health-select:focus {
+    border-color: #1e88e5;
+}
+
+/* ERROR TABLE */
+
+.health-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.health-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.health-table th {
+    background: #f7f9fc;
+    color: #758398;
+    text-align: left;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    padding: 13px 15px;
+    border-top: 1px solid #edf0f4;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.health-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #f0f2f5;
+    font-size: 10px;
+    color: #526174;
+}
+
+.health-table tr:hover td {
+    background: #fafcff;
+}
+
+.health-table td strong {
+    color: #263c56;
+}
+
+.health-type {
+    background: #edf4ff;
+    color: #2867a8;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.health-severity {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+.health-severity.critical {
+    color: #c52f2f;
+    background: #ffeded;
+}
+
+.health-severity.high {
+    color: #c16c16;
+    background: #fff3e6;
+}
+
+.health-severity.medium {
+    color: #a17a16;
+    background: #fff8df;
+}
+
+.health-severity.low {
+    color: #3574a9;
+    background: #edf5ff;
+}
+
+.health-resolution {
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.health-resolution.open {
+    color: #d04444;
+}
+
+.health-resolution.resolved {
+    color: #138653;
+}
+
+.health-view-btn {
+    border: 1px solid #dce5ef;
+    background: white;
+    color: #003366;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.health-view-btn:hover {
+    background: #edf4ff;
+}
+
+.health-empty {
+    padding: 35px;
+    text-align: center;
+    color: #8492a6;
+    font-size: 11px;
+}
+
+/* REPORT SUMMARY */
+
+.health-report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 18px;
+}
+
+.health-report-box {
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.health-report-box small {
+    display: block;
+    color: #8492a6;
+    font-size: 10px;
+    margin-bottom: 9px;
+}
+
+.health-report-box strong {
+    font-size: 20px;
+    color: #003366;
+}
+
+/* MODAL */
+
+.health-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,45,.58);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.health-modal-overlay.show {
+    display: flex;
+}
+
+.health-modal {
+    width: 100%;
+    max-width: 580px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.health-modal-header {
+    background: #003366;
+    color: white;
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.health-modal-header h3 {
+    font-size: 13px;
+    margin: 0;
+}
+
+.health-modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.health-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.health-detail-row {
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0f4;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 11px;
+}
+
+.health-detail-row span:first-child {
+    color: #8492a6;
+}
+
+.health-detail-row strong {
+    color: #263c56;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.health-stack {
+    margin-top: 15px;
+    background: #172638;
+    color: #d9e5f2;
+    padding: 14px;
+    border-radius: 7px;
+    font-family: monospace;
+    font-size: 10px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 1000px) {
+    .health-stats,
+    .health-service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .health-page {
+        padding: 14px;
+    }
+
+    .health-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .health-stat-card {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .health-stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .health-stat-card strong {
+        font-size: 18px;
+    }
+
+    .health-service-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .health-report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .health-input {
+        min-width: 100%;
+    }
+}
+
+
+    </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+ <nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item active">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+
+<div class="health-page">
+
+    <!-- HEADER -->
+    <div class="health-header">
+        <div>
+            <h2><i class="fa-solid fa-heart-pulse"></i> SYSTEM HEALTH & ERROR MONITORING</h2>
+            <p>Ufuatiliaji wa afya, usalama na changamoto za mfumo wa KKKT KAMETI.</p>
+        </div>
+
+        <div class="health-header-actions">
+            <button class="health-btn" onclick="exportHealthReport()">
+                <i class="fa-solid fa-download"></i> Export Report
+            </button>
+
+            <button class="health-btn primary" onclick="refreshHealthDashboard()">
+                <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- DEMO NOTICE -->
+    <div class="health-demo-notice">
+        <i class="fa-solid fa-circle-info"></i>
+        <strong>Demo Mode:</strong>
+        Hali zinazoonekana hapa ni za mfano. Dashboard bado haijaunganishwa na Backend, MongoDB na huduma halisi za mfumo.
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="health-stats">
+
+        <div class="health-stat-card">
+            <div class="health-stat-icon">
+                <i class="fa-solid fa-bug"></i>
+            </div>
+            <div>
+                <small>Jumla ya Makosa</small>
+                <strong id="totalErrors">6</strong>
+            </div>
+        </div>
+
+        <div class="health-stat-card">
+            <div class="health-stat-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <small>Critical Errors</small>
+                <strong id="criticalErrors">1</strong>
+            </div>
+        </div>
+
+        <div class="health-stat-card">
+            <div class="health-stat-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+                <small>Hayajatatuliwa</small>
+                <strong id="openErrors">4</strong>
+            </div>
+        </div>
+
+        <div class="health-stat-card">
+            <div class="health-stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <small>Yaliyotatuliwa</small>
+                <strong id="resolvedErrors">2</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ALERT -->
+    <div class="health-alert">
+        <i class="fa-solid fa-bell"></i>
+        <div>
+            <strong>Emergency Notifications</strong>
+            <p id="healthAlertText">
+                Hakuna tahadhari ya moja kwa moja iliyounganishwa. Mfumo utatoa taarifa hapa baada ya kuunganishwa na backend.
+            </p>
+        </div>
+    </div>
+
+    <!-- SYSTEM SERVICES -->
+    <div class="health-section">
+
+        <div class="health-section-heading">
+            <div>
+                <h3><i class="fa-solid fa-server"></i> SYSTEM SERVICES STATUS</h3>
+                <p>Hali ya huduma muhimu za mfumo.</p>
+            </div>
+            <span class="health-status unknown">Haijaunganishwa</span>
+        </div>
+
+        <div class="health-service-grid">
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-server health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">Backend Server</div>
+            </div>
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-database health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">MongoDB</div>
+            </div>
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-code health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">API Services</div>
+            </div>
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-folder-open health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">GridFS</div>
+            </div>
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-right-to-bracket health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">Login System</div>
+            </div>
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-cloud-arrow-up health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">File Uploads</div>
+            </div>
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-shield-halved health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">System Security</div>
+            </div>
+
+            <div class="health-service">
+                <div class="health-service-top">
+                    <i class="fa-solid fa-bug health-service-icon"></i>
+                    <span class="health-status unknown">Unknown</span>
+                </div>
+                <div class="health-service-name">System Errors</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ERROR LOGS -->
+    <div class="health-section">
+
+        <div class="health-section-heading">
+            <div>
+                <h3><i class="fa-solid fa-list-check"></i> SYSTEM ERROR LOGS</h3>
+                <p>Orodha ya makosa yaliyotokea ndani ya mfumo.</p>
+            </div>
+        </div>
+
+        <div class="health-toolbar">
+
+            <div class="health-filters">
+                <input type="text" class="health-input"
+                       id="healthSearch"
+                       placeholder="Tafuta kosa..."
+                       oninput="filterHealthLogs()">
+
+                <select class="health-select" id="healthTypeFilter"
+                        onchange="filterHealthLogs()">
+                    <option value="all">Aina zote</option>
+                    <option value="Login">Login</option>
+                    <option value="Database">Database</option>
+                    <option value="Save">Kuhifadhi taarifa</option>
+                    <option value="Upload">File Upload</option>
+                    <option value="API">API</option>
+                    <option value="Security">Security</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select class="health-select" id="healthStatusFilter"
+                        onchange="filterHealthLogs()">
+                    <option value="all">Hali zote</option>
+                    <option value="open">Hayajatatuliwa</option>
+                    <option value="resolved">Yametatuliwa</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="health-table-wrap">
+            <table class="health-table">
+                <thead>
+                    <tr>
+                        <th>Error ID</th>
+                        <th>Aina</th>
+                        <th>Maelezo</th>
+                        <th>Severity</th>
+                        <th>Tarehe / Muda</th>
+                        <th>Hali</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="healthLogsBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- REPORTS -->
+    <div class="health-section">
+
+        <div class="health-section-heading">
+            <div>
+                <h3><i class="fa-solid fa-chart-column"></i> ERROR REPORT SUMMARY</h3>
+                <p>Muhtasari wa makosa kwa hali ya sasa ya demo.</p>
+            </div>
+        </div>
+
+        <div class="health-report-grid">
+
+            <div class="health-report-box">
+                <small>Login Errors</small>
+                <strong id="loginErrorCount">0</strong>
+            </div>
+
+            <div class="health-report-box">
+                <small>Database Errors</small>
+                <strong id="databaseErrorCount">0</strong>
+            </div>
+
+            <div class="health-report-box">
+                <small>Upload Errors</small>
+                <strong id="uploadErrorCount">0</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ERROR DETAILS MODAL -->
+<div class="health-modal-overlay" id="healthModal">
+    <div class="health-modal">
+
+        <div class="health-modal-header">
+            <h3><i class="fa-solid fa-bug"></i> ERROR DETAILS</h3>
+            <button class="health-modal-close" onclick="closeHealthModal()">
+                &times;
+            </button>
+        </div>
+
+        <div class="health-modal-body" id="healthModalBody"></div>
+
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+<script>
+
+/* ==========================================
+   KKKT KAMETI - LIVE SYSTEM HEALTH
+   BACKEND + MONGODB CONNECTION
+========================================== */
+
+const HEALTH_API = 'https://kms-api-f5rm.onrender.com/api';
+
+let healthLogs = [];
+let healthServices = {};
+let healthLoading = false;
+
+
+/* ==========================================
+   AUTHENTICATION
+========================================== */
+
+function getHealthToken() {
+    return sessionStorage.getItem('adminToken');
+}
+
+
+async function healthFetch(endpoint, options = {}) {
+
+    const token = getHealthToken();
+
+    if (!token) {
+        throw new Error(
+            'Token haijapatikana. Tafadhali ingia tena kama Super Admin.'
+        );
+    }
+
+    const response = await fetch(
+        `${HEALTH_API}${endpoint}`,
+        {
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+                ...(options.headers || {})
+            }
+        }
+    );
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error('Backend imerudisha majibu yasiyo sahihi.');
+    }
+
+    if (response.status === 401) {
+        throw new Error(
+            'Session imeisha au token si sahihi. Tafadhali ingia tena.'
+        );
+    }
+
+    if (response.status === 403) {
+        throw new Error(
+            'Huruhusiwi kutumia System Health. Ingia kama Super Admin.'
+        );
+    }
+
+    if (!response.ok || !result.success) {
+        throw new Error(
+            result.message || `Hitilafu ya Server: ${response.status}`
+        );
+    }
+
+    return result;
+}
+
+
+/* ==========================================
+   FORMAT DATA
+========================================== */
+
+function healthFormatDate(date) {
+
+    if (!date) return '-';
+
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) {
+        return String(date);
+    }
+
+    return parsed.toLocaleString('en-GB', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+
+function healthMapType(type) {
+
+    const types = {
+        API: 'API',
+        DATABASE: 'Database',
+        AUTH: 'Login',
+        UPLOAD: 'Upload',
+        SYSTEM: 'System'
+    };
+
+    return types[type] || type || 'System';
+}
+
+
+function healthMapSeverity(severity) {
+
+    const levels = {
+        INFO: 'medium',
+        WARNING: 'high',
+        CRITICAL: 'critical'
+    };
+
+    return levels[severity] || 'medium';
+}
+
+
+function healthMapStatus(status) {
+
+    return status === 'RESOLVED'
+        ? 'resolved'
+        : 'open';
+}
+
+
+function healthMapError(error) {
+
+    return {
+        id: error._id,
+        type: healthMapType(error.type),
+        title: error.message || 'System Error',
+        message: error.message || '',
+        severity: healthMapSeverity(error.severity),
+        date: healthFormatDate(error.createdAt),
+        status: healthMapStatus(error.status),
+        source: `${error.route || 'System'} ${error.method || ''}`.trim(),
+        details: error.message || '',
+        stack:
+            `HTTP Status: ${error.statusCode || '-'}\n` +
+            `Route: ${error.route || '-'}\n` +
+            `Method: ${error.method || '-'}\n` +
+            `Resolved By: ${error.resolvedBy || '-'}\n` +
+            `Created At: ${healthFormatDate(error.createdAt)}`
+    };
+}
+
+
+/* ==========================================
+   SYSTEM SERVICE STATUS
+========================================== */
+
+function updateHealthServices(services) {
+
+    healthServices = services || {};
+
+    const serviceCards = document.querySelectorAll(
+        '.health-service'
+    );
+
+    const serviceMapping = [
+    'backend',
+    'database',
+    'api',
+    'gridfs',
+    'authentication',
+    'fileUploads',
+    'systemSecurity',
+    'systemErrors'
+];
+
+    serviceCards.forEach((card, index) => {
+
+        const key = serviceMapping[index];
+
+        if (!key) return;
+
+        const service = healthServices[key];
+
+        if (!service) return;
+
+        const statusElement = card.querySelector(
+            '.health-status'
+        );
+
+        if (!statusElement) return;
+
+        const status = service.status || 'UNKNOWN';
+
+        statusElement.className = 'health-status';
+
+        if (status === 'ONLINE') {
+
+            statusElement.classList.add('online');
+            statusElement.textContent = 'ONLINE';
+
+        } else if (status === 'OFFLINE') {
+
+            statusElement.classList.add('offline');
+            statusElement.textContent = 'OFFLINE';
+
+        } else {
+
+            statusElement.classList.add('unknown');
+            statusElement.textContent = 'UNKNOWN';
+        }
+    });
+
+    /*
+       Huduma ambazo backend bado haijapima
+       hazitaonyeshwa kama ONLINE kwa kubahatisha.
+    */
+
+    serviceCards.forEach((card, index) => {
+
+        if (index < 8) return;
+
+        const statusElement = card.querySelector(
+            '.health-status'
+        );
+
+        if (!statusElement) return;
+
+        statusElement.className = 'health-status unknown';
+        statusElement.textContent = 'NOT CHECKED';
+    });
+}
+
+
+function updateHealthConnectionNotice(connected, message = '') {
+
+    const notice = document.querySelector(
+        '.health-demo-notice'
+    );
+
+    if (!notice) return;
+
+    if (connected) {
+
+        notice.innerHTML = `
+            <i class="fa-solid fa-circle-check"></i>
+            <strong>Live System:</strong>
+            Dashboard imeunganishwa na Backend na MongoDB.
+        `;
+
+    } else {
+
+        notice.innerHTML = `
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <strong>Connection Error:</strong>
+            ${escapeHealth(message)}
+        `;
+    }
+}
+
+
+/* ==========================================
+   RENDER ERROR LOGS
+========================================== */
+
+function renderHealthLogs(data = healthLogs) {
+
+    const body = document.getElementById(
+        'healthLogsBody'
+    );
+
+    if (!body) return;
+
+    if (!data.length) {
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="7" class="health-empty">
+                    Hakuna makosa yaliyopatikana kwenye database.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    body.innerHTML = data.map(log => `
+
+        <tr>
+
+            <td>
+                <strong>${escapeHealth(log.id)}</strong>
+            </td>
+
+            <td>
+                <span class="health-type">
+                    ${escapeHealth(log.type)}
+                </span>
+            </td>
+
+            <td>
+                ${escapeHealth(log.title)}
+            </td>
+
+            <td>
+                <span class="health-severity ${log.severity}">
+                    ${escapeHealth(log.severity.toUpperCase())}
+                </span>
+            </td>
+
+            <td>
+                ${escapeHealth(log.date)}
+            </td>
+
+            <td>
+                <span class="health-resolution ${log.status}">
+                    ${log.status === 'open'
+                        ? 'Haijatatuliwa'
+                        : 'Imetatuliwa'}
+                </span>
+            </td>
+
+            <td>
+                <button
+                    class="health-view-btn"
+                    onclick="viewHealthError('${escapeHealth(log.id)}')">
+
+                    <i class="fa-solid fa-eye"></i>
+                    View
+
+                </button>
+            </td>
+
+        </tr>
+
+    `).join('');
+}
+
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+function updateHealthStatistics() {
+
+    const total = healthLogs.length;
+
+    const critical = healthLogs.filter(
+        x => x.severity === 'critical' &&
+             x.status === 'open'
+    ).length;
+
+    const open = healthLogs.filter(
+        x => x.status === 'open'
+    ).length;
+
+    const resolved = healthLogs.filter(
+        x => x.status === 'resolved'
+    ).length;
+
+    document.getElementById('totalErrors').textContent =
+        total;
+
+    document.getElementById('criticalErrors').textContent =
+        critical;
+
+    document.getElementById('openErrors').textContent =
+        open;
+
+    document.getElementById('resolvedErrors').textContent =
+        resolved;
+
+
+    const loginCount = healthLogs.filter(
+        x => x.type === 'Login'
+    ).length;
+
+    const databaseCount = healthLogs.filter(
+        x => x.type === 'Database'
+    ).length;
+
+    const uploadCount = healthLogs.filter(
+        x => x.type === 'Upload'
+    ).length;
+
+
+    const loginElement = document.getElementById(
+        'loginErrorCount'
+    );
+
+    const databaseElement = document.getElementById(
+        'databaseErrorCount'
+    );
+
+    const uploadElement = document.getElementById(
+        'uploadErrorCount'
+    );
+
+    if (loginElement) {
+        loginElement.textContent = loginCount;
+    }
+
+    if (databaseElement) {
+        databaseElement.textContent = databaseCount;
+    }
+
+    if (uploadElement) {
+        uploadElement.textContent = uploadCount;
+    }
+
+
+    const alertText = document.getElementById(
+        'healthAlertText'
+    );
+
+    if (alertText) {
+
+        if (critical > 0) {
+
+            alertText.textContent =
+                `Kuna makosa ${critical} muhimu ambayo bado hayajatatuliwa.`;
+
+        } else if (open > 0) {
+
+            alertText.textContent =
+                `Kuna makosa ${open} yanayosubiri kutatuliwa.`;
+
+        } else {
+
+            alertText.textContent =
+                'Hakuna makosa yaliyo wazi kwenye kumbukumbu za mfumo.';
+        }
+    }
+}
+
+
+/* ==========================================
+   FILTER ERROR LOGS
+========================================== */
+
+function filterHealthLogs() {
+
+    const searchElement = document.getElementById(
+        'healthSearch'
+    );
+
+    const typeElement = document.getElementById(
+        'healthTypeFilter'
+    );
+
+    const statusElement = document.getElementById(
+        'healthStatusFilter'
+    );
+
+    const search = (
+        searchElement?.value || ''
+    ).toLowerCase();
+
+    const type = typeElement?.value || 'all';
+
+    const status = statusElement?.value || 'all';
+
+
+    const typeAliases = {
+        API: ['API'],
+        Database: ['Database'],
+        Login: ['Login'],
+        Upload: ['Upload'],
+        Save: ['API', 'System'],
+        Security: ['Login', 'System'],
+        System: ['System']
+    };
+
+
+    const filtered = healthLogs.filter(log => {
+
+        const matchesSearch =
+            String(log.id).toLowerCase().includes(search) ||
+            log.title.toLowerCase().includes(search) ||
+            log.message.toLowerCase().includes(search) ||
+            log.source.toLowerCase().includes(search);
+
+        const allowedTypes = typeAliases[type] || [type];
+
+        const matchesType =
+            type === 'all' ||
+            allowedTypes.includes(log.type);
+
+        const matchesStatus =
+            status === 'all' ||
+            log.status === status;
+
+        return (
+            matchesSearch &&
+            matchesType &&
+            matchesStatus
+        );
+    });
+
+    renderHealthLogs(filtered);
+}
+
+
+/* ==========================================
+   VIEW ERROR DETAILS
+========================================== */
+
+function viewHealthError(id) {
+
+    const log = healthLogs.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!log) return;
+
+    document.getElementById(
+        'healthModalBody'
+    ).innerHTML = `
+
+        <div class="health-detail-row">
+            <span>Error ID</span>
+            <strong>${escapeHealth(log.id)}</strong>
+        </div>
+
+        <div class="health-detail-row">
+            <span>Aina ya kosa</span>
+            <strong>${escapeHealth(log.type)}</strong>
+        </div>
+
+        <div class="health-detail-row">
+            <span>Severity</span>
+            <strong>${escapeHealth(log.severity.toUpperCase())}</strong>
+        </div>
+
+        <div class="health-detail-row">
+            <span>Tarehe</span>
+            <strong>${escapeHealth(log.date)}</strong>
+        </div>
+
+        <div class="health-detail-row">
+            <span>Chanzo</span>
+            <strong>${escapeHealth(log.source)}</strong>
+        </div>
+
+        <div class="health-detail-row">
+            <span>Hali</span>
+            <strong>
+                ${log.status === 'open'
+                    ? 'Haijatatuliwa'
+                    : 'Imetatuliwa'}
+            </strong>
+        </div>
+
+        <div class="health-detail-row">
+            <span>Maelezo</span>
+            <strong>${escapeHealth(log.message)}</strong>
+        </div>
+
+        <h4 style="color:#003366;margin:18px 0 8px;font-size:11px;">
+            Technical Details
+        </h4>
+
+        <div class="health-stack">
+            ${escapeHealth(log.stack)}
+        </div>
+
+        <div style="margin-top:18px;text-align:right;">
+
+            ${log.status === 'open' ? `
+
+                <button
+                    class="health-btn primary"
+                    onclick="resolveHealthError('${escapeHealth(log.id)}')">
+
+                    <i class="fa-solid fa-check"></i>
+                    Mark as Resolved
+
+                </button>
+
+            ` : `
+
+                <span class="health-resolution resolved">
+                    <i class="fa-solid fa-check-circle"></i>
+                    Kosa limetatuliwa
+                </span>
+
+            `}
+
+        </div>
+    `;
+
+    document.getElementById(
+        'healthModal'
+    ).classList.add('show');
+}
+
+
+/* ==========================================
+   RESOLVE ERROR IN MONGODB
+========================================== */
+
+async function resolveHealthError(id) {
+
+    const log = healthLogs.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!log || log.status === 'resolved') return;
+
+    const confirmed = confirm(
+        'Una uhakika unataka kuweka kosa hili kuwa limetatuliwa?'
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const result = await healthFetch(
+            `/system-errors/${encodeURIComponent(id)}/resolve`,
+            {
+                method: 'PATCH'
+            }
+        );
+
+        alert(
+            result.message || 'Kosa limetatuliwa kikamilifu.'
+        );
+
+        await refreshHealthDashboard();
+
+        viewHealthError(id);
+
+    } catch (error) {
+
+        console.error(
+            'Resolve Error:',
+            error
+        );
+
+        alert(error.message);
+    }
+}
+
+
+/* ==========================================
+   CLOSE MODAL
+========================================== */
+
+function closeHealthModal() {
+
+    document.getElementById(
+        'healthModal'
+    ).classList.remove('show');
+}
+
+
+/* ==========================================
+   REFRESH LIVE DASHBOARD
+========================================== */
+
+async function refreshHealthDashboard() {
+
+    if (healthLoading) return;
+
+    healthLoading = true;
+
+    try {
+
+        const [healthResult, errorsResult] =
+            await Promise.all([
+
+                healthFetch('/system-health'),
+
+                healthFetch(
+                    '/system-errors?page=1&limit=100'
+                )
+
+            ]);
+
+
+        /* SERVICE STATUS */
+
+        updateHealthServices(
+            healthResult.services
+        );
+
+
+        /* ERROR RECORDS */
+
+        healthLogs = (
+            errorsResult.errors || []
+        ).map(healthMapError);
+
+
+        /* STATISTICS */
+
+        updateHealthStatistics();
+
+
+        /* FILTERS */
+
+        filterHealthLogs();
+
+
+        /* CONNECTION NOTICE */
+
+        updateHealthConnectionNotice(true);
+
+
+        console.log(
+            'KKKT System Health:',
+            healthResult
+        );
+
+        console.log(
+            'KKKT System Errors:',
+            errorsResult
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            'System Health Error:',
+            error
+        );
+
+        updateHealthConnectionNotice(
+            false,
+            error.message
+        );
+
+        const body = document.getElementById(
+            'healthLogsBody'
+        );
+
+        if (body) {
+
+            body.innerHTML = `
+                <tr>
+                    <td colspan="7" class="health-empty">
+                        ${escapeHealth(error.message)}
+                    </td>
+                </tr>
+            `;
+        }
+
+        alert(
+            'Imeshindikana kusasisha System Health:\n\n' +
+            error.message
+        );
+
+    } finally {
+
+        healthLoading = false;
+    }
+}
+
+
+/* ==========================================
+   EXPORT REAL ERROR REPORT
+========================================== */
+
+function exportHealthReport() {
+
+    if (!healthLogs.length) {
+
+        alert(
+            'Hakuna taarifa za makosa za kutoa kwenye ripoti.'
+        );
+
+        return;
+    }
+
+    const headings = [
+        'Error ID',
+        'Type',
+        'Title',
+        'Severity',
+        'Date',
+        'Status',
+        'Source'
+    ];
+
+    const rows = healthLogs.map(log => [
+
+        log.id,
+        log.type,
+        log.title,
+        log.severity,
+        log.date,
+        log.status,
+        log.source
+
+    ]);
+
+    const csv = [headings, ...rows]
+
+        .map(row => row.map(value =>
+
+            '"' +
+            String(value ?? '').replace(/"/g, '""') +
+            '"'
+
+        ).join(','))
+
+        .join('\n');
+
+
+    const blob = new Blob(
+        ['\uFEFF' + csv],
+        {
+            type: 'text/csv;charset=utf-8;'
+        }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+
+    link.download =
+        'KKKT-System-Error-Report.csv';
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+
+/* ==========================================
+   HTML SECURITY
+========================================== */
+
+function escapeHealth(value) {
+
+    return String(value ?? '').replace(
+        /[&<>"']/g,
+        char => ({
+
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+
+        })[char]
+    );
+}
+
+
+/* ==========================================
+   EVENT LISTENERS
+========================================== */
+
+document.getElementById(
+    'healthModal'
+).addEventListener('click', function(event) {
+
+    if (event.target === this) {
+        closeHealthModal();
+    }
+
+});
+
+
+const healthSearch = document.getElementById(
+    'healthSearch'
+);
+
+const healthTypeFilter = document.getElementById(
+    'healthTypeFilter'
+);
+
+const healthStatusFilter = document.getElementById(
+    'healthStatusFilter'
+);
+
+if (healthSearch) {
+    healthSearch.addEventListener(
+        'input',
+        filterHealthLogs
+    );
+}
+
+if (healthTypeFilter) {
+    healthTypeFilter.addEventListener(
+        'change',
+        filterHealthLogs
+    );
+}
+
+if (healthStatusFilter) {
+    healthStatusFilter.addEventListener(
+        'change',
+        filterHealthLogs
+    );
+}
+
+
+/* ==========================================
+   INITIALIZE DASHBOARD
+========================================== */
+
+document.addEventListener(
+    'DOMContentLoaded',
+    function() {
+
+        renderHealthLogs();
+
+        updateHealthStatistics();
+
+        refreshHealthDashboard();
+
+    }
+);
+
+</script>
+</body>
+</html>

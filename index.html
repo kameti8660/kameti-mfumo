@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --analysis-primary-color: #003366;
+            --analysis-primary-light: #1e88e5;
+            --analysis-bg-color: #f4f6f9;
+            --analysis-card-bg: #ffffff;
+            --analysis-text-main: #333;
+            --analysis-border-color: #cbd5e1;
+            --analysis-success-color: #2e7d32;
+            --analysis-danger-color: #d32f2f;
+            --analysis-warning-color: #ed6c02;
+            --analysis-purple-color: #7b1fa2;
+            --analysis-teal-color: #00796b;
+            --analysis-radius: 8px;
+            --analysis-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Total Balance Banner */
+        .analysis-balance-banner {
+            font-size: 0.85rem; 
+            opacity: 0.9;  
+            font-weight: 500;  
+            border-radius: 8px; 
+            text-align: left; 
+            margin-bottom: 5px; 
+            box-shadow: 0 4px 10px rgba(0, 51, 102, 0.2); 
+        }
+        .analysis-balance-banner h3 { 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            opacity: 0.9; 
+            margin-bottom: 5px; 
+        }
+        .analysis-balance-banner .analysis-balance-value { 
+            font-size: 1.0rem; 
+            font-weight: bold; 
+            color: #4caf50; 
+        }
+         .analysis-balance-sub { 
+            font-size: 0.85rem; 
+            opacity: 0.9;  
+            font-weight: 500;
+            padding-bottom: 5px; 
+        }
+
+        /* Filter Section kwa ajili ya Mapato na Matumizi */
+        .analysis-filter-container { background: #e2e8f0; padding: 5px 8px; border-radius: 6px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.85rem; }
+        .analysis-filter-container label { font-weight: bold; color: var(--analysis-primary-color); }
+        .analysis-filter-container input[type="date"] { padding: 5px 8px; border: 1px solid var(--analysis-border-color); border-radius: 4px; font-size: 0.85rem; }
+        .analysis-filter-btn { background: var(--analysis-primary-color); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .analysis-filter-btn:hover { background: var(--analysis-primary-light); }
+        .analysis-reset-btn { background: #64748b; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .analysis-reset-btn:hover { background: #475569; }
+
+        /* Stats Grid Cards */
+        .analysis-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .analysis-stat-card { background: #f8fafc; border: 1px solid var(--analysis-border-color); border-radius: 8px; padding: 15px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .analysis-stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.08); border-color: var(--analysis-primary-color); }
+        .analysis-stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
+        .analysis-stat-card.analysis-blue::before { background: var(--analysis-primary-color); }
+        .analysis-stat-card.analysis-green::before { background: var(--analysis-success-color); }
+        .analysis-stat-card.analysis-red::before { background: var(--analysis-danger-color); }
+        .analysis-stat-card.analysis-purple::before { background: var(--analysis-purple-color); }
+        .analysis-stat-card.analysis-warning::before { background: var(--analysis-warning-color); }
+        .analysis-stat-card.analysis-teal::before { background: var(--analysis-teal-color); }
+
+        .analysis-stat-card h3 { font-size: 0.78rem; color: #555; text-transform: uppercase; margin-bottom: 5px; }
+        .analysis-stat-card .analysis-value { font-size: 1.25rem; font-weight: bold; color: var(--analysis-text-main); }
+        .analysis-stat-card .analysis-sub-text { font-size: 0.72rem; color: #777; margin-top: 3px; }
+
+        /* Chart Section */
+        .analysis-chart-container { background: #f8fafc; border: 1px solid var(--analysis-border-color); border-radius: 8px; padding: 20px; margin-bottom: 25px; }
+
+        /* Section Titles */
+        .analysis-section-title { font-size: 1.05rem; color: var(--analysis-primary-color); margin: 25px 0 12px 0; padding-bottom: 5px; border-bottom: 2px solid #eef2f6; font-weight: bold; }
+
+        /* Tables */
+        .analysis-history-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; margin-bottom: 20px; }
+        .analysis-history-table th, .analysis-history-table td { border: 1px solid var(--analysis-border-color); padding: 10px 12px; text-align: left; }
+        .analysis-history-table th { background: #f1f5f9; font-weight: 700; }
+
+        /* Modal Styles */
+        .analysis-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+        .analysis-modal-content { background: #ffffff; padding: 25px; border-radius: 8px; width: 90%; max-width: 650px; max-height: 80vh; overflow-y: auto; position: relative; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .analysis-close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; font-weight: bold; color: #aaa; cursor: pointer; }
+        .analysis-close-modal:hover { color: #000; }
+        .analysis-modal-title { font-size: 1.1rem; color: var(--analysis-primary-color); margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+    </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+<nav class="nav-links">
+    <a href="index.html" class="nav-item active" data-nav="dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+
+    <a href="registration.html" class="nav-item" data-nav="registration">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+
+    <a href="ingiza_sadaka.html" class="nav-item" data-nav="sadaka">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+
+    <a href="jumuia_vikundi.html" class="nav-item" data-nav="vitengo">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+
+    <a href="washarika_list.html" class="nav-item" data-nav="washarika">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+
+    <a href="ndoa.html" class="nav-item" data-nav="ndoa">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+
+    <a href="ubatizo.html" class="nav-item" data-nav="ubatizo">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+
+    <a href="kipaimara.html" class="nav-item" data-nav="kipaimara">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+
+    <a href="sms.html" class="nav-item" data-nav="muumini">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+
+    <a href="matumizi.html" class="nav-item" data-nav="matumizi">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+
+    <a href="watumiaji.html" class="nav-item" data-admin-only="true">
+        <i class="fa-solid fa-users-gear"></i>
+        <span>WATUMIAJI</span>
+    </a>
+    <a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <div class="container">
+
+    <div class="dash-header">
+        <h2>UCHAMBUZI WA TAKWIMU NA DATA USH-KAMETI</h2>
+        <h3>Muhtasari wa Waumini, Idadi, Fedha na Michango ya Usharika</h3>
+    </div>
+
+    <div class="content">
+
+        <!-- TOTAL BALANCE BANNER -->
+        <div class="analysis-balance-banner">
+            <h3>Salio Halisi la Fedha (Net Balance)</h3>
+            <p class="analysis-balance-value" id="analysisTotalBalanceValue">0 TZS</p>
+            <div class="analysis-balance-sub" id="analysisTotalBalanceSubText">Mapato Yote: 0 TZS | Matumizi Yote: 0 TZS</div>
+        </div>
+
+        <!-- SEHEMU YA CHUJIO LA TAREHE (KWA MAPATO NA MATUMIZI TU) -->
+        <div class="analysis-filter-container">
+            <label>Chuja Tarehe (Mapato/Matumizi):</label>
+            <span>Kuanzia:</span>
+            <input type="date" id="analysisStartDate">
+            <span>Hadi:</span>
+            <input type="date" id="analysisEndDate">
+            <button class="analysis-filter-btn" onclick="analysisApplyDateFilter()">Chuja</button>
+            <button class="analysis-reset-btn" onclick="analysisResetDateFilter()">Onyesha ya Mwaka</button>
+        </div>
+
+        <!-- KPI SUMMARY CARDS (AGE & GENDER) -->
+        <div class="analysis-stats-grid">
+            <div class="analysis-stat-card analysis-blue" onclick="analysisOpenModal('total')">
+                <h3>Jumla ya Waumini</h3>
+                <div class="analysis-value" id="analysisTotalWaumini">0</div>
+                <div class="analysis-sub-text">Wote Waliosajiliwa</div>
+            </div>
+            <div class="analysis-stat-card analysis-warning" onclick="analysisOpenModal('children')">
+                <h3>Watoto (0 - 15)</h3>
+                <div class="analysis-value" id="analysisTotalChildren">0</div>
+                <div class="analysis-sub-text">Bofya kuona orodha</div>
+            </div>
+            <div class="analysis-stat-card analysis-teal" onclick="analysisOpenModal('youth')">
+                <h3>Vijana (16 - 50)</h3>
+                <div class="analysis-value" id="analysisTotalYouth">0</div>
+                <div class="analysis-sub-text">Bofya kuona orodha</div>
+            </div>
+            <div class="analysis-stat-card analysis-purple" onclick="analysisOpenModal('elderly')">
+                <h3>Wazee (51+)</h3>
+                <div class="analysis-value" id="analysisTotalElderly">0</div>
+                <div class="analysis-sub-text">Bofya kuona orodha</div>
+            </div>
+        </div>
+
+        <!-- GENDER CARDS (0+ YEARS) -->
+        <div class="analysis-stats-grid">
+            <div class="analysis-stat-card analysis-blue" onclick="analysisOpenModal('male')">
+                <h3>Wanaume (Umri Wote)</h3>
+                <div class="analysis-value" id="analysisTotalMale">0</div>
+                <div class="analysis-sub-text">Bofya kuona orodha</div>
+            </div>
+            <div class="analysis-stat-card analysis-green" onclick="analysisOpenModal('female')">
+                <h3>Wanawake (Umri Wote)</h3>
+                <div class="analysis-value" id="analysisTotalFemale">0</div>
+                <div class="analysis-sub-text">Bofya kuona orodha</div>
+            </div>
+        </div>
+
+        <!-- FINANCIALS SUMMARY CARDS (INCLUDES MATUMIZI) -->
+        <div class="analysis-stats-grid">
+            <div class="analysis-stat-card analysis-teal">
+                <h3>Salio Sadaka za Kanisa</h3>
+                <div class="analysis-value" id="analysisTotalSadakaWaumini">0 TZS</div>
+                <div class="analysis-sub-text">Zaka, Sadaka na Ahadi</div>
+            </div>
+            <div class="analysis-stat-card analysis-blue">
+                <h3>Salio la Jumuia</h3>
+                <div class="analysis-value" id="analysisTotalSadakaJumuia">0 TZS</div>
+                <div class="analysis-sub-text">Baada ya matumizi</div>
+            </div>
+            <div class="analysis-stat-card analysis-purple">
+                <h3>Salio la Vikundi</h3>
+                <div class="analysis-value" id="analysisTotalSadakaVikundi">0 TZS</div>
+                <div class="analysis-sub-text">Baada ya matumizi</div>
+            </div>
+            <div class="analysis-stat-card analysis-green">
+                <h3>Salio la Idara</h3>
+                <div class="analysis-value" id="analysisTotalSadakaIdara">0 TZS</div>
+                <div class="analysis-sub-text">Baada ya matumizi</div>
+            </div>
+            <div class="analysis-stat-card analysis-red">
+                <h3>Matumizi Yote</h3>
+                <div class="analysis-value" id="analysisTotalMatumiziValue" style="color: var(--analysis-danger-color);">0 TZS</div>
+                <div class="analysis-sub-text">Fedha zilizotumiwa</div>
+            </div>
+        </div>
+
+        <!-- MONTHLY INCOME CHART -->
+        <div class="analysis-section-title"><span>Grafu ya Mapato Kulingana na Mwezi</span></div>
+        <div class="analysis-chart-container">
+            <canvas id="analysisMonthlyIncomeChart" height="100"></canvas>
+        </div>
+
+        <!-- DETAILED BREAKDOWN TABLES -->
+        <div class="analysis-section-title"><span>Uchambuzi kwa Kila Jumuia</span></div>
+        <table class="analysis-history-table">
+            <thead>
+                <tr>
+                    <th>Jina la Jumuia</th>
+                    <th>Idadi ya Waumini</th>
+                    <th>Makusanyo Yote</th>
+                    <th>Matumizi</th>
+                    <th>Salio Halisi (TZS)</th>
+                </tr>
+            </thead>
+            <tbody id="analysisJumuiaStatsBody">
+                <tr><td colspan="5" style="text-align: center; color: #888;">Hakuna data za kutosha.</td></tr>
+            </tbody>
+        </table>
+
+        <div class="analysis-section-title"><span>Uchambuzi kwa Kila Kikundi</span></div>
+        <table class="analysis-history-table">
+            <thead>
+                <tr>
+                    <th>Jina la Kikundi</th>
+                    <th>Idadi ya Waumini</th>
+                    <th>Makusanyo Yote</th>
+                    <th>Matumizi</th>
+                    <th>Salio Halisi (TZS)</th>
+                </tr>
+            </thead>
+            <tbody id="analysisVikundiStatsBody">
+                <tr><td colspan="5" style="text-align: center; color: #888;">Hakuna vikundi vilivyosajiliwa.</td></tr>
+            </tbody>
+        </table>
+
+        <div class="analysis-section-title"><span>Uchambuzi kwa Kila Idara</span></div>
+        <table class="analysis-history-table">
+            <thead>
+                <tr>
+                    <th>Jina la Idara</th>
+                    <th>Idadi ya Waumini</th>
+                    <th>Makusanyo Yote</th>
+                    <th>Matumizi</th>
+                    <th>Salio Halisi (TZS)</th>
+                </tr>
+            </thead>
+            <tbody id="analysisIdaraStatsBody">
+                <tr><td colspan="5" style="text-align: center; color: #888;">Hakuna idara zilizosajiliwa.</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<!-- MODAL YA KUONYESHA ORODHA YA WAUMINI -->
+<div id="analysisMembersModal" class="analysis-modal">
+    <div class="analysis-modal-content">
+        <span class="analysis-close-modal" onclick="analysisCloseModal()">&times;</span>
+        <div class="analysis-modal-title" id="analysisModalTitle">Orodha ya Waumini</div>
+        <table class="analysis-history-table" style="margin-top: 0;">
+            <thead>
+                <tr>
+                    <th>Na.</th>
+                    <th>Jina Kamili</th>
+                    <th>Umri</th>
+                    <th>Jinsia</th>
+                    <th>Simu</th>
+                </tr>
+            </thead>
+            <tbody id="analysisModalTableBody">
+                <!-- Data itaingizwa hapa -->
+            </tbody>
+        </table>
+    </div>
+</div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+    <script>
+let analysisGlobalWasharika = [];
+let analysisAllPeopleCalculated = [];
+let analysisSadakaList = [];
+let analysisJumuiaSadakaList = [];
+let analysisVikundiSadakaList = [];
+let analysisIdaraSadakaList = [];
+let analysisMatumiziList = [];
+
+function analysisSafeGetLocalStorage(analysisKeyNames) {
+    for (let analysisKey of analysisKeyNames) {
+        try {
+            const analysisData = localStorage.getItem(analysisKey);
+            if (analysisData) {
+                const analysisParsed = JSON.parse(analysisData);
+                if (Array.isArray(analysisParsed)) return analysisParsed;
+            }
+        } catch (analysisErr) {
+            console.warn("Hitilafu imetokea kusoma storage ya: " + analysisKey, analysisErr);
+        }
+    }
+    return [];
+}
+
+function analysisCalculateExactAge(analysisBirthDateString) {
+    if (!analysisBirthDateString) return null;
+    const analysisBirthDate = new Date(analysisBirthDateString);
+    if (isNaN(analysisBirthDate.getTime())) return null;
+
+    const analysisToday = new Date();
+    let analysisAge = analysisToday.getFullYear() - analysisBirthDate.getFullYear();
+    const analysisMonthDiff = analysisToday.getMonth() - analysisBirthDate.getMonth();
+
+    if (analysisMonthDiff < 0 || (analysisMonthDiff === 0 && analysisToday.getDate() < analysisBirthDate.getDate())) {
+        analysisAge--;
+    }
+    return analysisAge;
+}
+
+function analysisParseAmount(analysisItem) {
+    if (!analysisItem) return 0;
+    const analysisVal = analysisItem.amount || analysisItem.kiasi || analysisItem.fedha || analysisItem.total || 0;
+    if (typeof analysisVal === 'string') {
+        const analysisCleaned = parseFloat(analysisVal.replace(/[^0-9.]/g, ''));
+        return isNaN(analysisCleaned) ? 0 : analysisCleaned;
+    }
+    return parseFloat(analysisVal) || 0;
+}
+
+function analysisGetItemDate(analysisItem) {
+    if (!analysisItem) return null;
+    const analysisDStr = analysisItem.date || analysisItem.tarehe || analysisItem.tareheYaKutoa || analysisItem.createdAt;
+    if (!analysisDStr) return null;
+    const analysisDObj = new Date(analysisDStr);
+    return isNaN(analysisDObj.getTime()) ? null : analysisDObj;
+}
+
+function analysisGetMatumiziByChanzo(analysisChanzoKeywords, analysisListToUse = analysisMatumiziList) {
+    if (!Array.isArray(analysisChanzoKeywords)) {
+        analysisChanzoKeywords = [analysisChanzoKeywords];
+    }
+
+    return analysisListToUse.reduce((analysisSum, analysisItem) => {
+        const analysisChanzo = (analysisItem.chanzo || "")
+            .toLowerCase()
+            .trim();
+
+        const analysisMatches = analysisChanzoKeywords.some(analysisKeyword =>
+            analysisChanzo.includes(String(analysisKeyword).toLowerCase().trim())
+        );
+
+        return analysisMatches
+            ? analysisSum + Number(analysisItem.kiasi || 0)
+            : analysisSum;
+    }, 0);
+}
+// JUMLA YA MATUMIZI YA KANISA
+function analysisGetMatumiziYaKanisa() {
+    const vyanzo = [
+        "sadaka za ahadi",
+        "sadaka za shukrani",
+        "sadaka za jengo",
+        "fungu la kumi"
+    ];
+
+    return analysisMatumiziList.reduce((sum, item) => {
+        const source = (item.chanzo || "").toLowerCase().trim();
+
+        if (vyanzo.includes(source)) {
+            return sum + Number(item.kiasi || 0);
+        }
+
+        return sum;
+    }, 0);
+}
+
+
+// JUMLA YA MATUMIZI YA JUMUIA, VIKUNDI AU IDARA
+function analysisGetMatumiziYaKundi(category, groupName = null) {
+    const prefixes = {
+        "Jumuia": "jumuia:",
+        "Kikundi": "vikundi:",
+        "Idara": "idara:"
+    };
+
+    const prefix = prefixes[category];
+
+    if (!prefix) return 0;
+
+    return analysisMatumiziList.reduce((sum, item) => {
+        const source = (item.chanzo || "").trim();
+
+        if (!source.toLowerCase().startsWith(prefix)) {
+            return sum;
+        }
+
+        if (groupName) {
+            const afterPrefix = source.slice(prefix.length).trim();
+            const savedGroupName = afterPrefix.split(" - ")[0].trim();
+
+            if (
+                savedGroupName.toLowerCase() !==
+                groupName.toLowerCase().trim()
+            ) {
+                return sum;
+            }
+        }
+
+        return sum + Number(item.kiasi || 0);
+    }, 0);
+}
+
+document.addEventListener("DOMContentLoaded", async function () {
+    try {
+        // PAKUA TAARIFA KUTOKA MONGODB
+        const [
+    analysisMembersResponse,
+    analysisGroupsResponse,
+    analysisOfferingsResponse,
+    analysisExpensesResponse
+] = await Promise.all([
+    fetch("https://kms-api-f5rm.onrender.com/api/members"),
+    fetch("https://kms-api-f5rm.onrender.com/api/groups"),
+    fetch("https://kms-api-f5rm.onrender.com/api/offerings"),
+    fetch("https://kms-api-f5rm.onrender.com/api/expenses")
+]);
+
+        const [
+    analysisMembersResult,
+    analysisGroupsResult,
+    analysisOfferingsResult,
+    analysisExpensesResult
+] = await Promise.all([
+    analysisMembersResponse.json(),
+    analysisGroupsResponse.json(),
+    analysisOfferingsResponse.json(),
+    analysisExpensesResponse.json()
+]);
+
+        if (!analysisMembersResponse.ok ||
+    !analysisGroupsResponse.ok ||
+    !analysisOfferingsResponse.ok ||
+    !analysisExpensesResponse.ok) {
+    throw new Error("Imeshindikana kupakua baadhi ya taarifa kutoka MongoDB.");
+}
+
+       if (!analysisMembersResult.success ||
+    !analysisGroupsResult.success ||
+    !analysisOfferingsResult.success ||
+    !analysisExpensesResult.success) {
+    throw new Error("MongoDB haijarudisha taarifa zote vizuri.");
+}
+
+        // WASHARIKA
+        analysisGlobalWasharika = analysisMembersResult.members || [];
+
+        // MAKUNDI
+        const analysisAllGroups = analysisGroupsResult.groups || [];
+
+        const analysisJumuiaList = analysisAllGroups.filter(
+            item => item.groupCategory === "Jumuia"
+        );
+
+        const analysisGroups = analysisAllGroups.filter(
+            item => item.groupCategory === "Kikundi"
+        );
+
+        const analysisIdaraList = analysisAllGroups.filter(
+            item => item.groupCategory === "Idara"
+        );
+
+        // SADAKA ZOTE
+        const analysisAllOfferings = analysisOfferingsResult.offerings || [];
+
+        analysisSadakaList = analysisAllOfferings.filter(
+    item => item.category === "Muumini" || item.category === "Kanisa"
+);
+
+        analysisJumuiaSadakaList = analysisAllOfferings.filter(
+            item => item.category === "Jumuia"
+        );
+
+        analysisVikundiSadakaList = analysisAllOfferings.filter(
+            item => item.category === "Kikundi"
+        );
+
+        analysisIdaraSadakaList = analysisAllOfferings.filter(
+            item => item.category === "Idara"
+        );
+
+        // MATUMIZI TUTAYAUNGANISHA BAADAYE
+        // POKEA MATUMIZI KUTOKA MONGODB
+analysisMatumiziList = (analysisExpensesResult.expenses || []).map(item => ({
+    id: item._id,
+    tarehe: item.date,
+    chanzo: item.source || "",
+    aina: item.type || "",
+    kiasi: Number(item.amount || 0),
+    mpokeaji: item.recipient || "",
+    maelezo: item.notes || ""
+}));
+
+        // HESABU TAARIFA ZA WASHARIKA
+        analysisAllPeopleCalculated = [];
+
+        analysisGlobalWasharika.forEach(analysisW => {
+            if (!analysisW) return;
+
+            const analysisFName = analysisW.firstName || "";
+            const analysisMName = analysisW.middleName || "";
+            const analysisLName = analysisW.lastName || "";
+
+            const analysisFullName =
+                `${analysisFName} ${analysisMName} ${analysisLName}`
+                .replace(/\s+/g, " ")
+                .trim() || "Jina Halijatambulika";
+
+            const analysisBirthStr =
+                analysisW.dob ||
+                analysisW.tareheYaKuzaliwa ||
+                analysisW.birthDate;
+
+            let analysisExactAge =
+                analysisCalculateExactAge(analysisBirthStr);
+
+            if (analysisExactAge === null) {
+                analysisExactAge =
+                    parseInt(analysisW.umri || analysisW.age) || 0;
+            }
+
+            const analysisRawGender =
+                (analysisW.gender || analysisW.jinsia || "")
+                .toLowerCase()
+                .trim();
+
+            let analysisGenderDisplay = "Haitambuliki";
+
+            if (
+                analysisRawGender.includes("mume") ||
+                analysisRawGender === "m" ||
+                analysisRawGender === "male" ||
+                analysisRawGender === "kiume"
+            ) {
+                analysisGenderDisplay = "Mume";
+            } else if (
+                analysisRawGender.includes("mke") ||
+                analysisRawGender === "f" ||
+                analysisRawGender === "female" ||
+                analysisRawGender === "kike"
+            ) {
+                analysisGenderDisplay = "Mke";
+            }
+
+            analysisAllPeopleCalculated.push({
+                name: analysisFullName,
+                age: analysisExactAge,
+                gender: analysisGenderDisplay,
+                phone: analysisW.phone || analysisW.simu || "-",
+                type: "msharika"
+            });
+        });
+
+        // TAKWIMU ZA UMRI NA JINSIA
+        const analysisChildrenList =
+            analysisAllPeopleCalculated.filter(p => p.age >= 0 && p.age <= 15);
+
+        const analysisYouthList =
+            analysisAllPeopleCalculated.filter(p => p.age >= 16 && p.age <= 50);
+
+        const analysisElderlyList =
+            analysisAllPeopleCalculated.filter(p => p.age >= 51);
+
+        const analysisMaleList =
+            analysisAllPeopleCalculated.filter(p => p.gender === "Mume");
+
+        const analysisFemaleList =
+            analysisAllPeopleCalculated.filter(p => p.gender === "Mke");
+
+        document.getElementById("analysisTotalWaumini").innerText =
+            analysisAllPeopleCalculated.length.toLocaleString();
+
+        document.getElementById("analysisTotalChildren").innerText =
+            analysisChildrenList.length.toLocaleString();
+
+        document.getElementById("analysisTotalYouth").innerText =
+            analysisYouthList.length.toLocaleString();
+
+        document.getElementById("analysisTotalElderly").innerText =
+            analysisElderlyList.length.toLocaleString();
+
+        document.getElementById("analysisTotalMale").innerText =
+            analysisMaleList.length.toLocaleString();
+
+        document.getElementById("analysisTotalFemale").innerText =
+            analysisFemaleList.length.toLocaleString();
+
+        // MAPATO YOTE TANGU KUANZA KWA MFUMO
+        const analysisTotalIncomeAllTime = analysisAllOfferings.reduce(
+            (sum, item) => sum + analysisParseAmount(item),
+            0
+        );
+
+        const analysisTotalExpenseAllTime = analysisMatumiziList.reduce(
+    (sum, item) => sum + Number(item.kiasi || 0),
+    0
+);
+
+        const analysisNetBalanceTotal =
+            analysisTotalIncomeAllTime - analysisTotalExpenseAllTime;
+
+        document.getElementById("analysisTotalBalanceValue").innerText =
+            analysisNetBalanceTotal.toLocaleString() + " TZS";
+
+        // SALIO KWA KILA KUNDI BAADA YA KUTOA MATUMIZI
+
+const analysisSalioSadakaWaumini =
+    analysisSadakaList.reduce(
+        (sum, item) => sum + analysisParseAmount(item), 0
+    ) - analysisGetMatumiziYaKanisa();
+
+const analysisSalioJumuia =
+    analysisJumuiaSadakaList.reduce(
+        (sum, item) => sum + analysisParseAmount(item), 0
+    ) - analysisGetMatumiziYaKundi("Jumuia");
+
+const analysisSalioVikundi =
+    analysisVikundiSadakaList.reduce(
+        (sum, item) => sum + analysisParseAmount(item), 0
+    ) - analysisGetMatumiziYaKundi("Kikundi");
+
+const analysisSalioIdara =
+    analysisIdaraSadakaList.reduce(
+        (sum, item) => sum + analysisParseAmount(item), 0
+    ) - analysisGetMatumiziYaKundi("Idara");
+        document.getElementById("analysisTotalSadakaWaumini").innerText =
+            analysisSalioSadakaWaumini.toLocaleString() + " TZS";
+
+        document.getElementById("analysisTotalSadakaJumuia").innerText =
+            analysisSalioJumuia.toLocaleString() + " TZS";
+
+        document.getElementById("analysisTotalSadakaVikundi").innerText =
+            analysisSalioVikundi.toLocaleString() + " TZS";
+
+        document.getElementById("analysisTotalSadakaIdara").innerText =
+            analysisSalioIdara.toLocaleString() + " TZS";
+
+        // TAKWIMU ZA MWAKA WA SASA
+        analysisUpdateYearlyStats();
+
+        // MAJEDWALI
+        analysisRenderTables(
+            analysisJumuiaList,
+            analysisGroups,
+            analysisIdaraList
+        );
+
+        // GRAFU
+        analysisRenderMonthlyChart(analysisAllOfferings);
+
+        console.log("Ukurasa wa uchambuzi umepokea taarifa kutoka MongoDB.");
+        console.log("Washarika:", analysisGlobalWasharika.length);
+        console.log("Makundi:", analysisAllGroups.length);
+        console.log("Sadaka:", analysisAllOfferings.length);
+
+    } catch (analysisErr) {
+        console.error(
+            "Hitilafu kwenye ukurasa wa uchambuzi:",
+            analysisErr
+        );
+
+        alert("Imeshindikana kupakua taarifa kutoka Database.");
+    }
+});
+
+// HESABU MAPATO NA MATUMIZI YA MWAKA WA SASA / AU CHUJIO LA TAREHE
+function analysisUpdateYearlyStats(analysisStartDate = null, analysisEndDate = null) {
+    const analysisCurrentYear = new Date().getFullYear();
+
+    let analysisFilterIncome = (analysisItem) => {
+        const analysisD = analysisGetItemDate(analysisItem);
+        if (!analysisD) return false;
+        if (analysisStartDate && analysisEndDate) {
+            return analysisD >= analysisStartDate && analysisD <= analysisEndDate;
+        }
+        return analysisD.getFullYear() === analysisCurrentYear;
+    };
+
+    let analysisFilterExpense = (analysisItem) => {
+        const analysisD = analysisGetItemDate(analysisItem);
+        if (!analysisD) return false;
+        if (analysisStartDate && analysisEndDate) {
+            return analysisD >= analysisStartDate && analysisD <= analysisEndDate;
+        }
+        return analysisD.getFullYear() === analysisCurrentYear;
+    };
+
+    const analysisFilteredIncome = [...analysisSadakaList, ...analysisJumuiaSadakaList, ...analysisVikundiSadakaList, ...analysisIdaraSadakaList].filter(analysisFilterIncome);
+    const analysisFilteredExpense = analysisMatumiziList.filter(analysisFilterExpense);
+
+    const analysisMapatoYoteFilter = analysisFilteredIncome.reduce((analysisSum, analysisItem) => analysisSum + analysisParseAmount(analysisItem), 0);
+    const analysisMatumiziYoteFilter = analysisFilteredExpense.reduce((analysisSum, analysisItem) => analysisSum + (parseFloat(analysisItem.kiasi) || 0), 0);
+
+    document.getElementById("analysisTotalBalanceSubText").innerText = `Mapato Yote: ${analysisMapatoYoteFilter.toLocaleString()} TZS | Matumizi Yote: ${analysisMatumiziYoteFilter.toLocaleString()} TZS`;
+    document.getElementById("analysisTotalMatumiziValue").innerText = analysisMatumiziYoteFilter.toLocaleString() + " TZS";
+}
+
+// ANZA CHUJIO LA TAREHE
+function analysisApplyDateFilter() {
+    const analysisStartVal = document.getElementById("analysisStartDate").value;
+    const analysisEndVal = document.getElementById("analysisEndDate").value;
+
+    if (!analysisStartVal || !analysisEndVal) {
+        alert("Tafadhali chagua tarehe zote mbili (Kuanzia na Hadi).");
+        return;
+    }
+
+    const analysisSDate = new Date(analysisStartVal);
+    analysisSDate.setHours(0,0,0,0);
+    const analysisEDate = new Date(analysisEndVal);
+    analysisEDate.setHours(23,59,59,999);
+
+    if (analysisSDate > analysisEDate) {
+        alert("Tarehe ya kuanzia haiwezi kuwa baada ya tarehe ya mwisho.");
+        return;
+    }
+
+    analysisUpdateYearlyStats(analysisSDate, analysisEDate);
+}
+
+// RESET CHUJIO ILI KURUDI KWENYE MWAKA WA SASA
+function analysisResetDateFilter() {
+    document.getElementById("analysisStartDate").value = "";
+    document.getElementById("analysisEndDate").value = "";
+    analysisUpdateYearlyStats();
+}
+
+// KULINGANISHA SADAKA NA JUMUIA, KIKUNDI AU IDARA
+function analysisMatchOfferingsToGroup(analysisOfferings, analysisGroupList, analysisGroupName) {
+    const analysisGroupObject = analysisGroupList.find(item => {
+        if (!item || typeof item === "string") return false;
+
+        const analysisName = (
+            item.name ||
+            item.groupName ||
+            item.jumuiaName ||
+            item.idaraName ||
+            item.title ||
+            ""
+        ).toLowerCase().trim();
+
+        return analysisName === analysisGroupName.toLowerCase().trim();
+    });
+
+    return analysisOfferings.filter(item => {
+        if (!item) return false;
+
+        const analysisOwnerId =
+            item.ownerId && typeof item.ownerId === "object"
+                ? item.ownerId._id
+                : item.ownerId;
+
+        const analysisGroupId = analysisGroupObject?._id;
+
+        const analysisOwnerName = (
+            item.ownerName ||
+            item.jumuia ||
+            item.kikundi ||
+            item.idara ||
+            ""
+        ).toLowerCase().trim();
+
+        const analysisIdMatches =
+            analysisGroupId &&
+            analysisOwnerId &&
+            String(analysisGroupId) === String(analysisOwnerId);
+
+        const analysisNameMatches =
+            analysisOwnerName === analysisGroupName.toLowerCase().trim();
+
+        return analysisIdMatches || analysisNameMatches;
+    });
+}
+
+function analysisRenderTables(analysisJumuiaList, analysisGroups, analysisIdaraList) {
+    // Uchambuzi kwa Jumuia
+    const analysisJumuiaBody = document.getElementById("analysisJumuiaStatsBody");
+    analysisJumuiaBody.innerHTML = "";
+    
+    let analysisAllJumuiaNames = [...new Set([
+        ...analysisJumuiaList.map(analysisJ => typeof analysisJ === 'string' ? analysisJ : (analysisJ.name || analysisJ.jumuiaName || analysisJ.title)), 
+        ...analysisGlobalWasharika.map(analysisW => analysisW.jumuia || analysisW.jumuiaName),
+        ...analysisJumuiaSadakaList.map(analysisS => analysisS.jumuia || analysisS.jumuiaId)
+    ])].filter(Boolean);
+
+    if (analysisAllJumuiaNames.length === 0) {
+        analysisJumuiaBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #888;">Hakuna jumuia zilizopatikana.</td></tr>`;
+    } else {
+        analysisAllJumuiaNames.forEach(analysisJName => {
+            const analysisMemberMatches = analysisGlobalWasharika.filter(analysisW => analysisW && ((analysisW.jumuia || analysisW.jumuiaName || "").toLowerCase() === analysisJName.toLowerCase()));
+            const analysisTransMatches = analysisMatchOfferingsToGroup(
+    analysisJumuiaSadakaList,
+    analysisJumuiaList,
+    analysisJName
+);
+            const analysisTotalAmount = analysisTransMatches.reduce((analysisSum, analysisItem) => analysisSum + analysisParseAmount(analysisItem), 0);
+            
+            const analysisUsedAmount = analysisGetMatumiziByChanzo(analysisJName);
+            const analysisNetBalance = analysisTotalAmount - analysisUsedAmount;
+
+            const analysisTr = document.createElement("tr");
+            analysisTr.innerHTML = `
+                <td><strong>${analysisJName}</strong></td>
+                <td>${analysisMemberMatches.length} Waumini</td>
+                <td style="color: #555;">${analysisTotalAmount.toLocaleString()} TZS</td>
+                <td style="color: var(--analysis-danger-color);">${analysisUsedAmount.toLocaleString()} TZS</td>
+                <td style="color: var(--analysis-success-color); font-weight: bold;">${(analysisNetBalance < 0 ? 0 : analysisNetBalance).toLocaleString()} TZS</td>
+            `;
+            analysisJumuiaBody.appendChild(analysisTr);
+        });
+    }
+
+    // Uchambuzi kwa Vikundi
+    const analysisVikundiBody = document.getElementById("analysisVikundiStatsBody");
+    analysisVikundiBody.innerHTML = "";
+    
+    let analysisAllGroupNames = [...new Set([
+        ...analysisGroups.map(analysisG => typeof analysisG === 'string' ? analysisG : (analysisG.name || analysisG.groupName || analysisG.title)),
+        ...analysisGlobalWasharika.map(analysisW => analysisW.kikundi || analysisW.group || analysisW.kikundiName),
+        ...analysisVikundiSadakaList.map(analysisS => analysisS.kikundi || analysisS.kikundiId)
+    ])].filter(Boolean);
+
+    if (analysisAllGroupNames.length === 0) {
+        analysisVikundiBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #888;">Hakuna vikundi vilivyosajiliwa.</td></tr>`;
+    } else {
+        analysisAllGroupNames.forEach(analysisGName => {
+            const analysisMemberMatches = analysisGlobalWasharika.filter(analysisW => analysisW && ((analysisW.kikundi || analysisW.group || analysisW.kikundiName || "").toLowerCase() === analysisGName.toLowerCase()));
+            const analysisTransMatches = analysisMatchOfferingsToGroup(
+    analysisVikundiSadakaList,
+    analysisGroups,
+    analysisGName
+);
+            const analysisTotalAmount = analysisTransMatches.reduce((analysisSum, analysisItem) => analysisSum + analysisParseAmount(analysisItem), 0);
+            
+            const analysisUsedAmount = analysisGetMatumiziYaKundi("Kikundi", analysisGName);
+            const analysisNetBalance = analysisTotalAmount - analysisUsedAmount;
+
+            const analysisTr = document.createElement("tr");
+            analysisTr.innerHTML = `
+                <td><strong>${analysisGName}</strong></td>
+                <td>${analysisMemberMatches.length} Waumini</td>
+                <td style="color: #555;">${analysisTotalAmount.toLocaleString()} TZS</td>
+                <td style="color: var(--analysis-danger-color);">${analysisUsedAmount.toLocaleString()} TZS</td>
+                <td style="color: var(--analysis-success-color); font-weight: bold;">${(analysisNetBalance < 0 ? 0 : analysisNetBalance).toLocaleString()} TZS</td>
+            `;
+            analysisVikundiBody.appendChild(analysisTr);
+        });
+    }
+
+    // Uchambuzi kwa Idara
+    const analysisIdaraBody = document.getElementById("analysisIdaraStatsBody");
+    analysisIdaraBody.innerHTML = "";
+    
+    let analysisAllIdaraNames = [...new Set([
+        ...analysisIdaraList.map(analysisI => typeof analysisI === 'string' ? analysisI : (analysisI.name || analysisI.idaraName || analysisI.title)),
+        ...analysisGlobalWasharika.map(analysisW => analysisW.idara || analysisW.idaraName),
+        ...analysisIdaraSadakaList.map(analysisS => analysisS.idara || analysisS.idaraId)
+    ])].filter(Boolean);
+
+    if (analysisAllIdaraNames.length === 0) {
+        analysisIdaraBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #888;">Hakuna idara zilizosajiliwa.</td></tr>`;
+    } else {
+        analysisAllIdaraNames.forEach(analysisIName => {
+            const analysisMemberMatches = analysisGlobalWasharika.filter(analysisW => analysisW && ((analysisW.idara || analysisW.idaraName || "").toLowerCase() === analysisIName.toLowerCase()));
+            const analysisTransMatches = analysisMatchOfferingsToGroup(
+    analysisIdaraSadakaList,
+    analysisIdaraList,
+    analysisIName
+);
+            const analysisTotalAmount = analysisTransMatches.reduce((analysisSum, analysisItem) => analysisSum + analysisParseAmount(analysisItem), 0);
+            
+            const analysisUsedAmount = analysisGetMatumiziYaKundi("Idara", analysisIName);
+            const analysisNetBalance = analysisTotalAmount - analysisUsedAmount;
+
+            const analysisTr = document.createElement("tr");
+            analysisTr.innerHTML = `
+                <td><strong>${analysisIName}</strong></td>
+                <td>${analysisMemberMatches.length} Waumini</td>
+                <td style="color: #555;">${analysisTotalAmount.toLocaleString()} TZS</td>
+                <td style="color: var(--analysis-danger-color);">${analysisUsedAmount.toLocaleString()} TZS</td>
+                <td style="color: var(--analysis-success-color); font-weight: bold;">${(analysisNetBalance < 0 ? 0 : analysisNetBalance).toLocaleString()} TZS</td>
+            `;
+            analysisIdaraBody.appendChild(analysisTr);
+        });
+    }
+}
+
+function analysisOpenModal(analysisCategory) {
+    const analysisModal = document.getElementById("analysisMembersModal");
+    const analysisModalTitle = document.getElementById("analysisModalTitle");
+    const analysisTbody = document.getElementById("analysisModalTableBody");
+    analysisTbody.innerHTML = "";
+
+    let analysisFilteredPeople = [];
+
+    if (analysisCategory === 'total') {
+        analysisModalTitle.innerText = "Orodha ya Waumini Wote (" + analysisAllPeopleCalculated.length + ")";
+        analysisFilteredPeople = analysisAllPeopleCalculated;
+    } else if (analysisCategory === 'children') {
+        analysisModalTitle.innerText = "Orodha ya Watoto (Miaka 0 - 15)";
+        analysisFilteredPeople = analysisAllPeopleCalculated.filter(analysisP => analysisP.age >= 0 && analysisP.age <= 15);
+    } else if (analysisCategory === 'youth') {
+        analysisModalTitle.innerText = "Orodha ya Vijana (Miaka 16 - 50)";
+        analysisFilteredPeople = analysisAllPeopleCalculated.filter(analysisP => analysisP.age >= 16 && analysisP.age <= 50);
+    } else if (analysisCategory === 'elderly') {
+        analysisModalTitle.innerText = "Orodha ya Wazee (Miaka 51 na Kuendelea)";
+        analysisFilteredPeople = analysisAllPeopleCalculated.filter(analysisP => analysisP.age >= 51);
+    } else if (analysisCategory === 'male') {
+        analysisModalTitle.innerText = "Orodha ya Wanaume Wote";
+        analysisFilteredPeople = analysisAllPeopleCalculated.filter(analysisP => analysisP.gender === "Mume");
+    } else if (analysisCategory === 'female') {
+        analysisModalTitle.innerText = "Orodha ya Wanawake Wote";
+        analysisFilteredPeople = analysisAllPeopleCalculated.filter(analysisP => analysisP.gender === "Mke");
+    }
+
+    if (analysisFilteredPeople.length === 0) {
+        analysisTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #888;">Hakuna waumini waliopatikana kwenye kundi hili.</td></tr>`;
+    } else {
+        analysisFilteredPeople.forEach((analysisP, analysisIdx) => {
+            const analysisTr = document.createElement("tr");
+            analysisTr.innerHTML = `
+                <td>${analysisIdx + 1}</td>
+                <td><strong>${analysisP.name}</strong></td>
+                <td>${analysisP.age} miaka</td>
+                <td>${analysisP.gender}</td>
+                <td>${analysisP.phone}</td>
+            `;
+            analysisTbody.appendChild(analysisTr);
+        });
+    }
+
+    analysisModal.style.display = "flex";
+}
+
+function analysisCloseModal() {
+    document.getElementById("analysisMembersModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const analysisModal = document.getElementById("analysisMembersModal");
+    if (event.target === analysisModal) {
+        analysisModal.style.display = "none";
+    }
+}
+
+function analysisRenderMonthlyChart(...analysisAllArrays) {
+    const analysisCombinedTransactions = [].concat(...analysisAllArrays);
+    const analysisMonthlyTotals = new Array(12).fill(0);
+    const analysisCurrentYear = new Date().getFullYear();
+
+    analysisCombinedTransactions.forEach(analysisItem => {
+        if (!analysisItem) return;
+        const analysisDateObj = analysisGetItemDate(analysisItem);
+        if (analysisDateObj && analysisDateObj.getFullYear() === analysisCurrentYear) {
+            const analysisMonthIndex = analysisDateObj.getMonth();
+            const analysisAmount = analysisParseAmount(analysisItem);
+            analysisMonthlyTotals[analysisMonthIndex] += analysisAmount;
+        }
+    });
+
+    const analysisCanvasEl = document.getElementById('analysisMonthlyIncomeChart');
+    if (!analysisCanvasEl) return;
+    const analysisCtx = analysisCanvasEl.getContext('2d');
+    
+     new Chart(analysisCtx, {
+        type: 'bar',
+        data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ago", "Sep", "Okt", "Nov", "Des"],
+            datasets: [{
+                label: 'Mapato (TZS)',
+                data: analysisMonthlyTotals,
+                backgroundColor: '#1e88e5',
+                borderColor: '#003366',
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+    y: {
+        min: 0,
+        max: 24000000,
+        afterBuildTicks: function(axis) {
+            axis.ticks = [
+                { value: 0 },
+                { value: 4000000 },
+                { value: 8000000 },
+                { value: 12000000 },
+                { value: 16000000 },
+                { value: 20000000 },
+                { value: 24000000 }
+            ];
+        },
+                    ticks: {
+                        callback: function(value) {
+                            return Number(value).toLocaleString('en-US') + " TZS";
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+</script>
+</body>
+</html>

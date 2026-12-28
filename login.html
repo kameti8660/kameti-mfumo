@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingia | KKKT KAMETI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #102b46, #176b65);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            padding: 38px 32px;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(0,0,0,.2);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e8f2ef;
+            color: #176b65;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            color: #17344d;
+            margin-bottom: 8px;
+        }
+
+        .brand p {
+            color: #78838d;
+            font-size: 13px;
+        }
+
+        .login-card h2 {
+            color: #243746;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #7b8790;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #34495a;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3e8;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #176b65;
+            box-shadow: 0 0 0 3px rgba(23,107,101,.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #176b65;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #12564f;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #929ba2;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <h1>KKKT KAMETI</h1>
+            <p>MFUMO WA USIMAMIZI WA USHARIKA</p>
+        </div>
+
+        <h2>Karibu tena</h2>
+        <p class="description">Ingia kwenye akaunti yako kuendelea.</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Jina la mtumiaji</label>
+                <input type="text" id="username"
+                    placeholder="Ingiza jina la mtumiaji" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Nenosiri</label>
+                <input type="password" id="password"
+                    placeholder="Ingiza nenosiri" required>
+            </div>
+
+            <button type="submit">INGIA KWENYE MFUMO</button>
+        </form>
+
+        <div class="footer">
+            KKKT KAMETI &copy; 2026
+        </div>
+    </div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || 'Imeshindikana kuingia.');
+            return;
+        }
+
+       // Hifadhi token
+sessionStorage.setItem('adminToken', data.token);
+
+// Hifadhi username ya aliyeingia
+const loggedUsername = data.accountType === 'admin'
+    ? data.admin.username
+    : data.user.username;
+
+sessionStorage.setItem('username', loggedUsername);
+
+// Hifadhi aina ya akaunti
+sessionStorage.setItem('accountType', data.accountType);
+
+// Admin na Super Admin
+if (data.accountType === 'admin') {
+    sessionStorage.setItem('userRole', data.admin.role);
+    sessionStorage.removeItem('userPermissions');
+}
+
+// Watumishi wa kanisa
+if (data.accountType === 'user') {
+    sessionStorage.setItem('userRole', data.user.role);
+
+    sessionStorage.setItem(
+        'userPermissions',
+        JSON.stringify(data.user.permissions || {})
+    );
+}
+
+// Fungua ukurasa kulingana na ruhusa za mtumiaji
+const accountType = sessionStorage.getItem('accountType');
+
+if (accountType === 'admin') {
+    window.location.href = 'index.html';
+} else {
+    const permissions = JSON.parse(
+        sessionStorage.getItem('userPermissions') || '{}'
+    );
+
+    const pages = [
+        { permission: 'dashboard', page: 'index.html' },
+        { permission: 'registration', page: 'registration.html' },
+        { permission: 'sadaka', page: 'ingiza_sadaka.html' },
+        { permission: 'vitengo', page: 'jumuia_vikundi.html' },
+        { permission: 'washarika', page: 'washarika_list.html' },
+        { permission: 'ndoa', page: 'ndoa.html' },
+        { permission: 'ubatizo', page: 'ubatizo.html' },
+        { permission: 'kipaimara', page: 'kipaimara.html' },
+        { permission: 'matumizi', page: 'matumizi.html' }
+    ];
+
+    const firstPage = pages.find(item =>
+        Array.isArray(permissions[item.permission]) &&
+        permissions[item.permission].includes('view')
+    );
+
+    window.location.href = firstPage
+        ? firstPage.page
+        : 'login.html';
+}
+
+} catch (error) {
+    alert('Imeshindikana kuwasiliana na Database.');
+    console.error(error);
+}
+});
+</script>
+</body>
+</html>

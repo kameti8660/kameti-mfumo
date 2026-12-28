@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+        :root {
+            --matumizi-primary-color: #0d47a1;
+            --matumizi-primary-light: #1e88e5;
+            --matumizi-bg-color: #f0f4f8;
+            --matumizi-card-bg: #ffffff;
+            --matumizi-text-main: #2c3e50;
+            --matumizi-border-color: #cbd5e1;
+            --matumizi-danger-color: #d32f2f;
+            --matumizi-success-color: #2e7d32;
+            --matumizi-warning-color: #ed6c02;
+            --matumizi-radius: 10px;
+            --matumizi-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .matumizi-header { background: linear-gradient(135deg, #0d47a1, #1565c0); color: white; padding: 20px; text-align: center; }
+        .matumizi-header h2 { font-size: 1.3rem; margin-bottom: 5px; }
+        
+        .matumizi-content { padding: 25px; }
+
+        .matumizi-nav-back { display: inline-block; margin-bottom: 20px; text-decoration: none; background: #eef2f6; color: var(--matumizi-primary-color); padding: 8px 15px; border-radius: 6px; font-weight: bold; font-size: 0.85rem; border: 1px solid var(--matumizi-border-color); transition: background 0.2s; }
+        .matumizi-nav-back:hover { background: #e2e8f0; }
+
+        /* KPI SUMMARY CARDS */
+        .matumizi-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .matumizi-stat-card { background: #f8fafc; border: 1px solid var(--matumizi-border-color); border-radius: 8px; padding: 20px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .matumizi-stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
+        .matumizi-stat-card.blue::before { background: var(--matumizi-primary-light); }
+        .matumizi-stat-card.red::before { background: var(--matumizi-danger-color); }
+        .matumizi-stat-card.warning::before { background: var(--matumizi-warning-color); }
+        .matumizi-stat-card.success::before { background: var(--matumizi-success-color); }
+
+        .matumizi-stat-card h3 { font-size: 0.85rem; color: #555; text-transform: uppercase; margin-bottom: 8px; }
+        .matumizi-stat-card .matumizi-value { font-size: 1.25rem; font-weight: bold; color: var(--matumizi-text-main); }
+        .matumizi-stat-card .matumizi-sub-text { font-size: 0.78rem; color: #777; margin-top: 5px; }
+
+        /* FILTER TAREHE ROW */
+        .matumizi-date-filter-card { background: #eef2f6; border: 1px solid var(--matumizi-border-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: space-between; }
+        .matumizi-date-inputs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .matumizi-date-inputs label { font-size: 0.85rem; font-weight: 600; }
+        .matumizi-date-inputs input { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--matumizi-border-color); font-size: 0.85rem; }
+        .matumizi-btn-reset { background: #64748b; color: white; border: none; padding: 7px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+
+        /* FORM STYLES */
+        .matumizi-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 20px; background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid var(--matumizi-border-color); }
+        .matumizi-form-group { display: flex; flex-direction: column; }
+        .matumizi-form-group label { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--matumizi-text-main); }
+        .matumizi-form-group input, .matumizi-form-group select, .matumizi-form-group textarea { padding: 9px 12px; border: 1px solid var(--matumizi-border-color); border-radius: 6px; font-size: 0.9rem; background: #fff; }
+        
+        .matumizi-btn-submit { background: var(--matumizi-primary-color); color: white; border: none; padding: 10px 20px; font-size: 0.9rem; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; align-self: flex-end; }
+        .matumizi-btn-submit:hover { background: var(--matumizi-primary-light); }
+
+        .matumizi-section-title { font-size: 1.05rem; color: var(--matumizi-primary-color); margin: 25px 0 12px 0; padding-bottom: 5px; border-bottom: 2px solid #eef2f6; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+
+        /* SEARCH & TABLE */
+        .matumizi-filters-row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; background: #eef2f6; padding: 12px; border-radius: 8px; border: 1px solid var(--matumizi-border-color); }
+        .matumizi-filters-row select, .matumizi-filters-row input { padding: 8px 12px; border: 1px solid var(--matumizi-border-color); border-radius: 6px; font-size: 0.9rem; }
+
+        .matumizi-history-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; margin-bottom: 20px; }
+        .matumizi-history-table th, .matumizi-history-table td { border: 1px solid var(--matumizi-border-color); padding: 10px 12px; text-align: left; }
+        .matumizi-history-table th { background: #f1f5f9; font-weight: 700; }
+        
+        .matumizi-btn-delete { background: var(--matumizi-danger-color); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.78rem; }
+        .matumizi-btn-delete:hover { opacity: 0.85; }
+    </style>
+ <script src="auth.js"></script>
+</head>
+<body>
+
+    <script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+<nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item active">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+<div class="matumizi-container">
+    <div class="matumizi-header">
+        <h2>USIMAMIZI WA MATUMIZI YA USHARIKA USH-KAMETI</h2>
+        <h3>Rekodi na ufuatilie matumizi yote ya fedha za kanisa</h3>
+    </div>
+
+    <div class="matumizi-content">
+        <a href="index.html" class="matumizi-nav-back">&larr; Rudi kwenye Mfumo Mkuu</a>
+
+        <!-- KICHUJIO CHA TAREHE -->
+        <div class="matumizi-date-filter-card">
+            <span style="font-weight: bold; font-size: 0.9rem;">Chuja Taarifa kwa Kipindi:</span>
+            <div class="matumizi-date-inputs">
+                <label for="matumiziDateFrom">Kuanzia:</label>
+                <input type="date" id="matumiziDateFrom">
+                <label for="matumiziDateTo">Hadi:</label>
+                <input type="date" id="matumiziDateTo">
+                <button type="button" class="matumizi-btn-reset" id="matumiziResetDateBtn">Onyesha Zote</button>
+            </div>
+        </div>
+
+        <!-- KPI SUMMARY CARDS -->
+        <div class="matumizi-stats-grid">
+            <div class="matumizi-stat-card success">
+                <h3>Salio Halisi la Mapato</h3>
+                <div class="matumizi-value" id="matumiziSalioHalisiValue" style="color: var(--matumizi-success-color);">0 TZS</div>
+                <div class="matumizi-sub-text">Mapato Yote - Matumizi Yote</div>
+            </div>
+
+            <div class="matumizi-stat-card warning">
+                <h3>Sadaka za Ahadi</h3>
+                <div class="matumizi-value" id="matumiziAhadiTotalValue" style="color: var(--matumizi-warning-color);">0 TZS</div>
+                <div class="matumizi-sub-text" id="matumiziAhadiSubText">Salio: 0 TZS</div>
+            </div>
+
+            <div class="matumizi-stat-card red">
+                <h3>Jumla ya Matumizi</h3>
+                <div class="matumizi-value" id="matumiziKipindiTotalValue" style="color: var(--matumizi-danger-color);">0 TZS</div>
+                <div class="matumizi-sub-text" id="matumiziKipindiSubText">Kipindi kilichochaguliwa</div>
+            </div>
+
+            <div class="matumizi-stat-card blue">
+                <h3>Idadi ya Miamala</h3>
+                <div class="matumizi-value" id="matumiziKipindiCountValue">0</div>
+                <div class="matumizi-sub-text">Matumizi yaliyofanyika</div>
+            </div>
+        </div>
+
+        <!-- FORM YA KUFANYA MALIPO -->
+        <div class="matumizi-section-title"><span>Rekodi Malipo / Matumizi Mapya</span></div>
+        <form id="matumiziFormModule">
+            <div class="matumizi-form-grid">
+                <div class="matumizi-form-group">
+                    <label for="matumiziTarehe">Tarehe ya Malipo</label>
+                    <input type="date" id="matumiziTarehe" required>
+                </div>
+
+                <div class="matumizi-form-group">
+                    <label for="matumiziChanzoHela">Sehemu ya Kuchukua Hela (Chanzo)</label>
+                    <select id="matumiziChanzoHela" required>
+                        <option value="">-- Chagua Chanzo cha Fedha --</option>
+                    </select>
+                </div>
+
+                <div class="matumizi-form-group">
+                    <label for="matumiziAina">Aina ya Matumizi</label>
+                    <input type="text" id="matumiziAina" placeholder="Mf. Ununuzi wa Vifaa, Umeme, Posho" required>
+                </div>
+
+                <div class="matumizi-form-group">
+                    <label for="matumiziKiasi">Kiasi cha Matumizi (TZS)</label>
+                    <input type="number" id="matumiziKiasi" placeholder="Mf. 50000" min="1" required>
+                </div>
+
+                <div class="matumizi-form-group">
+                    <label for="matumiziMpokeaji">Aliyepokea Pesa (Jina)</label>
+                    <input type="text" id="matumiziMpokeaji" placeholder="Mf. Yohana Joseph / TANESCO" required>
+                </div>
+
+                <div class="matumizi-form-group">
+                    <label for="matumiziMaelezo">Maelezo Ziada (Hiyari)</label>
+                    <input type="text" id="matumiziMaelezo" placeholder="Maelezo mafupi...">
+                </div>
+
+                <div class="matumizi-form-group" style="grid-column: 1 / -1; align-items: flex-end;">
+                    <button type="submit" class="matumizi-btn-submit">Hifadhi Matumizi</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- ORODHA YA MATUMIZI NA SEARCH BAR -->
+        <div class="matumizi-section-title"><span>Orodha ya Matumizi Yaliyorekodiwa</span></div>
+        <div class="matumizi-filters-row">
+            <input type="text" id="matumiziSearchBox" placeholder="Tafuta kwa aina ya matumizi, mpokeaji au maelezo..." style="flex: 2; min-width: 200px;">
+            <select id="matumiziFilterChanzo" style="flex: 1; min-width: 200px;">
+                <option value="">-- Chuja kwa Sadaka / Chanzo Zote --</option>
+            </select>
+        </div>
+
+        <table class="matumizi-history-table">
+            <thead>
+                <tr>
+                    <th>Tarehe</th>
+                    <th>Chanzo cha Fedha</th>
+                    <th>Aina ya Matumizi</th>
+                    <th>Aliyepokea</th>
+                    <th>Kiasi (TZS)</th>
+                    <th>Kitendo</th>
+                </tr>
+            </thead>
+            <tbody id="matumiziTableBody">
+                <tr><td colspan="6" style="text-align: center; color: #888;">Hakuna matumizi yaliyorekodiwa bado.</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+    <script>
+(function () {
+    const matumiziJina = (id) => document.getElementById(id);
+
+    matumiziJina("matumiziTarehe").valueAsDate = new Date();
+
+    const matumiziForm = matumiziJina("matumiziFormModule");
+    const matumiziTableBody = matumiziJina("matumiziTableBody");
+    const matumiziSearchBox = matumiziJina("matumiziSearchBox");
+    const matumiziFilterChanzo = matumiziJina("matumiziFilterChanzo");
+    const matumiziChanzoSelect = matumiziJina("matumiziChanzoHela");
+    
+    const matumiziDateFrom = matumiziJina("matumiziDateFrom");
+    const matumiziDateTo = matumiziJina("matumiziDateTo");
+    const matumiziResetDateBtn = matumiziJina("matumiziResetDateBtn");
+
+    let matumiziList = [];
+let matumiziMapatoMongo = [];
+
+// PAKIA MAPATO YOTE KUTOKA MONGODB
+async function matumiziLoadMapatoFromMongoDB() {
+    try {
+        const token = sessionStorage.getItem('adminToken');
+
+const response = await fetch("https://kms-api-f5rm.onrender.com/api/offerings", {
+    headers: {
+        'Authorization': `Bearer ${token}`
+    }
+});
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Imeshindikana kupata mapato."
+            );
+        }
+
+        matumiziMapatoMongo = result.offerings || [];
+
+        console.log(
+            "Mapato yaliyopatikana MongoDB:",
+            matumiziMapatoMongo
+        );
+
+    } catch (error) {
+        console.error("Kosa la kupata mapato:", error);
+        alert("Imeshindikana kupata mapato kutoka kwenye Database.");
+        throw error;
+    }
+}
+
+async function matumiziLoadFromMongoDB() {
+    try {
+        const token = sessionStorage.getItem('adminToken');
+
+        const response = await fetch("https://kms-api-f5rm.onrender.com/api/expenses", {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kupata matumizi.");
+        }
+
+        matumiziList = (result.expenses || []).map(item => ({
+            id: item._id,
+            tarehe: item.date,
+            chanzo: item.source,
+            aina: item.type,
+            kiasi: Number(item.amount),
+            mpokeaji: item.recipient,
+            maelezo: item.notes || ""
+        }));
+
+        console.log("Matumizi yamepatikana MongoDB:", matumiziList);
+
+        matumiziPopulateSourcesDropdown();
+        matumiziUpdateStats();
+        matumiziRenderTable();
+
+    } catch (error) {
+        console.error("MongoDB expenses error:", error);
+        alert("Imeshindikana kupata matumizi kutoka kwenye Database.");
+    }
+}
+
+// SAWAZISHA MAJINA YA MICHANGO
+function matumiziNormalizeMchangoName(name) {
+    return String(name || "")
+        .trim()
+        .toLowerCase();
+}
+
+// PATA JUMLA YA MCHANGO KWA JINA
+function matumiziGetTotalByMchangoName(mchangoName) {
+    const jinaLinalotafutwa =
+        matumiziNormalizeMchangoName(mchangoName);
+
+    return matumiziMapatoMongo.reduce((jumla, item) => {
+        const jina = matumiziNormalizeMchangoName(item.mchangoType);
+
+        if (
+            jina === jinaLinalotafutwa &&
+            ["Kanisa", "Muumini"].includes(item.category)
+        ) {
+            return jumla + Number(item.amount || 0);
+        }
+
+        return jumla;
+    }, 0);
+}  
+// UTENGENISHI WA SAKADA ZA KANISA KWA AINA
+    
+
+function matumiziGetSadakaKanisaByType(targetType) {
+    let total = 0;
+
+    matumiziMapatoMongo.forEach(item => {
+
+        // HESABU KANISA NA MUUMINI PEKEE
+        if (!["Kanisa", "Muumini"].includes(item.category)) {
+            return;
+        }
+
+        const aina = String(item.mchangoType || "")
+            .trim()
+            .toLowerCase();
+
+        const amount = Number(item.amount || 0);
+
+        // SADAKA ZA KAWAIDA
+        if (targetType === "sadaka") {
+            if (
+                aina === "sadaka za kawaida" ||
+                aina === "sadaka ya kawaida" ||
+                aina === "sadaka"
+            ) {
+                total += amount;
+            }
+        }
+
+        // SHUKRANI
+        else if (targetType === "shukrani") {
+            if (aina.includes("shukrani")) {
+                total += amount;
+            }
+        }
+
+        // SADAKA ZA JENGO
+        else if (targetType === "jengo") {
+            if (aina.includes("jengo")) {
+                total += amount;
+            }
+        }
+
+        // FUNGU LA KUMI
+        else if (targetType === "fungu") {
+            if (aina.includes("fungu la kumi")) {
+                total += amount;
+            }
+        }
+
+        // SADAKA ZA AHADI
+        else if (targetType === "ahadi") {
+            if (
+                aina === "ahadi" ||
+                aina === "sadaka ya ahadi" ||
+                aina === "sadaka za ahadi"
+            ) {
+                total += amount;
+            }
+        }
+    });
+
+    return total;
+}
+    function matumiziGetTotalSadakaKanisa() {
+    return matumiziMapatoMongo
+        .filter(item => item.category === "Kanisa")
+        .reduce((total, item) => total + Number(item.amount || 0), 0);
+}
+
+    // PIGA HESABU YA MAPATO YOTE KUTOKA MONGODB
+function matumiziCalculateMapatoSummary() {
+    let grandTotalMapato = 0;
+
+    matumiziMapatoMongo.forEach(item => {
+        grandTotalMapato += Number(item.amount || 0);
+    });
+
+    return grandTotalMapato;
+}
+
+// HESABU SALIO LA CHANZO KIMOJA KUTOKA MONGODB
+function matumiziGetSalioLaChanzo(chanzoIdentifier, entityName, mchangoType) {
+
+    let totalMapato = 0;
+
+    // 1. VYANZO VIKUU VYA KANISA
+
+if (chanzoIdentifier === "Sadaka za Ahadi") {
+
+    totalMapato = matumiziGetSadakaKanisaByType("ahadi");
+
+} else if (chanzoIdentifier === "Sadaka za Shukrani") {
+
+    totalMapato = matumiziGetSadakaKanisaByType("shukrani");
+
+} else if (chanzoIdentifier === "Sadaka za Jengo") {
+
+    totalMapato = matumiziGetSadakaKanisaByType("jengo");
+
+} else if (chanzoIdentifier === "Fungu la Kumi") {
+
+    totalMapato = matumiziGetSadakaKanisaByType("fungu");
+
+}
+
+else if (chanzoIdentifier === "Sadaka za Jumuia") {
+
+    totalMapato = matumiziMapatoMongo
+        .filter(item =>
+            item.category === "Jumuia" &&
+            matumiziNormalizeMchangoName(item.mchangoType) === "sadaka za jumuia"
+        )
+        .reduce((jumla, item) =>
+            jumla + Number(item.amount || 0), 0
+        );
+
+}
+
+    // 2. SADAKA ZA MICHANGO - JUMLISHA KWA JINA KUTOKA VYANZO VYOTE
+    else if (String(chanzoIdentifier).startsWith("MCHANGO:")) {
+
+        const jinaMchango = chanzoIdentifier.substring(8);
+
+        totalMapato = matumiziGetTotalByMchangoName(jinaMchango);
+
+    }
+
+    // 3. VYANZO VYA JUMUIA, VIKUNDI NA IDARA
+    else {
+
+        const categoryLabel = chanzoIdentifier.split(":")[0];
+
+        const categoryMap = {
+            "Jumuia": "Jumuia",
+            "Vikundi": "Kikundi",
+            "Idara": "Idara"
+        };
+
+        const mongoCategory = categoryMap[categoryLabel];
+
+        if (mongoCategory) {
+
+            matumiziMapatoMongo.forEach(item => {
+
+                if (
+                    item.category === mongoCategory &&
+                    String(item.ownerName || "").trim() === String(entityName || "").trim() &&
+                    matumiziNormalizeMchangoName(item.mchangoType) ===
+                    matumiziNormalizeMchangoName(mchangoType)
+                ) {
+                    totalMapato += Number(item.amount || 0);
+                }
+
+            });
+        }
+    }
+
+    // 4. TOA MATUMIZI YOTE YA CHANZO HICHO
+    const totalMatumizi = matumiziList
+        .filter(item => item.chanzo === chanzoIdentifier)
+        .reduce((sum, item) => {
+            return sum + Number(item.kiasi || 0);
+        }, 0);
+
+    // 5. PATA SALIO
+    const salio = totalMapato - totalMatumizi;
+
+    return salio < 0 ? 0 : salio;
+}
+
+// POPULATE DROPDOWN YA VYANZO VYA FEDHA KUTOKA MONGODB
+function matumiziPopulateSourcesDropdown() {
+
+    let htmlOptions = `<option value="">-- Chagua Chanzo cha Fedha --</option>`;
+    let filterOptions = `<option value="">-- Chuja kwa Sadaka / Chanzo Zote --</option>`;
+
+    // 1. VYANZO VIKUU VYA KANISA
+    const vyanzoKanisa = [
+    "Sadaka za Ahadi",
+    "Sadaka za Shukrani",
+    "Sadaka za Jengo",
+    "Fungu la Kumi"
+];
+
+    htmlOptions += `<optgroup label="--- Sadaka na Vyanzo vya Usharika ---">`;
+
+    vyanzoKanisa.forEach(chanzo => {
+
+        const salio = matumiziGetSalioLaChanzo(chanzo, "", "");
+
+        const majina = {
+    "Sadaka za Ahadi": "Sadaka za Ahadi",
+    "Sadaka za Shukrani": "Sadaka za Shukrani",
+    "Sadaka za Jengo": "Sadaka za Jengo",
+    "Fungu la Kumi": "Fungu la Kumi"
+};
+
+        htmlOptions += `
+            <option value="${chanzo}">
+                ${majina[chanzo]} (Salio: TZS ${salio.toLocaleString()})
+            </option>
+        `;
+
+        filterOptions += `
+            <option value="${chanzo}">${majina[chanzo]}</option>
+        `;
+    });
+
+    htmlOptions += `</optgroup>`;
+
+    // 2. SADAKA ZA MICHANGO - UNGANISHA KWA JINA
+const michango = new Map();
+
+matumiziMapatoMongo.forEach(item => {
+
+    // Michango ya jumla iwe ya Kanisa na Muumini pekee.
+    // Jumuia, Vikundi na Idara zitaonekana kwenye sehemu zao.
+    if (!["Kanisa", "Muumini"].includes(item.category)) {
+        return;
+    }
+
+    const jina = String(item.mchangoType || "").trim();
+
+    if (!jina) return;
+
+        const jinaLower = matumiziNormalizeMchangoName(jina);
+
+        // Acha aina maalumu ziende kwenye vyanzo vyake
+        const ainaMaalumu = [
+            "fungu la kumi",
+            "sadaka za kawaida",
+            "sadaka ya kawaida",
+            "sadaka za shukrani",
+            "shukrani",
+            "sadaka ya shukrani",
+            "sadaka ya jengo",
+            "sadaka za jengo",
+            "sadaka ya ahadi",
+            "sadaka za ahadi",
+            "ahadi"
+        ];
+
+        if (ainaMaalumu.includes(jinaLower)) return;
+
+        if (!michango.has(jinaLower)) {
+            michango.set(jinaLower, jina);
+        }
+    });
+
+    if (michango.size > 0) {
+
+        htmlOptions += `<optgroup label="--- Sadaka za Michango ---">`;
+
+        michango.forEach(jina => {
+
+            const salio = matumiziGetTotalByMchangoName(jina);
+
+            const chanzoValue = `MCHANGO:${matumiziNormalizeMchangoName(jina)}`;
+
+            htmlOptions += `
+                <option value="${chanzoValue}">
+                    ${jina} (Salio: TZS ${salio.toLocaleString()})
+                </option>
+            `;
+
+            filterOptions += `
+                <option value="${chanzoValue}">${jina}</option>
+            `;
+        });
+
+        htmlOptions += `</optgroup>`;
+    }
+
+
+// 3. VIKUNDI VYA VITENGO
+const categories = [
+    { mongo: "Jumuia", label: "Jumuia" },
+    { mongo: "Kikundi", label: "Vikundi" },
+    { mongo: "Idara", label: "Idara" }
+];
+
+categories.forEach(category => {
+
+    const records = matumiziMapatoMongo.filter(item =>
+        item.category === category.mongo
+    );
+
+    const sources = new Map();
+
+    records.forEach(item => {
+
+        const entityName = String(item.ownerName || "").trim();
+        const mchangoType = String(
+            item.mchangoType || "Sadaka ya Kawaida"
+        ).trim();
+
+        if (!entityName) return;
+
+        // Sadaka za Jumuia ziwekwe kwenye chanzo cha jumla
+        if (
+            category.mongo === "Jumuia" &&
+            matumiziNormalizeMchangoName(mchangoType) === "sadaka za jumuia"
+        ) {
+            return;
+        }
+
+        const fullChanzoValue =
+            `${category.label}: ${entityName} - ${mchangoType}`;
+
+        sources.set(fullChanzoValue, {
+            entityName,
+            mchangoType,
+            fullChanzoValue
+        });
+    });
+
+    if (sources.size > 0) {
+
+        htmlOptions += `<optgroup label="--- ${category.label} ---">`;
+
+        sources.forEach(source => {
+
+            const salio = matumiziGetSalioLaChanzo(
+                source.fullChanzoValue,
+                source.entityName,
+                source.mchangoType
+            );
+
+            htmlOptions += `
+                <option value="${source.fullChanzoValue}">
+                    ${source.entityName} | ${source.mchangoType}
+                    (Salio: TZS ${salio.toLocaleString()})
+                </option>
+            `;
+
+            filterOptions += `
+                <option value="${source.fullChanzoValue}">
+                    ${source.entityName} - ${source.mchangoType}
+                </option>
+            `;
+        });
+
+        htmlOptions += `</optgroup>`;
+    }
+});
+
+// 4. SADAKA ZA JUMUIA - CHANZO CHA JUMLA
+const kunaSadakaZaJumuia = matumiziMapatoMongo.some(item =>
+    item.category === "Jumuia" &&
+    matumiziNormalizeMchangoName(item.mchangoType) === "sadaka za jumuia"
+);
+
+if (kunaSadakaZaJumuia) {
+
+    const chanzo = "Sadaka za Jumuia";
+    const salio = matumiziGetSalioLaChanzo(chanzo, "", "");
+
+    htmlOptions += `
+        <optgroup label="--- Sadaka za Jumuia ---">
+            <option value="${chanzo}">
+                Sadaka za Jumuia (Salio: TZS ${salio.toLocaleString()})
+            </option>
+        </optgroup>
+    `;
+
+    filterOptions += `
+        <option value="${chanzo}">Sadaka za Jumuia</option>
+    `;
+}
+
+    matumiziChanzoSelect.innerHTML = htmlOptions;
+    matumiziFilterChanzo.innerHTML = filterOptions;
+}
+
+    // CHUJA DATA KWA TAREHE, TAFUTA & CHANZO
+    function matumiziGetFilteredList() {
+        const searchTerm = matumiziSearchBox.value.toLowerCase();
+        const selectedChanzo = matumiziFilterChanzo.value;
+        const fromDate = matumiziDateFrom.value;
+        const toDate = matumiziDateTo.value;
+
+        return matumiziList.filter(item => {
+            const matchesSearch = (item.aina + " " + item.mpokeaji + " " + (item.maelezo || "")).toLowerCase().includes(searchTerm);
+            const matchesChanzo = selectedChanzo === "" || item.chanzo === selectedChanzo;
+            
+            let matchesDate = true;
+            if (fromDate && item.tarehe < fromDate) matchesDate = false;
+            if (toDate && item.tarehe > toDate) matchesDate = false;
+
+            return matchesSearch && matchesChanzo && matchesDate;
+        });
+    }
+
+    function matumiziRenderTable() {
+        const filteredData = matumiziGetFilteredList();
+        matumiziTableBody.innerHTML = "";
+        
+        if (filteredData.length === 0) {
+            matumiziTableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #888;">Hakuna matumizi yaliyopatikana.</td></tr>`;
+            return;
+        }
+
+        filteredData.slice().reverse().forEach((item) => {
+            const originalIndex = matumiziList.indexOf(item);
+            
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${item.tarehe}</td>
+                <td><small style="background:#e2e8f0; padding:3px 8px; border-radius:4px; font-weight:bold; color: var(--matumizi-primary-color);">${item.chanzo}</small></td>
+                <td><strong>${item.aina}</strong></td>
+                <td>${item.mpokeaji}</td>
+                <td style="color: var(--matumizi-danger-color); font-weight: bold;">${parseFloat(item.kiasi).toLocaleString()} TZS</td>
+                <td><button class="matumizi-btn-delete" data-index="${originalIndex}">Futa</button></td>
+            `;
+            
+            tr.querySelector(".matumizi-btn-delete").addEventListener("click", function() {
+                matumiziDeleteMatumizi(originalIndex);
+            });
+
+            matumiziTableBody.appendChild(tr);
+        });
+    }
+
+    // UPDATE STATS CARDS
+    function matumiziUpdateStats() {
+        const totalMapatoYote = matumiziCalculateMapatoSummary();
+        const totalMatumiziYote = matumiziList.reduce((sum, item) => sum + (parseFloat(item.kiasi) || 0), 0);
+        const salioHalisi = totalMapatoYote - totalMatumiziYote;
+
+        matumiziJina("matumiziSalioHalisiValue").innerText = salioHalisi.toLocaleString() + " TZS";
+
+        // TATHMINI YA SADAKA ZA AHADI
+        const jumlaAhadi = matumiziGetSadakaKanisaByType('ahadi');
+        const salioAhadi = matumiziGetSalioLaChanzo("Sadaka za Ahadi", "", "");
+        matumiziJina("matumiziAhadiTotalValue").innerText = jumlaAhadi.toLocaleString() + " TZS";
+        matumiziJina("matumiziAhadiSubText").innerText = `Salio lililobaki: ${salioAhadi.toLocaleString()} TZS`;
+
+        const filteredData = matumiziGetFilteredList();
+        const totalKipindiMatumizi = filteredData.reduce((sum, item) => sum + (parseFloat(item.kiasi) || 0), 0);
+
+        matumiziJina("matumiziKipindiTotalValue").innerText = totalKipindiMatumizi.toLocaleString() + " TZS";
+        matumiziJina("matumiziKipindiCountValue").innerText = filteredData.length.toLocaleString();
+
+        if (matumiziDateFrom.value || matumiziDateTo.value) {
+            const textFrom = matumiziDateFrom.value || 'Mwanzo';
+            const textTo = matumiziDateTo.value || 'Sasa';
+            matumiziJina("matumiziKipindiSubText").innerText = `Kuanzia ${textFrom} hadi ${textTo}`;
+        } else {
+            matumiziJina("matumiziKipindiSubText").innerText = "Matumizi Yote Yaliyorekodiwa";
+        }
+    }
+
+// FORM SUBMIT - HAKIKI SALIO KABLA YA KUHIFADHI
+matumiziForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const tarehe = matumiziJina("matumiziTarehe").value;
+    const chanzo = matumiziJina("matumiziChanzoHela").value;
+    const kiasi = parseFloat(matumiziJina("matumiziKiasi").value);
+    const aina = matumiziJina("matumiziAina").value.trim();
+    const mpokeaji = matumiziJina("matumiziMpokeaji").value.trim();
+    const maelezo = matumiziJina("matumiziMaelezo").value.trim();
+
+    // HAKIKI TAARIFA MUHIMU
+    if (!tarehe || !chanzo || !aina || !mpokeaji) {
+        alert("Tafadhali jaza taarifa zote zinazohitajika.");
+        return;
+    }
+
+    if (!Number.isFinite(kiasi) || kiasi <= 0) {
+        alert("Tafadhali ingiza kiasi sahihi cha matumizi.");
+        return;
+    }
+
+ 
+// PATA SALIO LA CHANZO KILICHOCHAGULIWA
+let entityName = "";
+let mchangoType = "";
+
+if (chanzo.startsWith("MCHANGO:")) {
+
+    // HIKI NI KIKUNDI CHA MICHANGO YA JUMLA
+    mchangoType = chanzo.substring(8).trim();
+
+} else if (
+    chanzo !== "Sadaka za Ahadi" &&
+    chanzo !== "Sadaka za Shukrani" &&
+    chanzo !== "Sadaka za Jengo" &&
+    chanzo !== "Fungu la Kumi"
+) {
+
+    // VYANZO VYA JUMUIA, VIKUNDI NA IDARA
+    const separatorIndex = chanzo.indexOf(": ");
+    const dashIndex = chanzo.lastIndexOf(" - ");
+
+    if (separatorIndex !== -1 && dashIndex > separatorIndex) {
+        entityName = chanzo.substring(separatorIndex + 2, dashIndex);
+        mchangoType = chanzo.substring(dashIndex + 3);
+    }
+}
+
+
+    const salioLililopo = matumiziGetSalioLaChanzo(
+        chanzo,
+        entityName,
+        mchangoType
+    );
+
+    // ZUIA MATUMIZI YANAYOZIDI SALIO
+    if (kiasi > salioLililopo) {
+        alert(
+            "SALIO HALITOSHI!\n\n" +
+            "Salio lililopo: TZS " + salioLililopo.toLocaleString() + "\n" +
+            "Kiasi unachotaka kutumia: TZS " + kiasi.toLocaleString() + "\n\n" +
+            "Tafadhali punguza kiasi cha matumizi."
+        );
+        return;
+    }
+
+    // HIFADHI MATUMIZI BAADA YA KUPITA UKAGUZI
+    const newItem = {
+        id: Date.now(),
+        tarehe: tarehe,
+        chanzo: chanzo,
+        aina: aina,
+        kiasi: kiasi,
+        mpokeaji: mpokeaji,
+        maelezo: maelezo
+    };
+
+        // HIFADHI MATUMIZI MONGODB
+    try {
+const response = await fetch("https://kms-api-f5rm.onrender.com/api/expenses", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${sessionStorage.getItem('adminToken')}`
+    },
+    body: JSON.stringify({
+        date: tarehe,
+        source: chanzo,
+        type: aina,
+        amount: kiasi,
+        recipient: mpokeaji,
+        notes: maelezo
+    })
+});
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kuhifadhi matumizi.");
+        }
+
+        const savedItem = result.expense;
+
+        matumiziList.push({
+            id: savedItem._id,
+            tarehe: savedItem.date,
+            chanzo: savedItem.source,
+            aina: savedItem.type,
+            kiasi: Number(savedItem.amount),
+            mpokeaji: savedItem.recipient,
+            maelezo: savedItem.notes || ""
+        });
+
+        matumiziPopulateSourcesDropdown();
+        matumiziUpdateStats();
+        matumiziRenderTable();
+
+        matumiziForm.reset();
+        matumiziJina("matumiziTarehe").valueAsDate = new Date();
+
+        alert("Matumizi yamehifadhiwa kikamilifu!");
+
+    } catch (error) {
+        console.error("Kosa la kuhifadhi matumizi:", error);
+        alert(error.message || "Imeshindikana kuhifadhi matumizi.");
+    }
+});
+    async function matumiziDeleteMatumizi(index) {
+    if (!confirm("Je, una uhakika unataka kufuta kumbukumbu hii ya matumizi?")) {
+        return;
+    }
+
+    try {
+        const matumiziId = matumiziList[index].id;
+
+        const response = await fetch(
+            `https://kms-api-f5rm.onrender.com/api/expenses/${matumiziId}`,
+            {
+    method: "DELETE",
+    headers: {
+        "Authorization": `Bearer ${sessionStorage.getItem('adminToken')}`
+    }
+}
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kufuta matumizi.");
+        }
+
+        matumiziList.splice(index, 1);
+
+        matumiziPopulateSourcesDropdown();
+        matumiziUpdateStats();
+        matumiziRenderTable();
+
+        alert("Matumizi yamefutwa kikamilifu!");
+
+    } catch (error) {
+        console.error("Kosa la kufuta matumizi:", error);
+        alert(error.message || "Imeshindikana kufuta matumizi.");
+    }
+}
+
+    // EVENT LISTENERS
+    matumiziSearchBox.addEventListener("input", function() {
+        matumiziRenderTable();
+        matumiziUpdateStats();
+    });
+
+    matumiziFilterChanzo.addEventListener("change", function() {
+        matumiziRenderTable();
+        matumiziUpdateStats();
+    });
+
+    matumiziDateFrom.addEventListener("change", function() {
+        matumiziRenderTable();
+        matumiziUpdateStats();
+    });
+
+    matumiziDateTo.addEventListener("change", function() {
+        matumiziRenderTable();
+        matumiziUpdateStats();
+    });
+
+    matumiziResetDateBtn.addEventListener("click", function() {
+        matumiziDateFrom.value = "";
+        matumiziDateTo.value = "";
+        matumiziSearchBox.value = "";
+        matumiziFilterChanzo.value = "";
+        matumiziRenderTable();
+        matumiziUpdateStats();
+    });
+
+   // INITIALIZATION - PAKIA DATA KUTOKA MONGODB
+(async function () {
+
+    // 1. PAKIA MAPATO KWANZA
+    await matumiziLoadMapatoFromMongoDB();
+
+    // 2. PAKIA MATUMIZI
+    await matumiziLoadFromMongoDB();
+
+    // 3. SASISHA DROPDOWN NA TAARIFA
+    matumiziPopulateSourcesDropdown();
+    matumiziUpdateStats();
+    matumiziRenderTable();
+
+})();
+})();
+</script>
+</body>
+</html>

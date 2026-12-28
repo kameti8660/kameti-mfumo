@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIPAIMARA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sacraments-primary: #003366;
+            --sacraments-primary-light: #1e88e5;
+            --sacraments-bg: #f4f6f9;
+            --sacraments-card: #ffffff;
+            --sacraments-border: #cbd5e1;
+            --sacraments-text: #333;
+            --sacraments-radius: 8px;
+            --sacraments-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            --graduates-color: #2e7d32;
+        } 
+        .sacraments-header { background: var(--sacraments-primary); color: white; padding: 20px; text-align: center; }
+        .sacraments-header h2 { font-size: 1.4rem; margin-bottom: 5px; }
+
+        .sacraments-content { padding: 25px; }
+
+        .sacraments-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        
+        .sacraments-form-group { display: flex; flex-direction: column; position: relative; }
+        .sacraments-form-group label { font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: var(--sacraments-primary); }
+        .sacraments-form-group input, .sacraments-form-group select { padding: 9px; border: 1px solid var(--sacraments-border); border-radius: 5px; font-size: 0.9rem; width: 100%; }
+
+        /* Custom Dropdown Suggestions for Search */
+        .search-results-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--sacraments-border);
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            max-height: 180px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .search-results-dropdown div {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .search-results-dropdown div:hover {
+            background-color: #e3f2fd;
+            color: var(--sacraments-primary);
+        }
+
+        .sacraments-btn-submit { background: var(--sacraments-primary); color: white; border: none; padding: 12px 25px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.95rem; width: 100%; margin-top: 10px; }
+        .sacraments-btn-submit:hover { background: var(--sacraments-primary-light); }
+
+        /* Interactive Stats Cards */
+        .sacraments-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .sacraments-stat-card { background: #f8fafc; border: 1px solid var(--sacraments-border); border-radius: 6px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s ease; }
+        .sacraments-stat-card:hover { transform: translateY(-2px); box-shadow: var(--sacraments-shadow); border-color: var(--sacraments-primary-light); }
+        .sacraments-stat-card.active { border: 2px solid var(--sacraments-primary); background: #e3f2fd; }
+        .sacraments-stat-card.graduates-card { background: #e8f5e9; border-color: #a5d6a7; }
+        .sacraments-stat-card.graduates-card.active { border: 2px solid var(--graduates-color); background: #c8e6c9; }
+        .sacraments-stat-card h4 { font-size: 0.78rem; color: #666; text-transform: uppercase; margin-bottom: 5px; }
+        .sacraments-stat-card .value { font-size: 1.3rem; font-weight: bold; color: var(--sacraments-primary); }
+        .sacraments-stat-card.graduates-card .value { color: var(--graduates-color); }
+
+        /* Table Styling */
+        .sacraments-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+        .sacraments-table th, .sacraments-table td { border: 1px solid var(--sacraments-border); padding: 10px; text-align: left; }
+        .sacraments-table th { background: #f1f5f9; font-weight: 700; color: var(--sacraments-primary); }
+
+        .btn-info { background: #1e88e5; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+        .btn-info:hover { background: #1565c0; }
+
+        .sacraments-section-title { font-size: 1.1rem; color: var(--sacraments-primary); margin: 20px 0 10px 0; border-bottom: 2px solid #eef2f6; padding-bottom: 5px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+
+        .status-badge { padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; }
+        .status-studying { background: #e2e8f0; color: #1e293b; }
+        .status-graduated { background: #c8e6c9; color: #2e7d32; }
+
+        /* Modal / Pop-up Styling */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-card { background: white; width: 90%; max-width: 450px; border-radius: 8px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); position: relative; }
+        .modal-header { border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 15px; font-weight: bold; color: var(--sacraments-primary); font-size: 1.1rem; }
+        .modal-body p { margin-bottom: 8px; font-size: 0.9rem; }
+        .modal-body strong { color: #555; }
+        .modal-close-btn { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 15px; float: right; }
+
+
+/* ===== PROFESSIONAL STUDENT MODAL ===== */
+
+#studentInfoModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#studentInfoModal .modal-card {
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: studentModalOpen 0.25s ease;
+}
+
+@keyframes studentModalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#studentInfoModal .modal-header {
+    background: #0b2545;
+    color: #ffffff;
+    padding: 20px 25px;
+    font-size: 19px;
+    font-weight: 700;
+    border-bottom: 3px solid #c9a227;
+    border-radius: 16px 16px 0 0;
+}
+
+#studentInfoModal .modal-body {
+    padding: 28px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#studentInfoModal .modal-body p {
+    margin: 0;
+}
+
+#studentInfoModal .modal-close-btn {
+    display: block;
+    margin: 0 28px 25px auto;
+    padding: 11px 25px;
+    background: #0b2545;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#studentInfoModal .modal-close-btn:hover {
+    background: #c9a227;
+    color: #0b2545;
+}
+
+@media (max-width: 600px) {
+    #studentInfoModal {
+        padding: 10px;
+    }
+
+    #studentInfoModal .modal-card {
+        max-height: 95vh;
+    }
+
+    #studentInfoModal .modal-body {
+        padding: 18px;
+    }
+}
+
+
+/* STUDENT PROFILE HEADER */
+
+.student-profile-top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 22px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.student-profile-photo {
+    width: 105px;
+    height: 105px;
+    min-width: 105px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #dbe4ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 40px;
+}
+
+.student-profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.student-profile-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #a17b16;
+    font-weight: 700;
+}
+
+.student-profile-heading h2 {
+    color: #0b2545;
+    font-size: 21px;
+    margin: 7px 0 10px;
+}
+
+.student-profile-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #e0eaf5;
+    color: #0b2545;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INFORMATION SECTIONS */
+
+.student-info-section {
+    margin-bottom: 24px;
+}
+
+.student-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    color: #0b2545;
+}
+
+.student-section-heading i {
+    color: #b18b26;
+    font-size: 16px;
+}
+
+.student-section-heading h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.student-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.student-info-item {
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    padding: 13px 15px;
+    min-width: 0;
+}
+
+.student-info-item span {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.student-info-item strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .student-profile-top {
+        align-items: flex-start;
+        gap: 13px;
+        padding: 15px;
+    }
+
+    .student-profile-photo {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+    }
+
+    .student-profile-heading h2 {
+        font-size: 16px;
+    }
+
+    .student-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* MODAL COMPACT HEADER */
+
+#studentInfoModal .modal-card {
+    max-width: 650px;
+    width: 95%;
+    max-height: 88vh;
+}
+
+#studentInfoModal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 22px;
+    min-height: 55px;
+}
+
+.modal-x-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 7px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-x-btn:hover {
+    background: #c9a227;
+    color: #0b2545;
+    border-color: #c9a227;
+}
+
+#studentInfoModal .modal-body {
+    padding: 18px 22px;
+}
+
+#studentInfoModal .student-profile-top {
+    margin-bottom: 17px;
+    padding: 15px;
+}
+
+#studentInfoModal .student-info-section {
+    margin-bottom: 17px;
+}
+
+
+/* EXAM RESULT MODAL */
+
+#examResultModal {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 30px 15px;
+    box-sizing: border-box;
+}
+
+#examResultModal .exam-result-card {
+    width: 100%;
+    max-width: 700px;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    margin: auto;
+}
+
+.exam-student-name {
+    background: #f1f5f9;
+    color: #0b2545;
+    padding: 13px;
+    border-left: 4px solid #c9a227;
+    border-radius: 6px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.exam-form-group {
+    margin-bottom: 17px;
+}
+
+.exam-form-group > label:first-child {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+}
+
+.exam-form-group input[type="number"],
+.exam-form-group input[type="date"],
+.exam-form-group select,
+.exam-form-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.exam-radio-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.exam-save-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0b2545;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exam-save-btn:hover {
+    background: #c9a227;
+    color: #0b2545;
+}
+
+
+.student-profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.exam-register-btn {
+    padding: 8px 12px;
+    background: #0b2545;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exam-register-btn:hover {
+    background: #c9a227;
+    color: #0b2545;
+}
+
+#studentInfoModal {
+    z-index: 10000;
+}
+
+#examResultModal {
+    z-index: 10001;
+}
+
+.student-year-results {
+    margin-top: 15px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.student-year-results h4 {
+    margin: 0 0 12px;
+    color: #0b2545;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.student-profile-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+.student-year-result-item {
+    padding: 11px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.student-year-result-item:last-child {
+    border-bottom: none;
+}
+
+.student-year-result-item > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-year-result-item strong {
+    color: #0b2545;
+    font-size: 13px;
+}
+
+.student-year-result-item span {
+    font-size: 12px;
+    color: #475569;
+}
+
+.student-year-result-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 7px;
+    color: #64748b;
+}
+
+#examResultModal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    padding: 15px 20px;
+}
+
+#examResultModal .modal-x-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #0b2545;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#examResultModal .modal-x-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+    </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+<script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+<nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item active">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <div class="sacraments-container">
+    <div class="dash-header">
+        <h2>USAJILI WA MASOMO YA KIPAIMARA USH-KAMETI</h2>
+        <h3>Usimamizi wa Wanafunzi wa Kipaimara na Utimisho wa Masomo</h3>
+    </div>
+
+    <div class="sacraments-content">
+        <div class="sacraments-stats-grid">
+            <div class="sacraments-stat-card active" onclick="filterByCard('all', this)">
+                <h4>Jumla ya Wanafunzi</h4>
+                <div class="value" id="confirmationCountTotal">0</div>
+            </div>
+            <div class="sacraments-stat-card" onclick="filterByCard('Mwaka wa 1', this)">
+                <h4>Mwaka wa Kwanza</h4>
+                <div class="value" id="confirmationCountYear1">0</div>
+            </div>
+            <div class="sacraments-stat-card" onclick="filterByCard('Mwaka wa 2', this)">
+                <h4>Mwaka wa Pili</h4>
+                <div class="value" id="confirmationCountYear2">0</div>
+            </div>
+            <div class="sacraments-stat-card graduates-card" onclick="filterByCard('Amepata', this)">
+                <h4>Wamepata Kipaimara</h4>
+                <div class="value" id="confirmationCountGraduates">0</div>
+            </div>
+        </div>
+
+        <div class="sacraments-section-title">Sajili Mwanafunzi wa Kipaimara</div>
+        <form id="confirmationRegistrationForm" onsubmit="saveConfirmationData(event)" autocomplete="off">
+<input type="hidden" id="confirmationMemberId">
+            <div class="sacraments-form-grid">
+                
+                <div class="sacraments-form-group">
+                    <label>Jina Kamili la Mwanafunzi (Mbarikiwa):</label>
+                    <input type="text" id="confirmationMemberName" required placeholder="Tafuta au ingiza jina...">
+                    <div id="studentSearchResults" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="sacraments-form-group">
+                    <label>Jina la Baba:</label>
+                    <input type="text" id="confirmationFatherName" required placeholder="Tafuta au ingiza jina la baba...">
+                    <div id="fatherSearchResults" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="sacraments-form-group">
+                    <label>Jina la Mama:</label>
+                    <input type="text" id="confirmationMotherName" required placeholder="Tafuta au ingiza jina la mama...">
+                    <div id="motherSearchResults" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="sacraments-form-group">
+                    <label>Mwaka wa Masomo (Wakati wa Usajili):</label>
+                    <select id="confirmationStudyYear" required>
+                        <option value="1">Mwaka wa 1 (Kwanza)</option>
+                        <option value="2">Mwaka wa 2 (Pili)</option>
+                    </select>
+                </div>
+                <div class="sacraments-form-group">
+                    <label>Tarehe ya Kuanza Masomo:</label>
+                    <input type="date" id="confirmationStartDate" required>
+                </div>
+                <div class="sacraments-form-group">
+    <label>Tarehe ya Kumaliza Mwaka wa Masomo:</label>
+    <input type="date" id="confirmationEndDate" required>
+</div>
+            </div>
+            <button type="submit" class="sacraments-btn-submit">Sajili Mwanafunzi</button>
+        </form>
+
+        <div class="sacraments-section-title">
+            <span>Orodha ya Wanafunzi wa Kipaimara</span>
+            <span id="currentFilterLabel" style="font-size: 0.85rem; font-weight: normal; color: #555;">(Wote)</span>
+        </div>
+        <table class="sacraments-table">
+            <thead>
+                <tr>
+                    <th>Na.</th>
+                    <th>Jina la Mwanafunzi</th>
+                    <th>Tarehe ya Kuanza</th>
+                    <th>Mwaka / Hali ya Masomo</th>
+                    <th>Kitendo</th>
+                </tr>
+            </thead>
+            <tbody id="confirmationTableBody">
+                <tr><td colspan="5" style="text-align: center; color: #888;">Hakuna wanafunzi waliosajiliwa bado.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<div class="modal-overlay" id="studentInfoModal">
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <span>Taarifa za Mwanafunzi</span>
+            <button type="button" class="modal-x-btn"
+                onclick="closeModal()" aria-label="Funga modal">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-body" id="modalBodyContent"></div>
+
+    </div>
+</div>
+
+
+<!-- MODAL YA KUSAJILI MATOKEO YA MTIHANI -->
+<div class="modal-overlay" id="examResultModal">
+    <div class="modal-card exam-result-card">
+
+        <div class="modal-header">
+            <span>Usajili wa Matokeo ya Mtihani</span>
+            <button type="button" class="modal-x-btn"
+                onclick="closeExamResultModal()"
+                aria-label="Funga">&times;</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="exam-student-name" id="examStudentName">
+                Mwanafunzi
+            </div>
+
+            <div class="exam-form-group">
+                <label for="examStudyYear">Mwaka wa Masomo</label>
+                <select id="examStudyYear">
+                    <option value="">Chagua mwaka</option>
+                    <option value="1">Mwaka wa Kwanza</option>
+                    <option value="2">Mwaka wa Pili</option>
+                </select>
+            </div>
+
+            <div class="exam-form-group">
+                <label for="examMarks">Alama za Mtihani (0–100)</label>
+                <input type="number" id="examMarks"
+                    min="0" max="100" placeholder="Mfano: 75">
+            </div>
+
+            <div class="exam-form-group">
+                <label for="examDate">Tarehe ya Mtihani</label>
+                <input type="date" id="examDate">
+            </div>
+
+            <div class="exam-form-group">
+                <label>Hali ya Mwanafunzi</label>
+
+                <label class="exam-radio-option">
+                    <input type="radio" name="examResultStatus"
+                        value="Amefaulu">
+                    Amefaulu
+                </label>
+
+                <label class="exam-radio-option">
+                    <input type="radio" name="examResultStatus"
+                        value="Amefeli">
+                    Amefeli
+                </label>
+
+                <label class="exam-radio-option">
+                    <input type="radio" name="examResultStatus"
+                        value="Amesimamisha masomo">
+                    Amesimamisha masomo
+                </label>
+            </div>
+
+            <div class="exam-form-group">
+                <label for="examNotes">Maelezo ya Ziada</label>
+                <textarea id="examNotes"
+                    placeholder="Andika maelezo ya ziada..."
+                    rows="3"></textarea>
+            </div>
+
+            <button type="button" class="exam-save-btn"
+                onclick="saveExamResult()">
+                <i class="fa-solid fa-save"></i>
+                Hifadhi Matokeo
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+<script>
+const CONFIRMATION_STORAGE_KEY = "kkkt_confirmation_records";
+const WASHARIKA_STORAGE_KEY = "kkkt_washarika";
+let currentFilter = 'all';
+
+let registeredMembers = [];
+
+function calculateCurrentYearAndStatus(initialYear, startDateStr, endDateStr) {
+    const today = new Date();
+
+    const todayStr = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0')
+    ].join('-');
+
+    const startYear = parseInt(initialYear, 10);
+
+    if (!endDateStr) {
+        return {
+            yearLabel: `Mwaka wa ${startYear}`,
+            status: 'Anasoma',
+            isGraduated: false
+        };
+    }
+
+    const deadline = new Date(endDateStr + 'T00:00:00');
+
+    if (isNaN(deadline.getTime())) {
+        return {
+            yearLabel: `Mwaka wa ${startYear}`,
+            status: 'Anasoma',
+            isGraduated: false
+        };
+    }
+
+    let yearsAdvanced = 0;
+
+    while (yearsAdvanced < 2) {
+        const deadlineStr = [
+            deadline.getFullYear(),
+            String(deadline.getMonth() + 1).padStart(2, '0'),
+            String(deadline.getDate()).padStart(2, '0')
+        ].join('-');
+
+        if (todayStr < deadlineStr) break;
+
+        yearsAdvanced++;
+        deadline.setFullYear(deadline.getFullYear() + 1);
+    }
+
+    const currentYear = startYear + yearsAdvanced;
+
+    if (currentYear >= 3) {
+        return {
+            yearLabel: 'Amepata',
+            status: 'Amepata Kipaimara',
+            isGraduated: true
+        };
+    }
+
+    return {
+        yearLabel: `Mwaka wa ${currentYear}`,
+        status: 'Anasoma',
+        isGraduated: false
+    };
+}
+
+
+
+async function getRegisteredMembers() {
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/members');
+
+        if (!response.ok) {
+            throw new Error('Imeshindwa kupata washirika kutoka MongoDB');
+        }
+
+        const members = await response.json();
+
+        registeredMembers = Array.isArray(members)
+            ? members
+            : members.members || [];
+
+        return registeredMembers.filter(member => {
+            const tayariAmesajiliwa = confirmationRecords.some(record => {
+                const recordMemberId = record.memberId?._id || record.memberId;
+
+                return String(recordMemberId) === String(member._id);
+            });
+
+            return !tayariAmesajiliwa;
+        });
+
+    } catch (error) {
+        console.error('KOSA LA KUPATA WASHARIKA:', error);
+        alert('Imeshindwa kupakia washirika kutoka kwenye Database.');
+        return [];
+    }
+}
+
+function setupLiveSearch(inputId, dropdownId, fieldType) {
+    const input = document.getElementById(inputId);
+    const dropdown = document.getElementById(dropdownId);
+
+    input.addEventListener("input", async function() {
+        if (fieldType === 'student') {
+    document.getElementById('confirmationMemberId').value = '';
+}
+        const query = this.value.toLowerCase().trim();
+        dropdown.innerHTML = "";
+
+        if (!query) {
+            dropdown.style.display = "none";
+            return;
+        }
+
+        const members = await getRegisteredMembers();
+        const suggestionsSet = new Set();
+
+        members.forEach(m => {
+            const fullName = `${m.firstName || ''} ${m.middleName || ''} ${m.lastName || ''}`.trim().replace(/\s+/g, ' ');
+            
+            if (fieldType === 'student') {
+                if (fullName.toLowerCase().includes(query)) {
+                    suggestionsSet.add(JSON.stringify({ display: fullName, member: m }));
+                }
+            } else {
+                if (fullName.toLowerCase().includes(query)) {
+                    suggestionsSet.add(JSON.stringify({ display: fullName, member: null }));
+                }
+                if (m.fatherName && m.fatherName.toLowerCase().includes(query)) {
+                    suggestionsSet.add(JSON.stringify({ display: m.fatherName, member: null }));
+                }
+                if (m.motherName && m.motherName.toLowerCase().includes(query)) {
+                    suggestionsSet.add(JSON.stringify({ display: m.motherName, member: null }));
+                }
+            }
+        });
+
+        if (suggestionsSet.size === 0) {
+            dropdown.style.display = "none";
+            return;
+        }
+
+        suggestionsSet.forEach(itemJson => {
+            const itemData = JSON.parse(itemJson);
+            const item = document.createElement("div");
+            item.textContent = itemData.display;
+
+            item.addEventListener("click", function() {
+                input.value = itemData.display;
+                if (fieldType === 'student' && itemData.member) {
+    document.getElementById('confirmationMemberId').value =
+        itemData.member._id;
+
+    document.getElementById('confirmationFatherName').value =
+        itemData.member.fatherName || '';
+
+    document.getElementById('confirmationMotherName').value =
+        itemData.member.motherName || '';
+}
+                dropdown.style.display = "none";
+            });
+            dropdown.appendChild(item);
+        });
+
+        dropdown.style.display = "block";
+    });
+
+    document.addEventListener("click", function(e) {
+        if (e.target !== input && e.target !== dropdown) {
+            dropdown.style.display = "none";
+        }
+    });
+}
+async function saveConfirmationData(e) {
+    e.preventDefault();
+
+    const memberId = document.getElementById('confirmationMemberId').value;
+    const startDate = document.getElementById('confirmationStartDate').value;
+    const endDate = document.getElementById('confirmationEndDate').value;
+
+    if (!memberId) {
+        alert('Tafadhali chagua msharika.');
+        return;
+    }
+
+    if (!startDate || !endDate) {
+        alert('Tafadhali jaza tarehe ya kuanza na kumaliza mwaka.');
+        return;
+    }
+
+    if (endDate <= startDate) {
+        alert('Tarehe ya kumaliza mwaka lazima iwe baada ya tarehe ya kuanza.');
+        return;
+    }
+
+    const confirmationData = {
+        memberId,
+        name: document.getElementById('confirmationMemberName').value,
+        fatherName: document.getElementById('confirmationFatherName').value,
+        motherName: document.getElementById('confirmationMotherName').value,
+        initialYear: document.getElementById('confirmationStudyYear').value,
+        startDate,
+        endDate
+    };
+
+    try {
+        const formData = new FormData();
+
+        formData.append('confirmationData', JSON.stringify(confirmationData));
+
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/confirmations', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindwa kusajili mwanafunzi.');
+        }
+
+        alert('Mwanafunzi wa Kipaimara amesajiliwa MongoDB kikamilifu!');
+
+        document.getElementById('confirmationRegistrationForm').reset();
+        document.getElementById('confirmationMemberId').value = '';
+
+        await renderConfirmationTable();
+
+    } catch (error) {
+        console.error('KOSA LA KUSAJILI KIPAIMARA:', error);
+        alert(error.message);
+    }
+}
+
+function filterByCard(filterType, element) {
+    currentFilter = filterType;
+    
+    document.querySelectorAll('.sacraments-stat-card').forEach(card => card.classList.remove('active'));
+    element.classList.add('active');
+
+    const labelMap = {
+        'all': '(Wote)',
+        'Mwaka wa 1': '(Mwaka wa 1)',
+        'Mwaka wa 2': '(Mwaka wa 2)',
+        'Amepata': '(Wamepata Kipaimara)'
+    };
+    document.getElementById('currentFilterLabel').innerText = labelMap[filterType] || '';
+
+    renderConfirmationTable();
+}
+
+
+let confirmationRecords = [];
+
+async function renderConfirmationTable() {
+    const tbody = document.getElementById('confirmationTableBody');
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Inapakia taarifa...</td></tr>';
+
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/confirmations');
+
+        if (!response.ok) {
+            throw new Error('Imeshindwa kupata taarifa za Kipaimara.');
+        }
+
+        const result = await response.json();
+
+        confirmationRecords = result.confirmations || [];
+
+        tbody.innerHTML = '';
+
+        let y1 = 0, y2 = 0, graduates = 0;
+
+        confirmationRecords.forEach(rec => {
+            const calculated = calculateCurrentYearAndStatus(
+    rec.initialYear,
+    rec.startDate,
+    rec.endDate
+);
+
+            if (calculated.isGraduated) graduates++;
+            else if (calculated.yearLabel === 'Mwaka wa 1') y1++;
+            else if (calculated.yearLabel === 'Mwaka wa 2') y2++;
+        });
+
+        document.getElementById('confirmationCountYear1').innerText = y1;
+        document.getElementById('confirmationCountYear2').innerText = y2;
+        document.getElementById('confirmationCountGraduates').innerText = graduates;
+        document.getElementById('confirmationCountTotal').innerText = confirmationRecords.length;
+
+        const filteredRecords = confirmationRecords.filter(rec => {
+            const calculated = calculateCurrentYearAndStatus(
+    rec.initialYear,
+    rec.startDate,
+    rec.endDate
+);
+
+            if (currentFilter === 'all') return true;
+            if (currentFilter === 'Amepata') return calculated.isGraduated;
+
+            return calculated.yearLabel === currentFilter;
+        });
+
+        if (filteredRecords.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align:center;color:#888;">
+                        Hakuna wanafunzi waliopatikana kwenye kundi hili.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        filteredRecords.forEach((rec, idx) => {
+            const calculated = calculateCurrentYearAndStatus(
+    rec.initialYear,
+    rec.startDate,
+    rec.endDate
+);
+
+            const tr = document.createElement('tr');
+
+            tr.innerHTML = `
+                <td>${idx + 1}</td>
+                <td><strong>${rec.name || ''}</strong></td>
+                <td>${rec.startDate || ''}</td>
+                <td>
+                    <span class="status-badge ${calculated.isGraduated ? 'status-graduated' : 'status-studying'}">
+                        ${calculated.yearLabel}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn-info" onclick="viewStudentDetails('${rec._id}')">
+                        Ona Taarifa
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+
+    } catch (error) {
+        console.error('KOSA LA KUPAKIA KIPAIMARA:', error);
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align:center;color:red;">
+                    Imeshindwa kupakia taarifa za Kipaimara.
+                </td>
+            </tr>`;
+    }
+}
+
+
+
+
+function viewStudentDetails(recordId) {
+    const rec = confirmationRecords.find(
+        r => String(r._id) === String(recordId)
+    );
+
+    if (!rec) {
+        alert('Taarifa za mwanafunzi hazijapatikana.');
+        return;
+    }
+
+    const calculated = calculateCurrentYearAndStatus(
+        rec.initialYear,
+        rec.startDate,
+        rec.endDate
+    );
+
+    const member = rec.memberId && typeof rec.memberId === 'object'
+        ? rec.memberId
+        : registeredMembers.find(
+            m => String(m._id) === String(rec.memberId)
+        );
+
+    const fullName = member
+        ? `${member.firstName || ''} ${member.middleName || ''} ${member.lastName || ''}`.trim()
+        : rec.name || '---';
+
+    const photoUrl = member?.photo?.fileId
+        ? `https://kms-api-f5rm.onrender.com/api/files/${member.photo.fileId}`
+        : '';
+
+    const phone = member?.phone || 'Haijawekwa';
+
+    const modalBody = document.getElementById('modalBodyContent');
+
+    const yearLabels = {
+    '1': 'Mwaka wa Kwanza',
+    '2': 'Mwaka wa Pili'
+};
+
+const examResults = rec.examResults || [];
+
+const yearResultsHTML = ['1', '2'].map(year => {
+    const result = examResults.find(
+        item => String(item.studyYear) === year
+    );
+
+    return `
+        <div class="student-year-result-item">
+            <div>
+                <strong>${yearLabels[year]}</strong>
+                <span>
+                    ${result
+                        ? result.resultStatus
+                        : 'Bado hakuna matokeo'}
+                </span>
+            </div>
+
+            ${result ? `
+                <div class="student-year-result-details">
+                    <span>Alama: ${result.marks ?? '---'}/100</span>
+                    <span>Tarehe: ${result.examDate || '---'}</span>
+                </div>
+            ` : ''}
+        </div>
+    `;
+}).join('');
+
+    modalBody.innerHTML = `
+        <div class="student-profile-top">
+            <div class="student-profile-photo">
+                ${
+                    photoUrl
+                    ? `<img src="${photoUrl}" alt="Picha ya mwanafunzi">`
+                    : `<i class="fa-solid fa-user"></i>`
+                }
+            </div>
+
+            
+<div class="student-profile-heading">
+    <span class="student-profile-label">WASIFU WA MWANAFUNZI</span>
+
+    <h2>${fullName}</h2>
+
+    <div class="student-profile-status">
+    <i class="fa-solid fa-graduation-cap"></i>
+    ${calculated.status}
+</div>
+
+<div class="student-year-results">
+    <h4>HALI YA MATOKEO KWA KILA MWAKA</h4>
+    <div id="studentYearResults">
+    ${yearResultsHTML}
+</div>
+</div>
+</div>
+
+        </div>
+
+        <div class="student-info-section">
+            <div class="student-section-heading">
+                <i class="fa-solid fa-user"></i>
+                <h3>Taarifa Binafsi</h3>
+            </div>
+
+            <div class="student-info-grid">
+                <div class="student-info-item">
+                    <span>Jina la Mwanafunzi</span>
+                    <strong>${fullName}</strong>
+                </div>
+
+                <div class="student-info-item">
+                    <span>Namba ya Simu</span>
+                    <strong>${phone}</strong>
+                </div>
+
+                <div class="student-info-item">
+                    <span>Jina la Baba</span>
+                    <strong>${rec.fatherName || member?.fatherName || '---'}</strong>
+                </div>
+
+                <div class="student-info-item">
+                    <span>Jina la Mama</span>
+                    <strong>${rec.motherName || member?.motherName || '---'}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="student-info-section">
+            <div class="student-section-heading">
+                <i class="fa-solid fa-book-open"></i>
+                <h3>Taarifa za Masomo</h3>
+            </div>
+
+            <div class="student-info-grid">
+                <div class="student-info-item">
+                    <span>Mwaka wa Kuanza</span>
+                    <strong>Mwaka wa ${rec.initialYear || '---'}</strong>
+                </div>
+
+                <div class="student-info-item">
+                    <span>Hali ya Masomo Sasa</span>
+                    <strong>${calculated.yearLabel}</strong>
+                </div>
+
+                <div class="student-info-item">
+                    <span>Tarehe ya Kuanza</span>
+                    <strong>${rec.startDate || '---'}</strong>
+                </div>
+
+                <div class="student-info-item">
+                    <span>Tarehe ya Kumaliza</span>
+                    <strong>${rec.endDate || '---'}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="student-profile-footer">
+    <button type="button"
+        class="exam-register-btn"
+        onclick="openExamResultModal('${rec._id}')">
+        <i class="fa-solid fa-plus"></i>
+        Sajili Matokeo
+    </button>
+</div>
+    `;
+
+    document.getElementById('studentInfoModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('studentInfoModal').style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await renderConfirmationTable();
+
+    setupLiveSearch('confirmationMemberName', 'studentSearchResults', 'student');
+    setupLiveSearch('confirmationFatherName', 'fatherSearchResults', 'father');
+    setupLiveSearch('confirmationMotherName', 'motherSearchResults', 'mother');
+});
+let currentExamConfirmationId = null;
+
+function openExamResultModal(recordId) {
+    const rec = confirmationRecords.find(
+        r => String(r._id) === String(recordId)
+    );
+
+    if (!rec) {
+        alert('Taarifa za mwanafunzi hazijapatikana.');
+        return;
+    }
+
+    currentExamConfirmationId = recordId;
+
+    const member = rec.memberId && typeof rec.memberId === 'object'
+        ? rec.memberId
+        : registeredMembers.find(
+            m => String(m._id) === String(rec.memberId)
+        );
+
+    const fullName = member
+        ? `${member.firstName || ''} ${member.middleName || ''} ${member.lastName || ''}`.trim()
+        : rec.name || '---';
+
+    document.getElementById('examStudentName').textContent = fullName;
+    document.getElementById('examStudyYear').value = '';
+    document.getElementById('examMarks').value = '';
+    document.getElementById('examDate').value = '';
+    document.getElementById('examNotes').value = '';
+
+    document.querySelectorAll('input[name="examResultStatus"]')
+        .forEach(input => input.checked = false);
+
+    document.getElementById('examResultModal').style.display = 'flex';
+}
+
+function closeExamResultModal() {
+    document.getElementById('examResultModal').style.display = 'none';
+}
+
+async function saveExamResult() {
+    if (!currentExamConfirmationId) {
+        alert('Mwanafunzi hajachaguliwa.');
+        return;
+    }
+
+    const studyYear = document.getElementById('examStudyYear').value;
+    const marksValue = document.getElementById('examMarks').value;
+    const examDate = document.getElementById('examDate').value;
+    const notes = document.getElementById('examNotes').value;
+
+    const selectedStatus = document.querySelector(
+        'input[name="examResultStatus"]:checked'
+    );
+
+    if (!studyYear || !selectedStatus) {
+        alert('Chagua mwaka wa masomo na hali ya matokeo.');
+        return;
+    }
+
+    if (
+        marksValue === '' ||
+        !Number.isFinite(Number(marksValue)) ||
+        Number(marksValue) < 0 ||
+        Number(marksValue) > 100
+    ) {
+        alert('Ingiza alama sahihi kati ya 0 na 100.');
+        return;
+    }
+
+    const saveButton = document.querySelector(
+        '#examResultModal .exam-save-btn'
+    );
+
+    saveButton.disabled = true;
+    saveButton.textContent = 'Inahifadhi...';
+
+    try {
+        const response = await fetch(
+            `https://kms-api-f5rm.onrender.com/api/confirmations/${currentExamConfirmationId}/exam-results`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    studyYear,
+                    marks: Number(marksValue),
+                    resultStatus: selectedStatus.value,
+                    examDate,
+                    notes
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindwa kuhifadhi matokeo.');
+        }
+
+        alert('Matokeo yamehifadhiwa kikamilifu.');
+
+        const savedId = currentExamConfirmationId;
+        closeExamResultModal();
+
+        await renderConfirmationTable();
+        viewStudentDetails(savedId);
+
+    } catch (error) {
+        console.error('SAVE EXAM RESULT ERROR:', error);
+        alert(error.message || 'Kuna tatizo wakati wa kuhifadhi matokeo.');
+    } finally {
+        saveButton.disabled = false;
+        saveButton.innerHTML =
+            '<i class="fa-solid fa-save"></i> Hifadhi Matokeo';
+    }
+}
+</script>
+</body>
+</html>

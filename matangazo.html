@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sacraments-primary: #003366;
+            --sacraments-primary-light: #1e88e5;
+            --sacraments-bg: #f4f6f9;
+            --sacraments-card: #ffffff;
+            --sacraments-border: #cbd5e1;
+            --sacraments-text: #333;
+            --sacraments-radius: 8px;
+            --sacraments-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+      
+        .sacraments-header { background: var(--sacraments-primary); color: white; padding: 20px; text-align: center; }
+        .sacraments-header h2 { font-size: 1.4rem; margin-bottom: 5px; }
+
+        .sacraments-content { padding: 25px; }
+
+        .sacraments-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .sacraments-form-group { display: flex; flex-direction: column; position: relative; }
+        .sacraments-form-group label { font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: var(--sacraments-primary); }
+        .sacraments-form-group input, .sacraments-form-group select { padding: 9px; border: 1px solid var(--sacraments-border); border-radius: 5px; font-size: 0.9rem; width: 100%; }
+
+        /* Styles za Autocomplete Search Bar */
+        .search-results-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid var(--sacraments-border);
+            border-radius: 0 0 5px 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .search-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.88rem;
+        }
+
+        .search-item:hover {
+            background-color: #f0f4f8;
+            color: var(--sacraments-primary);
+        }
+
+        .search-item small {
+            display: block;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+/* ===== ANNOUNCEMENTS REDESIGN ===== */
+
+.ann2-page {
+    padding: 25px;
+    background: #f5f7fb;
+    min-height: 100%;
+    color: #263449;
+}
+
+.ann2-hero {
+    background: linear-gradient(115deg, #00264d, #07518a);
+    border-radius: 14px;
+    padding: 25px 28px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    position: relative;
+}
+
+.ann2-hero h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.ann2-hero p {
+    margin: 0;
+    color: #d5e6f7;
+    font-size: 13px;
+}
+
+.ann2-hero-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.13);
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.ann2-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.ann2-summary-card {
+    background: white;
+    border: 1px solid #e7ecf3;
+    border-radius: 11px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.ann2-summary-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf2fc;
+    color: #07518a;
+    font-size: 18px;
+}
+
+.ann2-summary-card strong {
+    display: block;
+    font-size: 21px;
+    color: #153653;
+}
+
+.ann2-summary-card small {
+    color: #8190a3;
+    font-size: 11px;
+}
+
+.ann2-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, .75fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.ann2-panel {
+    background: white;
+    border: 1px solid #e7ecf3;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.ann2-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+}
+
+.ann2-panel-heading > span {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #edf4fc;
+    color: #07518a;
+    border-radius: 9px;
+}
+
+.ann2-panel-heading h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #153653;
+}
+
+.ann2-panel-heading p {
+    margin: 0;
+    font-size: 11px;
+    color: #8996a8;
+}
+
+.ann2-field {
+    margin-bottom: 17px;
+    position: relative;
+}
+
+.ann2-field label {
+    display: block;
+    color: #34465c;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.ann2-field input,
+.ann2-field select,
+.ann2-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    padding: 12px 13px;
+    color: #263449;
+    background: #fff;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.ann2-field input:focus,
+.ann2-field select:focus,
+.ann2-field textarea:focus {
+    border-color: #2479bd;
+    box-shadow: 0 0 0 3px rgba(36,121,189,.09);
+}
+
+.ann2-field textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.ann2-grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.ann2-audience-box {
+    background: #f7faff;
+    border: 1px solid #e0eaf5;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.ann2-audience-box h4 {
+    margin: 0 0 13px;
+    font-size: 12px;
+    color: #07518a;
+}
+
+.ann2-member-search {
+    display: none;
+    margin-top: 14px;
+}
+
+.ann2-search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    max-height: 220px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #dce4ed;
+    border-radius: 0 0 9px 9px;
+    box-shadow: 0 8px 18px rgba(20,40,70,.12);
+}
+
+.ann2-search-item {
+    padding: 11px 13px;
+    border-bottom: 1px solid #edf1f5;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.ann2-search-item:hover {
+    background: #f0f6fd;
+}
+
+.ann2-search-item strong {
+    display: block;
+    color: #203d5b;
+}
+
+.ann2-search-item small {
+    color: #8291a3;
+    font-size: 11px;
+}
+
+.ann2-selected-member {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: #eaf7ef;
+    color: #187443;
+    font-size: 12px;
+}
+
+.ann2-selected-member button {
+    border: 0;
+    background: transparent;
+    color: #c0392b;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.ann2-upload {
+    border: 1px dashed #b7c8da;
+    background: #f8fbff;
+    border-radius: 9px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    color: #647b91;
+    font-size: 12px;
+}
+
+.ann2-upload i {
+    display: block;
+    color: #2479bd;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.ann2-upload input {
+    display: none;
+}
+
+.ann2-image {
+    display: none;
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+.ann2-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.ann2-btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ann2-btn-primary {
+    color: white;
+    background: #07518a;
+}
+
+.ann2-btn-primary:hover {
+    background: #003b68;
+}
+
+.ann2-btn-secondary {
+    background: #edf1f6;
+    color: #526276;
+}
+
+.ann2-preview {
+    border: 1px solid #e4eaf1;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ann2-preview-banner {
+    background: #003b68;
+    padding: 14px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ann2-preview-content {
+    padding: 17px;
+}
+
+.ann2-preview-content h4 {
+    color: #153653;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.ann2-preview-content p {
+    color: #65758a;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ann2-preview-content img {
+    width: 100%;
+    display: none;
+    border-radius: 8px;
+    margin-bottom: 13px;
+}
+
+.ann2-preview-date {
+    color: #91a0b2;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.ann2-list {
+    margin-top: 22px;
+}
+
+.ann2-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ann2-list-heading h3 {
+    color: #153653;
+    font-size: 15px;
+    margin: 0;
+}
+
+.ann2-table-wrap {
+    overflow-x: auto;
+}
+
+.ann2-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+}
+
+.ann2-table th,
+.ann2-table td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 12px;
+}
+
+.ann2-table th {
+    background: #f7f9fc;
+    color: #7b899a;
+    font-weight: 700;
+}
+
+.ann2-table td {
+    color: #34465c;
+}
+
+.ann2-status {
+    background: #e4f6eb;
+    color: #19804b;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ann2-delete {
+    border: 0;
+    background: #fff0f0;
+    color: #d33b3b;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ann2-view {
+    border: 0;
+    background: #eaf3ff;
+    color: #2673c9;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.ann2-view:hover {
+    background: #d6e8ff;
+}
+
+/* DIRISHA LA KUANGALIA TANGAZO */
+.ann2-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ann2-modal-content {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+}
+
+.ann2-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: 0;
+    background: #fff0f0;
+    color: #d33b3b;
+    border-radius: 6px;
+    padding: 7px 11px;
+    cursor: pointer;
+}
+
+.ann2-modal-message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    color: #526276;
+}
+
+.ann2-modal-image {
+    display: none;
+    width: 100%;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+
+.ann2-empty {
+    padding: 25px !important;
+    text-align: center !important;
+    color: #9aa7b6 !important;
+}
+
+@media(max-width: 950px) {
+    .ann2-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .ann2-page {
+        padding: 13px;
+    }
+
+    .ann2-hero {
+        padding: 20px;
+    }
+
+    .ann2-summary {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .ann2-panel {
+        padding: 16px;
+    }
+
+    .ann2-grid-two {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+        </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+ <nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item active">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+<div class="ann2-page">
+
+    <!-- HEADER -->
+    <div class="ann2-hero">
+        <div>
+            <h2><i class="fa-solid fa-bullhorn"></i> Kituo cha Matangazo</h2>
+            <p>Simamia na sambaza taarifa muhimu kwa washirika wa KKKT KAMETI.</p>
+        </div>
+        <div class="ann2-hero-icon">
+            <i class="fa-solid fa-paper-plane"></i>
+        </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="ann2-summary">
+
+        <div class="ann2-summary-card">
+            <div class="ann2-summary-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <div>
+                <strong id="announcementTotal">0</strong>
+                <small>Matangazo yote</small>
+            </div>
+        </div>
+
+        <div class="ann2-summary-card">
+            <div class="ann2-summary-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <strong id="announcementAudienceCount">0</strong>
+                <small>Matangazo kwa washirika wote</small>
+            </div>
+        </div>
+
+        <div class="ann2-summary-card">
+            <div class="ann2-summary-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+                <strong id="announcementTodayCount">0</strong>
+                <small>Yaliyotumwa leo</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="ann2-workspace">
+
+        <!-- COMPOSE -->
+        <section class="ann2-panel">
+
+            <div class="ann2-panel-heading">
+                <span><i class="fa-solid fa-pen-to-square"></i></span>
+                <div>
+                    <h3>Tengeneza Tangazo</h3>
+                    <p>Jaza taarifa za tangazo lako hapa chini.</p>
+                </div>
+            </div>
+
+            <form id="announcementForm">
+
+                <div class="ann2-field">
+                    <label for="announcementTitle">Kichwa cha Tangazo</label>
+                    <input type="text" id="announcementTitle"
+                           placeholder="Mfano: Mkutano wa Jumapili"
+                           required>
+                </div>
+
+                <div class="ann2-field">
+                    <label for="announcementMessage">Ujumbe wa Tangazo</label>
+                    <textarea id="announcementMessage"
+                              placeholder="Andika ujumbe kamili wa tangazo..."
+                              required></textarea>
+                </div>
+
+                <!-- WALENGWA -->
+                <div class="ann2-audience-box">
+
+                    <h4><i class="fa-solid fa-users"></i> CHAGUA WALENGWA WA TANGAZO</h4>
+
+                    <div class="ann2-field" style="margin-bottom:0;">
+                        <label for="announcementAudience">Tuma tangazo kwa</label>
+
+                        <select id="announcementAudience" required>
+                            <option value="Wote">Washirika wote</option>
+                            <option value="Msharika mmoja">Tafuta msharika</option>
+                            <option value="Vijana">Vijana</option>
+                            <option value="Wanawake">Wanawake</option>
+                            <option value="Wanaume">Wanaume</option>
+                            <option value="Vikundi">Vikundi / Jumuia / Idara</option>
+                        </select>
+                    </div>
+
+                    <!-- SEARCH MEMBER -->
+                    <div class="ann2-member-search" id="memberSearchArea">
+
+                        <div class="ann2-field" style="margin-bottom:0;">
+                            <label for="announcementMemberSearch">
+                                Tafuta kwa jina au namba ya simu
+                            </label>
+
+                            <input type="search"
+                                   id="announcementMemberSearch"
+                                   placeholder="Andika jina la msharika... "
+                                   autocomplete="off">
+
+                            <div class="ann2-search-results"
+                                 id="announcementMemberResults"></div>
+                        </div>
+
+                        <div class="ann2-selected-member" id="selectedMemberBox">
+                            <span id="selectedMemberName"></span>
+                            <button type="button" id="removeSelectedMember">
+                                <i class="fa-solid fa-xmark"></i> Ondoa
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- GROUP SELECTION -->
+                    <div class="ann2-member-search" id="groupSearchArea">
+                        <div class="ann2-field" style="margin-bottom:0;">
+                            <label for="announcementGroup">Chagua kikundi / jumuia / idara</label>
+                            <select id="announcementGroup">
+    <option value="">Inapakia makundi...</option>
+</select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="ann2-grid-two">
+
+                    <div class="ann2-field">
+                        <label for="announcementPriority">Kiwango cha umuhimu</label>
+                        <select id="announcementPriority">
+                            <option value="Kawaida">Kawaida</option>
+                            <option value="Muhimu">Muhimu</option>
+                            <option value="Dharura">Dharura</option>
+                        </select>
+                    </div>
+
+                    <div class="ann2-field">
+                        <label for="announcementDate">Tarehe ya Tangazo</label>
+                        <input type="date" id="announcementDate" required>
+                    </div>
+
+                </div>
+
+                <div class="ann2-field">
+                    <label for="announcementTime">Muda (Si lazima)</label>
+                    <input type="time" id="announcementTime">
+                </div>
+
+                <div class="ann2-field">
+                    <label>Picha ya Tangazo (Si lazima)</label>
+
+                    <label class="ann2-upload" for="announcementImage">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Bofya hapa kuchagua picha
+                        <input type="file" id="announcementImage" accept="image/*">
+                    </label>
+
+                    <img id="announcementImagePreview" class="ann2-image" alt="Picha ya tangazo">
+                </div>
+
+                <div class="ann2-actions">
+                    <button type="reset" class="ann2-btn ann2-btn-secondary">
+                        <i class="fa-solid fa-rotate-left"></i> Futa Fomu
+                    </button>
+
+                    <button type="submit" class="ann2-btn ann2-btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Chapisha Tangazo
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- PREVIEW -->
+        <aside class="ann2-panel">
+
+            <div class="ann2-panel-heading">
+                <span><i class="fa-regular fa-eye"></i></span>
+                <div>
+                    <h3>Preview ya Tangazo</h3>
+                    <p>Hivi ndivyo ujumbe utakavyoonekana.</p>
+                </div>
+            </div>
+
+            <div class="ann2-preview">
+
+                <div class="ann2-preview-banner">
+                    <i class="fa-solid fa-church"></i>
+                    &nbsp; KKKT KAMETI
+                </div>
+
+                <div class="ann2-preview-content">
+
+                    <img id="previewAnnouncementImage" alt="Picha ya tangazo">
+
+                    <h4 id="previewAnnouncementTitle">Kichwa cha Tangazo</h4>
+
+                    <p id="previewAnnouncementMessage">
+                        Ujumbe wako utaonekana hapa baada ya kuanza kuandika.
+                    </p>
+
+                    <div class="ann2-preview-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="previewAnnouncementDate">Tarehe ya tangazo</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- SENT ANNOUNCEMENTS -->
+    <section class="ann2-panel ann2-list">
+
+        <div class="ann2-list-heading">
+            <div class="ann2-panel-heading" style="margin:0;">
+                <span><i class="fa-solid fa-clock-rotate-left"></i></span>
+                <div>
+                    <h3>Historia ya Matangazo</h3>
+                    <p>Orodha ya matangazo yaliyohifadhiwa.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ann2-table-wrap">
+            <table class="ann2-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Kichwa cha Tangazo</th>
+                        <th>Walengwa</th>
+                        <th>Umuhimu</th>
+                        <th>Tarehe</th>
+                        <th>Hali</th>
+                        <th>Kitendo</th>
+                    </tr>
+                </thead>
+
+                <tbody id="announcementTableBody">
+                    <tr>
+                        <td colspan="7" class="ann2-empty">
+                            Hakuna matangazo yaliyohifadhiwa.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- MODAL YA KUANGALIA TANGAZO -->
+<div id="announcementViewModal" class="ann2-modal">
+    <div class="ann2-modal-content">
+
+        <button type="button"
+                class="ann2-modal-close"
+                id="closeAnnouncementModal">
+            <i class="fa-solid fa-xmark"></i> Funga
+        </button>
+
+        <div style="margin-top:25px;">
+            <h2 id="viewAnnouncementTitle"></h2>
+
+            <img id="viewAnnouncementImage"
+                 class="ann2-modal-image"
+                 alt="Picha ya tangazo">
+
+            <p id="viewAnnouncementMessage"
+               class="ann2-modal-message"></p>
+
+            <hr>
+
+            <p><strong>Walengwa:</strong>
+                <span id="viewAnnouncementAudience"></span>
+            </p>
+
+            <p><strong>Umuhimu:</strong>
+                <span id="viewAnnouncementPriority"></span>
+            </p>
+
+            <p><strong>Tarehe:</strong>
+                <span id="viewAnnouncementDate"></span>
+            </p>
+
+            <p><strong>Muda:</strong>
+                <span id="viewAnnouncementTime"></span>
+            </p>
+
+        </div>
+    </div>
+</div>
+
+</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+<script>
+(function () {
+    const ANNOUNCEMENT_KEY = "kkkt_announcements";
+    const MEMBER_KEY = "kkkt_members";
+
+    const form = document.getElementById("announcementForm");
+
+    const titleInput = document.getElementById("announcementTitle");
+    const messageInput = document.getElementById("announcementMessage");
+    const audienceInput = document.getElementById("announcementAudience");
+    const priorityInput = document.getElementById("announcementPriority");
+    const dateInput = document.getElementById("announcementDate");
+    const timeInput = document.getElementById("announcementTime");
+    const imageInput = document.getElementById("announcementImage");
+
+    const memberSearchArea = document.getElementById("memberSearchArea");
+    const memberSearch = document.getElementById("announcementMemberSearch");
+    const memberResults = document.getElementById("announcementMemberResults");
+    const selectedMemberBox = document.getElementById("selectedMemberBox");
+    const selectedMemberName = document.getElementById("selectedMemberName");
+    const groupSearchArea = document.getElementById("groupSearchArea");
+    const groupInput = document.getElementById("announcementGroup");
+
+    let selectedMember = null;
+    let selectedImage = "";
+
+    function readStorage(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(data) ? data : (data.members || []);
+        } catch (error) {
+            return [];
+        }
+    }
+
+    let announcementsCache = [];
+
+function getAnnouncements() {
+    return announcementsCache;
+}
+
+function getAdminHeaders() {
+    const token = sessionStorage.getItem("adminToken");
+
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+    };
+}
+
+async function loadAnnouncements() {
+    try {
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/announcements",
+            { headers: getAdminHeaders() }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kupata matangazo.");
+        }
+
+        announcementsCache = result.announcements || [];
+        renderAnnouncements();
+
+    } catch (error) {
+        console.error("Matangazo:", error);
+        alert("Imeshindikana kupakia matangazo kutoka database.");
+    }
+}
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function memberFullName(member) {
+        return [
+            member.first_name,
+            member.middle_name,
+            member.last_name
+        ].filter(Boolean).join(" ") ||
+        member.name ||
+        member.full_name ||
+        "Jina halijapatikana";
+    }
+
+   let membersCache = [];
+
+function getMembers() {
+    return membersCache;
+}
+
+async function loadMembers() {
+    try {
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/members",
+            {
+                headers: getAdminHeaders()
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Imeshindikana kupata washirika."
+            );
+        }
+
+        membersCache = result.members || [];
+
+        console.log(
+            "Washirika wamepakiwa:",
+            membersCache.length
+        );
+
+    } catch (error) {
+        console.error("Hitilafu ya kupakia washirika:", error);
+        alert("Imeshindikana kupakia orodha ya washirika kutoka database.");
+    }
+}
+
+// KUPAKIA JUMUIA, IDARA NA VIKUNDI KUTOKA MONGODB
+async function loadAnnouncementGroups() {
+    try {
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/groups",
+            {
+                headers: getAdminHeaders()
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Imeshindikana kupata makundi."
+            );
+        }
+
+        const groups = result.groups || [];
+
+        groupInput.innerHTML =
+            '<option value="">Chagua kundi</option>';
+
+        groups.forEach(group => {
+            const option = document.createElement("option");
+
+            option.value = group._id;
+
+            option.textContent =
+                `${group.name} (${group.groupCategory || group.type || "Kundi"})`;
+
+            groupInput.appendChild(option);
+        });
+
+        console.log("Makundi yamepakiwa:", groups.length);
+
+    } catch (error) {
+        console.error("Hitilafu ya kupakia makundi:", error);
+
+        groupInput.innerHTML =
+            '<option value="">Imeshindikana kupakia makundi</option>';
+
+        alert("Imeshindikana kupata Jumuia, Idara na Vikundi kutoka database.");
+    }
+}
+    // KUONYESHA SEHEMU KULINGANA NA WALENGWA
+    function updateAudienceFields() {
+        const audience = audienceInput.value;
+
+        memberSearchArea.style.display =
+            audience === "Msharika mmoja" ? "block" : "none";
+
+        groupSearchArea.style.display =
+            audience === "Vikundi" ? "block" : "none";
+
+        if (audience !== "Msharika mmoja") {
+            selectedMember = null;
+            memberSearch.value = "";
+            memberResults.style.display = "none";
+            selectedMemberBox.style.display = "none";
+        }
+    }
+
+    audienceInput.addEventListener("change", updateAudienceFields);
+
+    // KUTAFUTA MSHARIKA
+    memberSearch.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+
+        selectedMember = null;
+        selectedMemberBox.style.display = "none";
+
+        if (query.length < 2) {
+            memberResults.style.display = "none";
+            return;
+        }
+
+        const members = getMembers();
+
+        const matches = members.filter(member => {
+            const name = memberFullName(member).toLowerCase();
+            const phone = String(member.phone || "").toLowerCase();
+
+            return name.includes(query) || phone.includes(query);
+        }).slice(0, 10);
+
+        if (!matches.length) {
+            memberResults.innerHTML = `
+                <div class="ann2-search-item">
+                    Hakuna msharika aliyepatikana.
+                </div>`;
+            memberResults.style.display = "block";
+            return;
+        }
+
+        memberResults.innerHTML = matches.map((member, index) => `
+            <div class="ann2-search-item"
+                 data-member-index="${index}">
+                <strong>${escapeHTML(memberFullName(member))}</strong>
+                <small>${escapeHTML(member.phone || "Hakuna namba ya simu")}</small>
+            </div>
+        `).join("");
+
+        // Hifadhi matokeo yaliyopatikana kwa matumizi ya kuchagua
+        memberResults._matches = matches;
+        memberResults.style.display = "block";
+    });
+
+    // KUCHAGUA MSHARIKA
+    memberResults.addEventListener("click", function (event) {
+        const item = event.target.closest("[data-member-index]");
+        if (!item) return;
+
+        const member = memberResults._matches[
+            Number(item.dataset.memberIndex)
+        ];
+
+        if (!member) return;
+
+        selectedMember = member;
+
+        selectedMemberName.textContent =
+            "Mpokeaji: " + memberFullName(member) +
+            (member.phone ? " (" + member.phone + ")" : "");
+
+        selectedMemberBox.style.display = "flex";
+        memberSearch.value = memberFullName(member);
+        memberResults.style.display = "none";
+
+        updatePreview();
+    });
+
+    // KUONDOA MSHARIKA ALIYEOCHAGULIWA
+    document.getElementById("removeSelectedMember")
+        .addEventListener("click", function () {
+            selectedMember = null;
+            memberSearch.value = "";
+            selectedMemberBox.style.display = "none";
+            memberSearch.focus();
+        });
+
+    document.addEventListener("click", function (event) {
+        if (!memberSearchArea.contains(event.target)) {
+            memberResults.style.display = "none";
+        }
+    });
+
+    // PREVIEW YA TANGAZO
+    function updatePreview() {
+        document.getElementById("previewAnnouncementTitle").textContent =
+            titleInput.value || "Kichwa cha Tangazo";
+
+        document.getElementById("previewAnnouncementMessage").textContent =
+            messageInput.value ||
+            "Ujumbe wako utaonekana hapa baada ya kuanza kuandika.";
+
+        document.getElementById("previewAnnouncementDate").textContent =
+            dateInput.value || "Tarehe ya tangazo";
+    }
+
+    titleInput.addEventListener("input", updatePreview);
+    messageInput.addEventListener("input", updatePreview);
+    dateInput.addEventListener("change", updatePreview);
+
+    // PICHA YA TANGAZO
+    imageInput.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Tafadhali chagua picha sahihi.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Picha isizidi 2MB.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            selectedImage = event.target.result;
+
+            const imagePreview =
+                document.getElementById("announcementImagePreview");
+
+            const cardImage =
+                document.getElementById("previewAnnouncementImage");
+
+            imagePreview.src = selectedImage;
+            imagePreview.style.display = "block";
+
+            cardImage.src = selectedImage;
+            cardImage.style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    // KUHIFADHI TANGAZO
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const audience = audienceInput.value;
+
+        if (audience === "Msharika mmoja" && !selectedMember) {
+            alert("Tafadhali tafuta na uchague msharika wa kumtumia tangazo.");
+            memberSearch.focus();
+            return;
+        }
+
+        if (audience === "Vikundi" && !groupInput.value) {
+            alert("Tafadhali chagua kikundi.");
+            groupInput.focus();
+            return;
+        }
+
+        const announcement = {
+            id: Date.now().toString(),
+            title: titleInput.value.trim(),
+            message: messageInput.value.trim(),
+            audience: audience,
+            group: audience === "Vikundi" ? groupInput.value : "",
+            recipient: selectedMember ? {
+                id: selectedMember.id || selectedMember._id || "",
+                name: memberFullName(selectedMember),
+                phone: selectedMember.phone || ""
+            } : null,
+            priority: priorityInput.value,
+            date: dateInput.value,
+            time: timeInput.value,
+            image: selectedImage,
+            publishedAt: new Date().toISOString()
+        };
+
+        if (!announcement.title ||
+            !announcement.message ||
+            !announcement.date) {
+            alert("Tafadhali jaza taarifa zinazohitajika.");
+            return;
+        }
+
+        try {
+    const response = await fetch(
+        "https://kms-api-f5rm.onrender.com/api/announcements",
+        {
+            method: "POST",
+            headers: getAdminHeaders(),
+            body: JSON.stringify(announcement)
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(
+            result.message || "Imeshindikana kuhifadhi tangazo."
+        );
+    }
+
+    announcementsCache.unshift(result.announcement);
+
+} catch (error) {
+    console.error("Hitilafu ya kuhifadhi tangazo:", error);
+    alert(error.message || "Imeshindikana kuhifadhi tangazo.");
+    return;
+}
+
+
+       alert("Tangazo limehifadhiwa kwenye database kikamilifu.");
+
+        form.reset();
+        selectedMember = null;
+        selectedImage = "";
+
+        selectedMemberBox.style.display = "none";
+        memberResults.style.display = "none";
+        document.getElementById("announcementImagePreview").style.display = "none";
+        document.getElementById("previewAnnouncementImage").style.display = "none";
+
+        updateAudienceFields();
+        updatePreview();
+        renderAnnouncements();
+    });
+
+    // ORODHA YA MATANGAZO
+    function renderAnnouncements() {
+        const announcements = getAnnouncements();
+
+        const tbody = document.getElementById("announcementTableBody");
+
+        document.getElementById("announcementTotal").textContent =
+            announcements.length;
+
+        document.getElementById("announcementAudienceCount").textContent =
+            announcements.filter(item => item.audience === "Wote").length;
+
+        const today = new Date().toISOString().slice(0, 10);
+
+        document.getElementById("announcementTodayCount").textContent =
+            announcements.filter(item =>
+                item.publishedAt &&
+                item.publishedAt.slice(0, 10) === today
+            ).length;
+
+        if (!announcements.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="ann2-empty">
+                        Hakuna matangazo yaliyohifadhiwa.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        tbody.innerHTML = announcements.map((item, index) => {
+            let recipient = item.audience || "";
+
+            if (item.recipient) {
+                recipient = item.recipient.name;
+            } else if (item.group) {
+                recipient = item.group;
+            }
+
+            return `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${escapeHTML(item.title)}</strong></td>
+                    <td>${escapeHTML(recipient)}</td>
+                    <td>${escapeHTML(item.priority)}</td>
+                    <td>${escapeHTML(item.date)}</td>
+                    <td><span class="ann2-status">Imehifadhiwa</span></td>
+                    <td>
+    <button type="button"
+            class="ann2-view"
+            data-view-id="${escapeHTML(item._id || item.id)}"
+            title="Angalia tangazo">
+        <i class="fa-solid fa-eye"></i>
+    </button>
+
+    <button type="button"
+            class="ann2-delete"
+            data-delete-id="${escapeHTML(item._id || item.id)}"
+            title="Futa tangazo">
+        <i class="fa-solid fa-trash"></i>
+    </button>
+</td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+   // KUFUTA TANGAZO KUTOKA MONGODB
+document.getElementById("announcementTableBody")
+    .addEventListener("click", async function (event) {
+        const button = event.target.closest("[data-delete-id]");
+
+        if (!button) return;
+
+        if (!confirm("Una uhakika unataka kufuta tangazo hili?")) {
+            return;
+        }
+
+        const id = button.dataset.deleteId;
+
+        try {
+            const response = await fetch(
+                `https://kms-api-f5rm.onrender.com/api/announcements/${encodeURIComponent(id)}`,
+                {
+                    method: "DELETE",
+                    headers: getAdminHeaders()
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Imeshindikana kufuta tangazo."
+                );
+            }
+
+            announcementsCache = announcementsCache.filter(
+                item => String(item._id) !== String(id)
+            );
+
+            renderAnnouncements();
+
+            alert("Tangazo limefutwa kikamilifu.");
+
+        } catch (error) {
+            console.error("Hitilafu ya kufuta tangazo:", error);
+            alert(error.message || "Imeshindikana kufuta tangazo.");
+        }
+    });
+
+    // KUANGALIA TANGAZO LILILOHIFADHIWA
+document.getElementById("announcementTableBody")
+    .addEventListener("click", function (event) {
+
+        const button = event.target.closest("[data-view-id]");
+
+        if (!button) return;
+
+        const id = button.dataset.viewId;
+
+        const announcement = announcementsCache.find(item =>
+            String(item._id || item.id) === String(id)
+        );
+
+        if (!announcement) {
+            alert("Tangazo halijapatikana.");
+            return;
+        }
+
+        document.getElementById("viewAnnouncementTitle").textContent =
+            announcement.title || "";
+
+        document.getElementById("viewAnnouncementMessage").textContent =
+            announcement.message || "";
+
+        document.getElementById("viewAnnouncementAudience").textContent =
+            announcement.audience || "";
+
+        document.getElementById("viewAnnouncementPriority").textContent =
+            announcement.priority || "";
+
+        document.getElementById("viewAnnouncementDate").textContent =
+            announcement.date || "";
+
+        document.getElementById("viewAnnouncementTime").textContent =
+            announcement.time || "Haijawekwa";
+
+        const image = document.getElementById("viewAnnouncementImage");
+
+        if (announcement.image) {
+            image.src = announcement.image;
+            image.style.display = "block";
+        } else {
+            image.removeAttribute("src");
+            image.style.display = "none";
+        }
+
+        document.getElementById("announcementViewModal").style.display =
+            "flex";
+    });
+
+// KUFUNGA DIRISHA LA TANGAZO
+document.getElementById("closeAnnouncementModal")
+    .addEventListener("click", function () {
+        document.getElementById("announcementViewModal").style.display =
+            "none";
+    });
+
+document.getElementById("announcementViewModal")
+    .addEventListener("click", function (event) {
+        if (event.target === this) {
+            this.style.display = "none";
+        }
+    });
+    
+    // KUREJESHA FOMU
+    form.addEventListener("reset", function () {
+        selectedMember = null;
+        selectedImage = "";
+
+        setTimeout(function () {
+            selectedMemberBox.style.display = "none";
+            memberResults.style.display = "none";
+            document.getElementById("announcementImagePreview").style.display = "none";
+            document.getElementById("previewAnnouncementImage").style.display = "none";
+
+            updateAudienceFields();
+            updatePreview();
+        }, 0);
+    });
+
+   loadAnnouncements();
+loadMembers();
+loadAnnouncementGroups();
+updatePreview();
+updateAudienceFields();
+
+})();
+</script>
+</body>
+</html>

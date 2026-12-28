@@ -1,0 +1,1405 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI | Trash Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --analysis-primary-color: #003366;
+            --analysis-primary-light: #1e88e5;
+            --analysis-bg-color: #f4f6f9;
+            --analysis-card-bg: #ffffff;
+            --analysis-text-main: #333;
+            --analysis-border-color: #cbd5e1;
+            --analysis-success-color: #2e7d32;
+            --analysis-danger-color: #d32f2f;
+            --analysis-warning-color: #ed6c02;
+            --analysis-purple-color: #7b1fa2;
+            --analysis-teal-color: #00796b;
+            --analysis-radius: 8px;
+            --analysis-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* TRASH PAGE */
+        .trash-page {
+            padding: 22px;
+            width: 100%;
+            color: #26364a;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        }
+
+        .trash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .trash-header h2 {
+            font-size: 23px;
+            color: #003366;
+            margin: 0 0 6px;
+        }
+
+        .trash-header p {
+            font-size: 12px;
+            color: #8994a3;
+            margin: 0;
+        }
+
+        .trash-warning {
+            background: #fff8e9;
+            color: #956313;
+            border: 1px solid #f2dfb5;
+            padding: 11px 15px;
+            border-radius: 7px;
+            font-size: 11px;
+        }
+
+        .trash-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .trash-stat {
+            background: #fff;
+            border: 1px solid #e5eaf0;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trash-stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .trash-stat:nth-child(1) .trash-stat-icon {
+            background: #eaf2ff;
+            color: #2670c5;
+        }
+
+        .trash-stat:nth-child(2) .trash-stat-icon {
+            background: #f1eaff;
+            color: #8751b8;
+        }
+
+        .trash-stat:nth-child(3) .trash-stat-icon {
+            background: #fff2df;
+            color: #dc8b24;
+        }
+
+        .trash-stat:nth-child(4) .trash-stat-icon {
+            background: #e6f7f1;
+            color: #18876a;
+        }
+
+        .trash-stat:nth-child(5) .trash-stat-icon {
+            background: #ffecec;
+            color: #d64d4d;
+        }
+
+        .trash-stat h3 {
+            margin: 0;
+            font-size: 21px;
+            color: #173b60;
+        }
+
+        .trash-stat p {
+            margin: 4px 0 0;
+            font-size: 10px;
+            color: #8994a3;
+        }
+
+        /* TABS */
+        .trash-tabs {
+            display: flex;
+            gap: 5px;
+            border-bottom: 1px solid #e2e8ef;
+            margin-bottom: 18px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .trash-tab {
+            border: none;
+            background: transparent;
+            padding: 13px 16px;
+            color: #718096;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .trash-tab.active {
+            color: #003f78;
+            border-bottom-color: #1269b0;
+        }
+
+        .trash-tab i {
+            margin-right: 6px;
+        }
+
+        /* PANEL */
+        .trash-panel {
+            background: #fff;
+            border: 1px solid #e4e9f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .trash-panel-header {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .trash-panel-header h3 {
+            font-size: 15px;
+            color: #183b60;
+            margin: 0 0 5px;
+        }
+
+        .trash-panel-header p {
+            font-size: 11px;
+            color: #8a96a5;
+            margin: 0;
+        }
+
+        .trash-controls {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .trash-search {
+            height: 38px;
+            width: 230px;
+            border: 1px solid #dce3eb;
+            border-radius: 6px;
+            padding: 0 12px;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .trash-search:focus {
+            border-color: #2676ba;
+        }
+
+        .trash-select {
+            height: 38px;
+            border: 1px solid #dce3eb;
+            border-radius: 6px;
+            padding: 0 10px;
+            font-size: 11px;
+            background: #fff;
+            color: #526174;
+        }
+
+        /* TABLE */
+        .trash-table-wrap {
+            overflow-x: auto;
+            padding: 15px;
+        }
+
+        .trash-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .trash-table th {
+            background: #f5f7fa;
+            color: #627186;
+            padding: 13px 11px;
+            text-align: left;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .trash-table td {
+            padding: 13px 11px;
+            font-size: 11px;
+            color: #526174;
+            border-bottom: 1px solid #edf0f4;
+            vertical-align: middle;
+        }
+
+        .trash-table tr:hover td {
+            background: #fafcff;
+        }
+
+        .trash-member {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .trash-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #eaf1f8;
+            color: #174b7b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .trash-member strong {
+            display: block;
+            color: #30445d;
+            font-size: 11px;
+        }
+
+        .trash-member small {
+            display: block;
+            color: #99a3af;
+            margin-top: 4px;
+            font-size: 9px;
+        }
+
+        .trash-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .trash-action {
+            border: none;
+            padding: 7px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .trash-view {
+            background: #eaf2ff;
+            color: #2468ae;
+        }
+
+        .trash-restore {
+            background: #e8f7ed;
+            color: #25864b;
+        }
+
+        .trash-delete {
+            background: #ffeded;
+            color: #cf3e3e;
+        }
+
+        .trash-action:hover {
+            opacity: .75;
+        }
+
+        .trash-empty {
+            text-align: center;
+            padding: 55px 15px !important;
+            color: #8995a5 !important;
+        }
+
+        .trash-empty i {
+            display: block;
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: #c3ccd6;
+        }
+
+        .trash-empty strong {
+            display: block;
+            color: #53657b;
+            margin-bottom: 5px;
+        }
+
+        .trash-empty small {
+            font-size: 10px;
+        }
+
+        /* FOOTER */
+        .trash-footer {
+            padding: 14px 18px;
+            border-top: 1px solid #edf0f4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: #8a96a5;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* MODALS */
+        .trash-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10,25,45,.58);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .trash-modal.show {
+            display: flex;
+        }
+
+        .trash-modal-box {
+            width: 100%;
+            max-width: 560px;
+            background: white;
+            border-radius: 11px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,.2);
+        }
+
+        .trash-modal-head {
+            padding: 17px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .trash-modal-head h3 {
+            margin: 0;
+            color: #173b60;
+            font-size: 15px;
+        }
+
+        .trash-modal-head button {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: #8793a1;
+            cursor: pointer;
+        }
+
+        .trash-modal-body {
+            padding: 20px;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+        .trash-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .trash-detail {
+            padding: 12px;
+            background: #f7f9fc;
+            border-radius: 7px;
+        }
+
+        .trash-detail small {
+            display: block;
+            color: #8995a5;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .trash-detail strong {
+            font-size: 12px;
+            color: #30445d;
+        }
+
+        .trash-modal-foot {
+            padding: 14px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .trash-modal-btn {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .trash-close {
+            background: #edf1f5;
+            color: #526174;
+        }
+
+        .trash-confirm {
+            background: #003f78;
+            color: white;
+        }
+
+        .trash-danger {
+            background: #cf3838;
+            color: white;
+        }
+
+        /* ACTIVE NAV */
+        .nav-item[data-nav="trash"].active {
+            background: #eaf2ff;
+            color: #003f78;
+        }
+
+        @media(max-width:1100px) {
+            .trash-stats {
+                grid-template-columns: repeat(3,1fr);
+            }
+        }
+
+        @media(max-width:650px) {
+            .trash-page {
+                padding: 12px;
+            }
+
+            .trash-header h2 {
+                font-size: 19px;
+            }
+
+            .trash-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .trash-stat {
+                padding: 11px 8px;
+                gap: 7px;
+            }
+
+            .trash-stat-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
+            }
+
+            .trash-stat h3 {
+                font-size: 17px;
+            }
+
+            .trash-stat p {
+                font-size: 9px;
+            }
+
+            .trash-search {
+                width: 100%;
+            }
+
+            .trash-controls {
+                width: 100%;
+            }
+
+            .trash-select {
+                flex: 1;
+            }
+
+            .trash-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+
+        <div class="logo-section">
+            <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+            <span class="logo-text">KKKT KAMETI</span>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+
+            <div class="user-profile">
+                <span id="loggedInUsername">User</span>
+                <div class="avatar" id="loggedInAvatar">U</div>
+            </div>
+
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="main-container">
+
+        <aside class="sidebar">
+
+
+            <nav class="nav-links">
+
+                <a href="index.html" class="nav-item" data-nav="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>NYUMBANI</span>
+                </a>
+
+                <a href="registration.html" class="nav-item" data-nav="registration">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>USAJILI</span>
+                </a>
+
+                <a href="ingiza_sadaka.html" class="nav-item" data-nav="sadaka">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <span>SADAKA</span>
+                </a>
+
+                <a href="jumuia_vikundi.html" class="nav-item" data-nav="vitengo">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>VITENGO</span>
+                </a>
+
+                <a href="washarika_list.html" class="nav-item" data-nav="washarika">
+                    <i class="fa-solid fa-address-card"></i>
+                    <span>WASHARIKA</span>
+                </a>
+
+                <a href="ndoa.html" class="nav-item" data-nav="ndoa">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>NDOA</span>
+                </a>
+
+                <a href="ubatizo.html" class="nav-item" data-nav="ubatizo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>UBATIZO</span>
+                </a>
+
+                <a href="kipaimara.html" class="nav-item" data-nav="kipaimara">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>KIPAIMARA</span>
+                </a>
+
+                <a href="sms.html" class="nav-item" data-nav="muumini">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>SMS</span>
+                </a>
+
+                <a href="matumizi.html" class="nav-item" data-nav="matumizi">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>MATUMIZI</span>
+                </a>
+
+                <a href="watumiaji.html" class="nav-item" data-admin-only="true">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>WATUMIAJI</span>
+                </a>
+
+                <a href="check.html" class="nav-item">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>SYSTEM HEALTH</span>
+                </a>
+
+                <a href="matangazo.html" class="nav-item">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>MATANGAZO</span>
+                </a>
+
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item active" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+
+            </nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content-area">
+
+            <div class="trash-page">
+
+                <div class="trash-header">
+                    <div>
+                        <h2>
+                            <i class="fa-solid fa-trash-can"></i>
+                            Usimamizi wa Vilivyofutwa
+                        </h2>
+                        <p>Recycle Bin - Kagua, rejesha na simamia taarifa zilizofutwa.</p>
+                    </div>
+
+                    <div class="trash-warning">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Taarifa zilizofutwa zinahifadhiwa kwa usalama.
+                    </div>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="trash-stats">
+
+                    <div class="trash-stat">
+                        <div class="trash-stat-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 id="trashMembersCount">0</h3>
+                            <p>Washarika</p>
+                        </div>
+                    </div>
+
+                    <div class="trash-stat">
+                        <div class="trash-stat-icon">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <div>
+                            <h3 id="trashGroupsCount">0</h3>
+                            <p>Vikundi / Idara</p>
+                        </div>
+                    </div>
+
+                    <div class="trash-stat">
+                        <div class="trash-stat-icon">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div>
+                            <h3 id="trashExpensesCount">0</h3>
+                            <p>Matumizi</p>
+                        </div>
+                    </div>
+
+                    <div class="trash-stat">
+                        <div class="trash-stat-icon">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <div>
+                            <h3 id="trashOfferingsCount">0</h3>
+                            <p>Sadaka</p>
+                        </div>
+                    </div>
+
+                    <div class="trash-stat">
+                        <div class="trash-stat-icon">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <div>
+                            <h3 id="trashTotalCount">0</h3>
+                            <p>Jumla ya Vilivyofutwa</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TABS -->
+                <div class="trash-tabs">
+
+                    <button class="trash-tab active" data-type="members"
+                        onclick="trashSwitchTab('members',this)">
+                        <i class="fa-solid fa-users"></i> WASHARIKA
+                    </button>
+
+                    <button class="trash-tab" data-type="groups"
+                        onclick="trashSwitchTab('groups',this)">
+                        <i class="fa-solid fa-people-group"></i> JUMUIA / VIKUNDI / IDARA
+                    </button>
+
+                    <button class="trash-tab" data-type="expenses"
+                        onclick="trashSwitchTab('expenses',this)">
+                        <i class="fa-solid fa-receipt"></i> MATUMIZI
+                    </button>
+
+                    <button class="trash-tab" data-type="offerings"
+                        onclick="trashSwitchTab('offerings',this)">
+                        <i class="fa-solid fa-hand-holding-dollar"></i> SADAKA
+                    </button>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="trash-panel">
+
+                    <div class="trash-panel-header">
+
+                        <div>
+                            <h3 id="trashTableTitle">Washarika Waliofutwa</h3>
+                            <p id="trashTableDescription">
+                                Orodha ya washirika walioondolewa kwenye mfumo.
+                            </p>
+                        </div>
+
+                        <div class="trash-controls">
+
+                            <input type="search"
+                                class="trash-search"
+                                id="trashSearch"
+                                placeholder="Tafuta jina au namba ya ushirika..."
+                                oninput="renderTrashTable()">
+
+                            <select class="trash-select" id="trashPeriod"
+                                onchange="renderTrashTable()">
+                                <option value="all">Vipindi vyote</option>
+                                <option value="today">Leo</option>
+                                <option value="week">Siku 7 zilizopita</option>
+                                <option value="month">Mwezi huu</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="trash-table-wrap">
+
+                        <table class="trash-table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>TAARIFA</th>
+                                    <th>AINA</th>
+                                    <th>TAREHE / MUDA WA KUFUTWA</th>
+                                    <th>ALIYEFUTA</th>
+                                    <th>VITENDO</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="trashTableBody">
+
+                                <tr>
+                                    <td colspan="6" class="trash-empty">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                        <strong>Hakuna taarifa zilizofutwa</strong>
+                                        <small>
+                                            Taarifa zitakazofutwa zitaonekana hapa.
+                                        </small>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="trash-footer">
+                        <span id="trashRecordCount">Inaonyesha rekodi 0</span>
+
+                        <span>
+                            <i class="fa-solid fa-lock"></i>
+                            Ulinzi wa taarifa za kanisa
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DETAILS MODAL -->
+            <div class="trash-modal" id="trashDetailsModal">
+
+                <div class="trash-modal-box">
+
+                    <div class="trash-modal-head">
+                        <h3>
+                            <i class="fa-solid fa-circle-info"></i>
+                            Maelezo ya Taarifa Iliyofutwa
+                        </h3>
+
+                        <button onclick="closeTrashModal()">&times;</button>
+                    </div>
+
+                    <div class="trash-modal-body">
+                        <div class="trash-detail-grid" id="trashDetailsContent"></div>
+                    </div>
+
+                    <div class="trash-modal-foot">
+                        <button class="trash-modal-btn trash-close"
+                            onclick="closeTrashModal()">
+                            Funga
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CONFIRMATION MODAL -->
+            <div class="trash-modal" id="trashConfirmModal">
+
+                <div class="trash-modal-box" style="max-width:420px;">
+
+                    <div class="trash-modal-head">
+                        <h3 id="trashConfirmTitle">Thibitisha Kitendo</h3>
+                        <button onclick="closeTrashConfirm()">&times;</button>
+                    </div>
+
+                    <div class="trash-modal-body">
+                        <p id="trashConfirmMessage"
+                            style="font-size:13px;line-height:1.8;color:#65758a;">
+                        </p>
+                    </div>
+
+                    <div class="trash-modal-foot">
+
+                        <button class="trash-modal-btn trash-close"
+                            onclick="closeTrashConfirm()">
+                            Ghairi
+                        </button>
+
+                        <button class="trash-modal-btn trash-confirm"
+                            id="trashConfirmAction">
+                            Thibitisha
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+    /* =========================================
+       USER PROFILE
+    ========================================= */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const username =
+            sessionStorage.getItem("username") ||
+            sessionStorage.getItem("adminUsername") ||
+            "User";
+
+        document.getElementById("loggedInUsername").textContent = username;
+
+        document.getElementById("loggedInAvatar").textContent =
+            username.trim().charAt(0).toUpperCase() || "U";
+
+    });
+    </script>
+
+    <script>
+    /* =========================================
+       KKKT KAMETI - TRASH MANAGEMENT
+    ========================================= */
+
+    (function() {
+
+        const trashConfig = {
+
+            members: {
+                title: "Washarika Waliofutwa",
+                description: "Orodha ya washirika walioondolewa kwenye mfumo."
+            },
+
+            groups: {
+                title: "Jumuia, Vikundi na Idara Zilizofutwa",
+                description: "Taarifa za miundo ya kanisa iliyoondolewa."
+            },
+
+            expenses: {
+                title: "Matumizi Yaliyofutwa",
+                description: "Rekodi za matumizi zilizoondolewa."
+            },
+
+            offerings: {
+                title: "Sadaka Zilizofutwa",
+                description: "Rekodi za sadaka zilizoondolewa."
+            }
+
+        };
+
+        let currentTrashType = "members";
+
+        let trashData = {
+            members: [],
+            groups: [],
+            expenses: [],
+            offerings: []
+        };
+
+        function isSuperAdmin() {
+
+            const role =
+                sessionStorage.getItem("role") ||
+                sessionStorage.getItem("adminRole") ||
+                sessionStorage.getItem("userRole") ||
+                "";
+
+            return role.toLowerCase().replace(/[\s_-]/g,"") === "superadmin";
+        }
+
+        function escapeTrashHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        function getTrashDate(item) {
+            const value = item.deletedAt || item.deleted_at;
+            return value ? new Date(value) : null;
+        }
+
+        function updateTrashStatistics() {
+
+            const members = trashData.members.length;
+            const groups = trashData.groups.length;
+            const expenses = trashData.expenses.length;
+            const offerings = trashData.offerings.length;
+
+            document.getElementById("trashMembersCount").textContent = members;
+            document.getElementById("trashGroupsCount").textContent = groups;
+            document.getElementById("trashExpensesCount").textContent = expenses;
+            document.getElementById("trashOfferingsCount").textContent = offerings;
+
+            document.getElementById("trashTotalCount").textContent =
+                members + groups + expenses + offerings;
+        }
+
+        window.trashSwitchTab = function(type, button) {
+
+            if (!trashConfig[type]) return;
+
+            currentTrashType = type;
+
+            document.querySelectorAll(".trash-tab").forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            document.getElementById("trashTableTitle").textContent =
+                trashConfig[type].title;
+
+            document.getElementById("trashTableDescription").textContent =
+                trashConfig[type].description;
+
+            document.getElementById("trashSearch").value = "";
+
+            document.getElementById("trashSearch").placeholder =
+                type === "members"
+                    ? "Tafuta jina au namba ya ushirika..."
+                    : "Tafuta taarifa...";
+
+            renderTrashTable();
+        };
+
+        window.renderTrashTable = function() {
+
+            const tbody = document.getElementById("trashTableBody");
+
+            const search = document.getElementById("trashSearch")
+                .value.trim().toLowerCase();
+
+            const period = document.getElementById("trashPeriod").value;
+
+            let records = trashData[currentTrashType] || [];
+
+            records = records.filter(item => {
+
+                const searchable = [
+                    item.name,
+                    item.fullName,
+                    item.memberNumber,
+                    item.membershipNumber,
+                    item.title,
+                    item.description,
+                    item.deletedBy,
+                    item.category,
+                    item.amount
+                ].join(" ").toLowerCase();
+
+                return searchable.includes(search);
+
+            });
+
+            records = records.filter(item => {
+
+                if (period === "all") return true;
+
+                const date = getTrashDate(item);
+
+                if (!date || isNaN(date.getTime())) return false;
+
+                const now = new Date();
+
+                if (period === "today") {
+                    return date.toDateString() === now.toDateString();
+                }
+
+                if (period === "week") {
+                    return now - date <= 7 * 24 * 60 * 60 * 1000
+                        && date <= now;
+                }
+
+                if (period === "month") {
+                    return date.getMonth() === now.getMonth()
+                        && date.getFullYear() === now.getFullYear();
+                }
+
+                return true;
+            });
+
+            document.getElementById("trashRecordCount").textContent =
+                "Inaonyesha rekodi " + records.length;
+
+            if (!records.length) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="trash-empty">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <strong>Hakuna taarifa zilizopatikana</strong>
+                            <small>
+                                Jaribu kubadilisha utafutaji au kipindi.
+                            </small>
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            tbody.innerHTML = records.map((item, index) => {
+
+                const id = escapeTrashHTML(item._id || item.id || "");
+
+                const name = escapeTrashHTML(
+                    (item.fullName || [item.firstName, item.middleName, item.lastName].filter(Boolean).join(" ") || item.name || item.title || "Haijatajwa")
+                );
+
+                const number = escapeTrashHTML(
+                    item.memberNumber || item.membershipNumber || "-"
+                );
+
+                const deletedBy = escapeTrashHTML(item.deletedBy || "Haijatajwa");
+
+                const date = getTrashDate(item);
+
+                const dateText = date && !isNaN(date.getTime())
+                    ? date.toLocaleString("sw-TZ")
+                    : "Haijatajwa";
+
+                const category = escapeTrashHTML(
+                    item.category || trashConfig[currentTrashType].title
+                );
+
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+
+                        <td>
+                            <div class="trash-member">
+                                <div class="trash-avatar">
+                                    ${escapeTrashHTML(name.charAt(0).toUpperCase())}
+                                </div>
+
+                                <div>
+                                    <strong>${name}</strong>
+                                    <small>${number}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>${category}</td>
+
+                        <td>${dateText}</td>
+
+                        <td>${deletedBy}</td>
+
+                        <td>
+                            <div class="trash-actions">
+
+                                <button class="trash-action trash-view"
+                                    onclick="viewTrashRecord('${id}')">
+                                    <i class="fa-solid fa-eye"></i>
+                                    ANGALIA
+                                </button>
+
+                                <button class="trash-action trash-restore"
+                                    onclick="restoreTrashRecord('${id}')">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    REJESHA
+                                </button>
+
+                                ${isSuperAdmin() ? `
+                                    <button class="trash-action trash-delete"
+                                        onclick="permanentlyDeleteTrashRecord('${id}')">
+                                        <i class="fa-solid fa-trash"></i>
+                                        FUTA KABISA
+                                    </button>
+                                ` : ""}
+
+                            </div>
+                        </td>
+                    </tr>
+                `;
+
+            }).join("");
+
+        };
+
+        window.viewTrashRecord = function(id) {
+
+            const item = trashData[currentTrashType].find(record =>
+                String(record._id || record.id) === String(id)
+            );
+
+            if (!item) return;
+
+            const details = {
+                "Jina / Taarifa": item.fullName || item.name || item.title || "-",
+                "Namba ya Ushirika": item.memberNumber || item.membershipNumber || "-",
+                "Aina": item.category || trashConfig[currentTrashType].title,
+                "Tarehe ya Kufutwa": item.deletedAt || item.deleted_at || "-",
+                "Aliyefuta": item.deletedBy || "-",
+                "Maelezo": item.description || "-",
+                "Sababu ya Kufuta": item.deletionReason || "-",
+                "Kitambulisho": item._id || item.id || "-"
+            };
+
+            document.getElementById("trashDetailsContent").innerHTML =
+                Object.entries(details).map(([key,value]) => `
+                    <div class="trash-detail">
+                        <small>${escapeTrashHTML(key)}</small>
+                        <strong>${escapeTrashHTML(value)}</strong>
+                    </div>
+                `).join("");
+
+            document.getElementById("trashDetailsModal").classList.add("show");
+
+        };
+
+        window.closeTrashModal = function() {
+            document.getElementById("trashDetailsModal").classList.remove("show");
+        };
+
+        window.closeTrashConfirm = function() {
+            document.getElementById("trashConfirmModal").classList.remove("show");
+        };
+
+        function confirmTrashAction(title, message, buttonText, action, danger) {
+
+            document.getElementById("trashConfirmTitle").textContent = title;
+
+            document.getElementById("trashConfirmMessage").textContent = message;
+
+            const button = document.getElementById("trashConfirmAction");
+
+            button.textContent = buttonText;
+
+            button.className = "trash-modal-btn " +
+                (danger ? "trash-danger" : "trash-confirm");
+
+            button.onclick = function() {
+                closeTrashConfirm();
+                action();
+            };
+
+            document.getElementById("trashConfirmModal").classList.add("show");
+        }
+
+        window.restoreTrashRecord = function(id) {
+
+            const item = trashData[currentTrashType].find(record =>
+                String(record._id || record.id) === String(id)
+            );
+
+            if (!item) return;
+
+            confirmTrashAction(
+                "Rejesha Taarifa",
+                "Una uhakika unataka kurejesha taarifa hii?",
+                "ENDELEA",
+                function() {
+                    if (currentTrashType !== "members") {
+                        alert("Aina hii bado haijaunganishwa na API.");
+                        return;
+                    }
+
+                    fetch(
+                        `https://kms-api-f5rm.onrender.com/api/trash/members/${encodeURIComponent(id)}/restore`,
+                        { method: "POST" }
+                    )
+                    .then(async response => {
+                        const result = await response.json();
+
+                        if (!response.ok || !result.success) {
+                            throw new Error(result.message || "Imeshindikana kurejesha msharika.");
+                        }
+
+                        alert("Msharika amerejeshwa kikamilifu.");
+                        await loadTrashMembers();
+                    })
+                    .catch(error => {
+                        console.error("RESTORE ERROR:", error);
+                        alert(error.message || "Hitilafu wakati wa kurejesha msharika.");
+                    });
+                },
+                false
+            );
+
+        };
+
+        window.permanentlyDeleteTrashRecord = function(id) {
+
+    if (!isSuperAdmin()) {
+        alert("Ruhusa hii ni ya Super Admin pekee.");
+        return;
+    }
+
+    if (currentTrashType !== "members") {
+        alert("Ufutaji wa kudumu kwa aina hii ya rekodi bado haujaunganishwa.");
+        return;
+    }
+
+    confirmTrashAction(
+        "Futa Taarifa Kabisa",
+        "TAHADHARI! Taarifa hii itaondolewa kabisa kwenye database na haitarejesheka. Una uhakika?",
+        "FUTA KABISA",
+        async function() {
+            try {
+                const response = await fetch(
+                    "https://kms-api-f5rm.onrender.com/api/trash/members/" +
+                    encodeURIComponent(id) + "/permanent",
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    let message = result.message ||
+                        "Imeshindikana kufuta msharika kabisa.";
+
+                    if (result.linkedRecords) {
+                        const details = Object.entries(result.linkedRecords)
+                            .filter(([key, count]) => count > 0)
+                            .map(([key, count]) => key + ": " + count);
+
+                        if (details.length) {
+                            message += "\n\nREKODI ZINAZOZUIA UFUTAJI:\n" +
+                                details.join("\n");
+                        }
+                    }
+
+                    alert(message);
+                    return;
+                }
+
+                alert(result.message);
+                await loadTrashMembers();
+
+            } catch (error) {
+                console.error("PERMANENT DELETE ERROR:", error);
+                alert(error.message ||
+                    "Hitilafu ya mawasiliano na server imetokea.");
+            }
+        },
+        true
+    );
+};
+
+        window.setTrashData = function(data) {
+
+            trashData = {
+                members: data.members || [],
+                groups: data.groups || [],
+                expenses: data.expenses || [],
+                offerings: data.offerings || []
+            };
+
+            updateTrashStatistics();
+            renderTrashTable();
+        };
+
+        updateTrashStatistics();
+
+        renderTrashTable();
+        async function loadTrashMembers() {
+            try {
+                const response = await fetch(
+                    "https://kms-api-f5rm.onrender.com/api/trash/members"
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Imeshindikana kupakua Trash.");
+                }
+
+                trashData.members = result.members || [];
+                updateTrashStatistics();
+                renderTrashTable();
+
+            } catch (error) {
+                console.error("LOAD TRASH ERROR:", error);
+                alert(error.message || "Imeshindikana kuunganisha na server.");
+            }
+        }
+
+        window.loadTrashMembers = loadTrashMembers;
+
+        loadTrashMembers();
+
+    })();
+    </script>
+
+</body>
+</html>
+

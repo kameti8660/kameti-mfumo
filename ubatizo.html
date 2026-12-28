@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sacraments-primary: #003366;
+            --sacraments-primary-light: #1e88e5;
+            --sacraments-bg: #f4f6f9;
+            --sacraments-card: #ffffff;
+            --sacraments-border: #cbd5e1;
+            --sacraments-text: #333;
+            --sacraments-radius: 8px;
+            --sacraments-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+      
+        .sacraments-header { background: var(--sacraments-primary); color: white; padding: 20px; text-align: center; }
+        .sacraments-header h2 { font-size: 1.4rem; margin-bottom: 5px; }
+
+        .sacraments-content { padding: 25px; }
+
+        .sacraments-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .sacraments-form-group { display: flex; flex-direction: column; position: relative; }
+        .sacraments-form-group label { font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: var(--sacraments-primary); }
+        .sacraments-form-group input, .sacraments-form-group select { padding: 9px; border: 1px solid var(--sacraments-border); border-radius: 5px; font-size: 0.9rem; width: 100%; }
+
+        /* Styles za Autocomplete Search Bar */
+        .search-results-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid var(--sacraments-border);
+            border-radius: 0 0 5px 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .search-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.88rem;
+        }
+
+        .search-item:hover {
+            background-color: #f0f4f8;
+            color: var(--sacraments-primary);
+        }
+
+        .search-item small {
+            display: block;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+        .sacraments-btn-submit { background: var(--sacraments-primary); color: white; border: none; padding: 12px 25px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.95rem; width: 100%; margin-top: 10px; }
+        .sacraments-btn-submit:hover { background: var(--sacraments-primary-light); }
+
+        .sacraments-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+        .sacraments-table th, .sacraments-table td { border: 1px solid var(--sacraments-border); padding: 10px; text-align: left; }
+        .sacraments-table th { background: #f1f5f9; font-weight: 700; color: var(--sacraments-primary); }
+
+        .sacraments-section-title { font-size: 1.1rem; color: var(--sacraments-primary); margin: 20px 0 10px 0; border-bottom: 2px solid #eef2f6; padding-bottom: 5px; font-weight: bold; }
+
+        /* Vipengele vya Modal */
+        .btn-view { background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-view:hover { background: #0369a1; }
+        
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-card {
+            background: white; padding: 25px; border-radius: var(--sacraments-radius);
+            width: 90%; max-width: 500px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative;
+        }
+        .modal-header { font-size: 1.2rem; font-weight: bold; color: var(--sacraments-primary); margin-bottom: 15px; border-bottom: 1px solid var(--sacraments-border); padding-bottom: 8px; }
+        .modal-body p { margin-bottom: 10px; font-size: 0.9rem; line-height: 1.4; }
+        .modal-body strong { color: var(--sacraments-primary); }
+        .modal-footer { margin-top: 20px; display: flex; justify-content: space-between; gap: 10px; }
+        
+        .btn-edit { background: #eab308; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-edit:hover { background: #ca8a04; }
+        .btn-close { background: #64748b; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-close:hover { background: #475569; }
+    </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+
+ <nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item active">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+                    <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+<div class="sacraments-container">
+    <div class="dash-header">
+        <h2>USAJILI WA SAKRAMENTI YA UBATIZO USH-KAMETI</h2>
+        <h3> Usimamizi wa Waliobatizwa</h3>
+    </div>
+
+    <div class="sacraments-content">
+        
+<div class="sacraments-section-title" id="formTitle">
+    Sajili Ubatizo Mpya
+</div>
+
+<form id="baptismRegistrationForm" onsubmit="saveBaptismData(event)">
+
+    <input type="hidden" id="editIndex" value="-1">
+
+    <div class="sacraments-form-grid">
+
+        <!-- JINA LA MBATIZWA -->
+        <div class="sacraments-form-group">
+            <label>Jina Kamili la Mbatizwa:</label>
+            <input type="text" id="baptismMemberName"
+                   placeholder="Tafuta jina la Msharika au Mtoto..."
+                   autocomplete="off" required>
+                   <input type="hidden" id="baptismMemberId">
+            <div id="baptismMemberResults" class="search-results-list"></div>
+        </div>
+
+        <!-- AINA YA UBATIZO -->
+        <div class="sacraments-form-group">
+            <label>Aina ya Ubatizo:</label>
+            <select id="baptismType" required>
+                <option value="Mtoto">Ubatizo wa Mtoto</option>
+                <option value="Mtu Mzima">Ubatizo wa Mtu Mzima</option>
+            </select>
+        </div>
+
+        <!-- TAREHE -->
+        <div class="sacraments-form-group">
+            <label>Tarehe ya Ubatizo:</label>
+            <input type="date" id="baptismDate" required>
+        </div>
+
+        <!-- BABA -->
+        <div class="sacraments-form-group">
+            <label>Jina la Baba:</label>
+            <input type="text" id="baptismFather"
+                   placeholder="Tafuta jina la Baba..."
+                   autocomplete="off">
+            <div id="baptismFatherResults" class="search-results-list"></div>
+        </div>
+
+        <!-- MAMA -->
+        <div class="sacraments-form-group">
+            <label>Jina la Mama:</label>
+            <input type="text" id="baptismMother"
+                   placeholder="Tafuta jina la Mama..."
+                   autocomplete="off">
+            <div id="baptismMotherResults" class="search-results-list"></div>
+        </div>
+
+        <!-- MZAMINI WA KIUME -->
+        <div class="sacraments-form-group">
+            <label>Mzamini wa Kiume:</label>
+            <input type="text" id="baptismMaleSponsor"
+                   placeholder="Tafuta jina la Mzamini wa Kiume..."
+                   autocomplete="off">
+            <div id="baptismMaleSponsorResults" class="search-results-list"></div>
+        </div>
+
+        <!-- MZAMINI WA KIKE -->
+        <div class="sacraments-form-group">
+            <label>Mzamini wa Kike:</label>
+            <input type="text" id="baptismFemaleSponsor"
+                   placeholder="Tafuta jina la Mzamini wa Kike..."
+                   autocomplete="off">
+            <div id="baptismFemaleSponsorResults" class="search-results-list"></div>
+        </div>
+
+        <!-- MCHUNGAJI -->
+        <div class="sacraments-form-group">
+            <label>Mchungaji Aliyembatiza:</label>
+            <input type="text" id="baptizedByPastor"
+                   placeholder="Tafuta jina la Mchungaji..."
+                   autocomplete="off">
+            <div id="baptismPastorResults" class="search-results-list"></div>
+        </div>
+
+        <!-- NAMBA YA CHETI -->
+        <div class="sacraments-form-group">
+            <label>Namba ya Cheti cha Ubatizo:</label>
+            <input type="text" id="baptismCertificateNo"
+                   placeholder="Mfano: BAT/2026/012">
+        </div>
+
+        <!-- CHETI -->
+        <div class="sacraments-form-group">
+            <label>Pakia Document/Cheti (PDF au Picha):</label>
+            <input type="file" id="baptismCertificateFile"
+                   accept="image/*,.pdf">
+        </div>
+
+    </div>
+
+    <button type="submit" id="submitBtn"
+            class="sacraments-btn-submit">
+        Hifadhi Ubatizo
+    </button>
+
+</form>
+
+
+        <div class="sacraments-section-title">Orodha ya Waliobatizwa</div>
+        <table class="sacraments-table">
+            <thead>
+                <tr>
+                    <th>Na.</th>
+                    <th>Jina Kamili</th>
+                    <th>Aina ya Ubatizo</th>
+                    <th>Tarehe</th>
+                    <th>Namba ya Cheti</th>
+                    <th>Kitendo</th>
+                </tr>
+            </thead>
+            <tbody id="baptismTableBody">
+                <tr><td colspan="6" style="text-align: center; color: #888;">Hakuna ubatizo uliosajiliwa bado.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal ya Kuona Taarifa -->
+<div class="modal-overlay" id="viewModal">
+    <div class="modal-card">
+        <div class="modal-header">Taarifa za Ubatizo</div>
+        <div class="modal-body" id="modalDetails">
+            <!-- Taarifa zitaingia hapa kwa kutumia JS -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-edit" id="btnModalEdit">Edit Taarifa</button>
+            <button class="btn-close" onclick="closeModal()">Funga</button>
+        </div>
+    </div>
+</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+<script>
+const BAPTISM_STORAGE_KEY = "kkkt_baptism_records";
+
+// Elements za DOM
+const nameInput = document.getElementById('baptismMemberName');
+const resultsList = document.getElementById('searchResultsList');
+const guardiansInput = document.getElementById('baptismGuardians');
+const typeSelect = document.getElementById('baptismType');
+const pastorInput = document.getElementById('baptizedByPastor'); // Input Mpya
+const fileInput = document.getElementById('baptismCertificateFile');
+const editIndexInput = document.getElementById('editIndex');
+const submitBtn = document.getElementById('submitBtn');
+const formTitle = document.getElementById('formTitle');
+
+let currentActiveIndex = -1;
+
+
+// ==========================================
+// UTAFUTAJI WA MAJINA KUTOKA MONGODB
+// ==========================================
+
+let baptismMembers = [];
+let baptismSearchPeople = [];
+
+// Pakua washirika kutoka MongoDB
+async function baptismLoadMembers() {
+    try {
+        const response = await fetch("https://kms-api-f5rm.onrender.com/api/members");
+
+        if (!response.ok) {
+            throw new Error("Imeshindikana kupata washirika.");
+        }
+
+        const result = await response.json();
+
+        baptismMembers = Array.isArray(result)
+            ? result
+            : (result.members || result.data || []);
+
+        baptismSearchPeople = [];
+
+        baptismMembers.forEach(member => {
+
+            // Onyesha washirika ambao hawajabatizwa pekee
+            if (member.isBaptized === "Hapana") {
+
+                const fullName = [
+                    member.firstName,
+                    member.middleName,
+                    member.lastName
+                ].filter(Boolean).join(" ").trim();
+
+                if (fullName) {
+                    baptismSearchPeople.push({
+                        name: fullName,
+                        type: "Msharika",
+                        father: member.fatherName || "",
+                        mother: member.motherName || "",
+                        memberId: member._id || member.id || ""
+                    });
+                }
+            }
+
+            // Watoto: tutawaongeza baada ya kuthibitisha
+            // jinsi taarifa zao za ubatizo zinavyohifadhiwa.
+        });
+
+        console.log(
+            "Washarika ambao hawajabatizwa:",
+            baptismSearchPeople
+        );
+
+    } catch (error) {
+        console.error("Hitilafu ya kupakua washirika:", error);
+        alert("Imeshindikana kupakua majina kutoka kwenye Database.");
+    }
+}
+
+// Mfumo mmoja wa kutafuta jina kwa input zote
+function baptismSetupSearch(inputId, resultsId, options = {}) {
+
+    const input = document.getElementById(inputId);
+    const results = document.getElementById(resultsId);
+
+    if (!input || !results) return;
+
+    input.addEventListener("input", function () {
+
+        const query = this.value.trim().toLowerCase();
+
+        results.innerHTML = "";
+
+        if (query.length < 1) {
+            results.style.display = "none";
+            return;
+        }
+
+        const matches = baptismSearchPeople.filter(person =>
+            person.name.toLowerCase().includes(query)
+        ).slice(0, 15);
+
+        if (matches.length === 0) {
+            results.innerHTML =
+                '<div class="search-item">Hakuna jina lililopatikana.</div>';
+            results.style.display = "block";
+            return;
+        }
+
+        matches.forEach(person => {
+
+            const item = document.createElement("div");
+            item.className = "search-item";
+
+            const strong = document.createElement("strong");
+            strong.textContent = person.name;
+
+            const small = document.createElement("small");
+            small.textContent = person.type;
+
+            item.appendChild(strong);
+            item.appendChild(small);
+
+            item.addEventListener("click", function () {
+
+                input.value = person.name;
+results.style.display = "none";
+
+// Hifadhi ID ya msharika aliyechaguliwa
+if (inputId === "baptismMemberName") {
+    const memberIdInput = document.getElementById("baptismMemberId");
+
+    if (memberIdInput) {
+        memberIdInput.value = person.memberId || "";
+    }
+}
+
+     // Jaza taarifa za baba na mama mtu akichaguliwa
+if (options.autoParents) {
+    const fatherInput = document.getElementById("baptismFather");
+    const motherInput = document.getElementById("baptismMother");
+
+    if (fatherInput) {
+        fatherInput.value = person.father || "";
+    }
+
+    if (motherInput) {
+        motherInput.value = person.mother || "";
+    }
+}
+            });
+
+            results.appendChild(item);
+        });
+
+        results.style.display = "block";
+    });
+
+    // Funga matokeo ukibonyeza sehemu nyingine
+    document.addEventListener("click", function (e) {
+        if (!input.contains(e.target) && !results.contains(e.target)) {
+            results.style.display = "none";
+        }
+    });
+}
+
+
+// Unganisha sehemu zote za kutafuta majina
+baptismSetupSearch(
+    "baptismMemberName",
+    "baptismMemberResults",
+    { autoParents: true }
+);
+
+baptismSetupSearch("baptismFather", "baptismFatherResults");
+baptismSetupSearch("baptismMother", "baptismMotherResults");
+
+baptismSetupSearch(
+    "baptismMaleSponsor",
+    "baptismMaleSponsorResults"
+);
+
+baptismSetupSearch(
+    "baptismFemaleSponsor",
+    "baptismFemaleSponsorResults"
+);
+
+baptismSetupSearch(
+    "baptizedByPastor",
+    "baptismPastorResults"
+);
+
+
+// Pakua majina wakati ukurasa unafunguliwa
+baptismLoadMembers();
+
+
+// Kuhifadhi au Kuboresha (Update) Data ya Ubatizo
+
+async function saveBaptismData(e) {
+    e.preventDefault();
+
+    const memberId = document.getElementById("baptismMemberId").value;
+
+    if (!memberId) {
+        alert("Tafadhali chagua msharika kwenye orodha ya majina.");
+        return;
+    }
+
+    const baptismData = {
+        memberId: memberId,
+        name: nameInput.value.trim(),
+        type: typeSelect.value,
+        date: document.getElementById("baptismDate").value,
+        father: document.getElementById("baptismFather").value.trim(),
+        mother: document.getElementById("baptismMother").value.trim(),
+        maleSponsor: document.getElementById("baptismMaleSponsor").value.trim(),
+        femaleSponsor: document.getElementById("baptismFemaleSponsor").value.trim(),
+        pastor: pastorInput.value.trim(),
+        certNo: document.getElementById("baptismCertificateNo").value.trim()
+    };
+
+    if (!baptismData.date) {
+        alert("Tafadhali weka tarehe ya ubatizo.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("baptismData", JSON.stringify(baptismData));
+
+    if (fileInput.files.length > 0) {
+        formData.append("certificateFile", fileInput.files[0]);
+    }
+
+    const recordId = editIndexInput.value;
+    const isEditing = recordId && recordId !== "-1";
+
+    try {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Inahifadhi...";
+
+        const response = await fetch(
+            isEditing
+                ? `https://kms-api-f5rm.onrender.com/api/baptisms/${recordId}`
+                : "https://kms-api-f5rm.onrender.com/api/baptisms",
+            {
+                method: isEditing ? "PUT" : "POST",
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kuhifadhi ubatizo.");
+        }
+
+        alert(result.message || "Taarifa za ubatizo zimehifadhiwa kikamilifu.");
+
+resetForm();
+
+// Sasisha jedwali kutoka MongoDB
+await renderBaptismTable();
+
+// Ondoa msharika aliyebatizwa kwenye orodha ya ambao hawajabatizwa
+await baptismLoadMembers();
+
+    } catch (error) {
+        console.error("BAPTISM SAVE ERROR:", error);
+        alert(error.message);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Hifadhi Ubatizo";
+    }
+}
+
+// Convert File kuwa Base64 string ili ihifadhiwe LocalStorage
+function convertFileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+    });
+}
+let baptismRecords = [];
+async function renderBaptismTable() {
+    const tbody = document.getElementById('baptismTableBody');
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" style="text-align:center; color:#888;">
+                Inapakia taarifa...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch("https://kms-api-f5rm.onrender.com/api/baptisms");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kupata taarifa za ubatizo.");
+        }
+
+        baptismRecords = result.baptisms || [];
+        tbody.innerHTML = "";
+
+        if (baptismRecords.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align:center; color:#888;">
+                        Hakuna ubatizo uliosajiliwa bado.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        baptismRecords.forEach((rec, idx) => {
+            const tr = document.createElement('tr');
+
+            const values = [
+                idx + 1,
+                rec.name || '-',
+                rec.type || '-',
+                rec.date || '-',
+                rec.certNo || '-'
+            ];
+
+            values.forEach(value => {
+                const td = document.createElement('td');
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+
+            const actionTd = document.createElement('td');
+            actionTd.innerHTML = `
+                <button class="btn-view" onclick="openViewModal(${idx})">
+                    Ona Taarifa
+                </button>
+            `;
+
+            tr.appendChild(actionTd);
+            tbody.appendChild(tr);
+        });
+
+    } catch (error) {
+        console.error("BAPTISM TABLE ERROR:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center; color:red;">
+                    Imeshindikana kupakia taarifa za ubatizo.
+                </td>
+            </tr>
+        `;
+    }
+}
+// Fungua Modal ya Taarifa
+function openViewModal(index) {
+    currentActiveIndex = index;
+
+    const item = baptismRecords[index];
+
+    if (!item) {
+        alert("Taarifa za ubatizo hazijapatikana.");
+        return;
+    }
+
+    let docHtml = item.certificateFile?.fileId
+        ? `<a href="https://kms-api-f5rm.onrender.com/api/files/${item.certificateFile.fileId}"
+             target="_blank"
+             style="color:#1e88e5; font-weight:bold;">
+             Tazama / Pakua Cheti
+           </a>`
+        : `<span style="color:#888;">Hakuna cheti kilichopakiwa</span>`;
+
+    const detailsContainer = document.getElementById('modalDetails');
+
+    detailsContainer.innerHTML = `
+        <p><strong>Jina Kamili:</strong> ${item.name || '-'}</p>
+        <p><strong>Aina ya Ubatizo:</strong> ${item.type || '-'}</p>
+        <p><strong>Tarehe ya Ubatizo:</strong> ${item.date || '-'}</p>
+        <p><strong>Baba:</strong> ${item.father || '-'}</p>
+        <p><strong>Mama:</strong> ${item.mother || '-'}</p>
+        <p><strong>Msindikizaji wa Kiume:</strong> ${item.maleSponsor || '-'}</p>
+        <p><strong>Msindikizaji wa Kike:</strong> ${item.femaleSponsor || '-'}</p>
+        <p><strong>Mchungaji Aliyembatiza:</strong> ${item.pastor || '-'}</p>
+        <p><strong>Namba ya Cheti:</strong> ${item.certNo || '-'}</p>
+        <p><strong>Document ya Cheti:</strong> ${docHtml}</p>
+    `;
+
+    document.getElementById('btnModalEdit').onclick = function() {
+        startEditMode(currentActiveIndex);
+    };
+
+    document.getElementById('viewModal').style.display = 'flex';
+}
+function closeModal() {
+    document.getElementById('viewModal').style.display = 'none';
+}
+
+// Rudisha taarifa kwenye Form kwa ajili ya EDIT
+function startEditMode(index) {
+    const item = baptismRecords[index];
+
+    if (!item) {
+        alert("Taarifa za ubatizo hazijapatikana.");
+        return;
+    }
+
+    // Tumia MongoDB ID badala ya index
+    editIndexInput.value = item._id;
+
+    nameInput.value = item.name || "";
+    typeSelect.value = item.type || "";
+
+    document.getElementById('baptismDate').value = item.date || "";
+    document.getElementById('baptismFather').value = item.father || "";
+    document.getElementById('baptismMother').value = item.mother || "";
+
+    document.getElementById('baptismMaleSponsor').value = item.maleSponsor || "";
+    document.getElementById('baptismFemaleSponsor').value = item.femaleSponsor || "";
+
+    pastorInput.value = item.pastor || "";
+
+    document.getElementById('baptismCertificateNo').value = item.certNo || "";
+
+    // Rudisha ID ya msharika aliyehusishwa na ubatizo
+    const memberId = typeof item.memberId === "object"
+        ? item.memberId?._id
+        : item.memberId;
+
+    document.getElementById('baptismMemberId').value = memberId || "";
+
+    formTitle.innerText = "Hariri (Edit) Taarifa za Ubatizo";
+    submitBtn.innerText = "Leta Mabadiliko (Update)";
+    submitBtn.style.background = "#eab308";
+
+    closeModal();
+
+    document.querySelector('.sacraments-container')
+        .scrollIntoView({ behavior: 'smooth' });
+}
+function resetForm() {
+    document.getElementById('baptismRegistrationForm').reset();
+
+    editIndexInput.value = "-1";
+    document.getElementById('baptismMemberId').value = "";
+
+    formTitle.innerText = "Sajili Ubatizo Mpya";
+    submitBtn.innerText = "Hifadhi Ubatizo";
+    submitBtn.style.background = "var(--sacraments-primary)";
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderBaptismTable();
+});
+</script>
+</body>
+</html>

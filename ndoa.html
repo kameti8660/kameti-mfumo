@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-accent: #1e3a8a;
+            --brand-color: #2563eb;
+            --brand-hover: #1d4ed8;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .sacraments-header { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
+            color: white; 
+            padding: 30px 20px; 
+            text-align: center; 
+            position: relative;
+        }
+        .sacraments-header h2 { 
+            font-size: 1.6rem; 
+            font-weight: 700;
+            margin-bottom: 6px; 
+            letter-spacing: -0.02em;
+        }
+        .sacraments-header p {
+            font-size: 0.9rem; 
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+
+        .partner-box { 
+            background: #ffffff; 
+            border: 1px solid var(--border-color); 
+            padding: 20px; 
+            border-radius: var(--radius-md); 
+            margin-bottom: 20px; 
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s ease;
+        }
+        .partner-box:focus-within {
+            border-color: #93c5fd;
+        }
+        .partner-box h3 { 
+            font-size: 1.05rem; 
+            color: var(--primary-accent); 
+            margin-bottom: 16px; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .radio-inline { 
+            display: inline-flex; 
+            gap: 20px; 
+            align-items: center; 
+            margin-bottom: 16px; 
+            background: #f1f5f9; 
+            padding: 10px 16px; 
+            border-radius: var(--radius-md); 
+            width: fit-content;
+        }
+        .radio-inline span {
+            font-size: 0.88rem; 
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .radio-inline label { 
+            font-weight: 500; 
+            cursor: pointer; 
+            color: var(--text-main);
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .radio-inline input[type="radio"] {
+            accent-color: var(--brand-color);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .sacraments-form-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 16px; 
+        }
+        .sacraments-form-group { 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+        }
+        .sacraments-form-group label { 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            margin-bottom: 6px; 
+            color: #334155; 
+        }
+        .sacraments-form-group input, 
+        .sacraments-form-group select { 
+            padding: 10px 14px; 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px; 
+            font-size: 0.9rem; 
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: #fafafa;
+            color: var(--text-main);
+            font-family: inherit;
+        }
+        .sacraments-form-group input:focus, 
+        .sacraments-form-group select:focus {
+            border-color: var(--brand-color);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Search Results & Selected Display */
+        .search-results { 
+            position: absolute; 
+            top: 100%; 
+            left: 0; 
+            right: 0; 
+            background: white; 
+            border: 1px solid var(--border-color); 
+            border-radius: 0 0 var(--radius-md) var(--radius-md); 
+            max-height: 200px; 
+            overflow-y: auto; 
+            z-index: 100; 
+            box-shadow: var(--shadow-lg); 
+            display: none; 
+        }
+        .search-item { 
+            padding: 10px 14px; 
+            cursor: pointer; 
+            font-size: 0.88rem; 
+            border-bottom: 1px solid #f1f5f9; 
+            transition: background 0.15s;
+        }
+        .search-item:hover { 
+            background: #eff6ff; 
+            color: var(--brand-color); 
+            font-weight: 500;
+        }
+
+        .selected-member-display { 
+            display: none; 
+            align-items: center; 
+            justify-content: space-between; 
+            background: #f0fdf4; 
+            border: 1px solid #bbf7d0; 
+            padding: 10px 14px; 
+            border-radius: 6px; 
+            margin-top: 5px; 
+        }
+        .selected-member-name { 
+            font-weight: 600; 
+            color: #166534; 
+            font-size: 0.9rem; 
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-reset-member { 
+            background: #fee2e2; 
+            color: #dc2626; 
+            border: 1px solid #fca5a5; 
+            padding: 5px 10px; 
+            border-radius: 4px; 
+            font-size: 0.75rem; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all 0.2s;
+        }
+        .btn-reset-member:hover { 
+            background: #dc2626; 
+            color: white;
+        }
+
+        /* Submit Button */
+        .sacraments-btn-submit { 
+            background: var(--brand-color); 
+            color: white; 
+            border: none; 
+            padding: 14px 28px; 
+            border-radius: var(--radius-md); 
+            font-weight: 600; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            width: 100%; 
+            margin-top: 10px; 
+            transition: background 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+        .sacraments-btn-submit:hover { 
+            background: var(--brand-hover); 
+        }
+        .sacraments-btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        /* Filter Section */
+        .table-header-filter { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin: 35px 0 15px 0; 
+            padding-bottom: 8px; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+        }
+        .table-header-filter .sacraments-section-title { 
+            margin: 0; 
+            border: none; 
+            padding: 0; 
+        }
+        .filter-group { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+        }
+        .filter-group label { 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            color: var(--text-main); 
+        }
+        .filter-group select { 
+            padding: 6px 12px; 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px; 
+            font-size: 0.88rem; 
+            outline: none; 
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Modern Table */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+        .sacraments-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            font-size: 0.88rem; 
+            background: white;
+        }
+        .sacraments-table th, 
+        .sacraments-table td { 
+            padding: 12px 14px; 
+            text-align: left; 
+            border-bottom: 1px solid var(--border-color);
+        }
+        .sacraments-table th { 
+            background: #f8fafc; 
+            font-weight: 700; 
+            color: #475569; 
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        .sacraments-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+        .sacraments-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .btn-view { 
+            background: #f1f5f9; 
+            color: var(--brand-color); 
+            border: 1px solid #cbd5e1; 
+            padding: 6px 12px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-view:hover { 
+            background: var(--brand-color); 
+            color: white;
+            border-color: var(--brand-color);
+        }
+
+        /* Modal Design */
+        .sacraments-modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(15, 23, 42, 0.6); 
+            backdrop-filter: blur(4px);
+            align-items: center; 
+            justify-content: center; 
+            padding: 15px;
+        }
+        .sacraments-modal-content { 
+            background: white; 
+            padding: 24px; 
+            border-radius: var(--radius-lg); 
+            width: 100%; 
+            max-width: 650px; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            position: relative; 
+            box-shadow: var(--shadow-lg); 
+            animation: modalSlide 0.2s ease-out;
+        }
+        @keyframes modalSlide {
+            from { transform: translateY(15px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .close-modal { 
+            position: absolute; 
+            right: 20px; 
+            top: 18px; 
+            font-size: 20px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            color: var(--text-muted); 
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .close-modal:hover { 
+            color: #000; 
+            background: #e2e8f0;
+        }
+
+        .details-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        .partner-detail-card { 
+            background: #f8fafc; 
+            padding: 16px; 
+            border-radius: var(--radius-md); 
+            border: 1px solid var(--border-color); 
+            text-align: center; 
+        }
+        .partner-detail-card img { 
+            width: 96px; 
+            height: 96px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            margin-bottom: 12px; 
+            border: 3px solid white; 
+            box-shadow: var(--shadow-md);
+        }
+
+        .badge-member {
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .badge-non-member {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .certificate-download-box {
+            margin-top: 20px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+        }
+        .certificate-preview-img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            margin-top: 10px;
+            margin-bottom: 12px;
+            object-fit: contain;
+        }
+        .btn-download-cert {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0284c7;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-download-cert:hover {
+            background: #0369a1;
+        }
+
+        .modal-footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+        .btn-edit-record {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .btn-edit-record:hover {
+            background: #d97706;
+        }
+
+        @media (max-width: 640px) {
+            .sacraments-content { padding: 16px; }
+            .radio-inline { width: 100%; justify-content: space-between; }
+        }
+    </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+<script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+
+<nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item active">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+<div class="sacraments-container">
+    <div class="dash-header">
+        <h2> USAJILI WA SAKRAMENTI YA NDOA USH-KAMETI</h2>
+        <h3>Mfumo wa Usimamizi wa Kumbukumbu za Ndoa</h3>
+    </div>
+
+    <div class="sacraments-content">
+        <div class="sacraments-section-title" id="formSectionTitle">
+            <i class="fa-solid fa-pen-to-square" style="color: var(--brand-color);"></i> Sajili Ndoa Mpya
+        </div>
+        
+        <form id="marriageRegistrationForm" onsubmit="saveMarriageData(event)">
+            <input type="hidden" id="editingRecordId" value="">
+            
+            <!-- Taarifa za Bwana Harusi -->
+            <div class="partner-box">
+                <h3><i class="fa-solid fa-mars" style="color: #2563eb;"></i> Taarifa za Bwana Harusi (Mume)</h3>
+                <div class="radio-inline">
+                    <span>Je, ni Muumini?</span>
+                    <label><input type="radio" name="groomIsMember" value="Ndiyo" checked onchange="toggleMemberUI('groom', true)"> Ndiyo</label>
+                    <label><input type="radio" name="groomIsMember" value="Hapana" onchange="toggleMemberUI('groom', false)"> Hapana</label>
+                </div>
+
+                <div class="sacraments-form-grid">
+                    <div class="sacraments-form-group" id="groomSearchGroup">
+                        <label>Tafuta Jina la Muumini (Mume):</label>
+                        <input type="text" id="groomSearchInput" placeholder="Anza kuandika jina..." autocomplete="off" oninput="filterMembers(this.value, 'groomResults', 'groom')">
+                        <div class="search-results" id="groomResults"></div>
+                        
+                        <div class="selected-member-display" id="groomSelectedDisplay">
+                            <span class="selected-member-name" id="groomSelectedText"><i class="fa-solid fa-circle-check"></i></span>
+                            <button type="button" class="btn-reset-member" onclick="resetMemberSelection('groom')">Badilisha</button>
+                        </div>
+                        
+                        <input type="hidden" id="groomFullName" required>
+                        <input type="hidden" id="groomMemberId">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-groom" style="display: none;">
+                        <label>Jina Kamili la Bwana Harusi:</label>
+                        <input type="text" id="groomNonMemberFullName" placeholder="Jina Kamili">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-groom" style="display: none;">
+                        <label>Namba ya Simu:</label>
+                        <input type="tel" id="groomPhone" placeholder="Mf: 07XXXXXXXX">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-groom" style="display: none;">
+                        <label>Dhehebu / Kanisa Anakotoka:</label>
+                        <input type="text" id="groomDenomination" placeholder="Mf: Roman, Anglikana, FPCT">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-groom" style="display: none;">
+                        <label>Tarehe ya Kuzaliwa:</label>
+                        <input type="date" id="groomDob">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-groom" style="display: none;">
+                        <label>Pakia Passport Size (Picha):</label>
+                        <input type="file" id="groomPhoto" accept="image/*" onchange="handleFileUpload(this, 'groomPhotoBase64')">
+                        <input type="hidden" id="groomPhotoBase64">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taarifa za Bibi Harusi -->
+            <div class="partner-box">
+                <h3><i class="fa-solid fa-venus" style="color: #ec4899;"></i> Taarifa za Bibi Harusi (Mke)</h3>
+                <div class="radio-inline">
+                    <span>Je, ni Muumini?</span>
+                    <label><input type="radio" name="brideIsMember" value="Ndiyo" checked onchange="toggleMemberUI('bride', true)"> Ndiyo</label>
+                    <label><input type="radio" name="brideIsMember" value="Hapana" onchange="toggleMemberUI('bride', false)"> Hapana</label>
+                </div>
+
+                <div class="sacraments-form-grid">
+                    <div class="sacraments-form-group" id="brideSearchGroup">
+                        <label>Tafuta Jina la Muumini (Mke):</label>
+                        <input type="text" id="brideSearchInput" placeholder="Anza kuandika jina..." autocomplete="off" oninput="filterMembers(this.value, 'brideResults', 'bride')">
+                        <div class="search-results" id="brideResults"></div>
+
+                        <div class="selected-member-display" id="brideSelectedDisplay">
+                            <span class="selected-member-name" id="brideSelectedText"><i class="fa-solid fa-circle-check"></i></span>
+                            <button type="button" class="btn-reset-member" onclick="resetMemberSelection('bride')">Badilisha</button>
+                        </div>
+
+                        <input type="hidden" id="brideFullName" required>
+                        <input type="hidden" id="brideMemberId">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-bride" style="display: none;">
+                        <label>Jina Kamili la Bibi Harusi:</label>
+                        <input type="text" id="brideNonMemberFullName" placeholder="Jina Kamili">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-bride" style="display: none;">
+                        <label>Namba ya Simu:</label>
+                        <input type="tel" id="bridePhone" placeholder="Mf: 07XXXXXXXX">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-bride" style="display: none;">
+                        <label>Dhehebu / Kanisa Anakotoka:</label>
+                        <input type="text" id="brideDenomination" placeholder="Mf: Roman, Anglikana, FPCT">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-bride" style="display: none;">
+                        <label>Tarehe ya Kuzaliwa:</label>
+                        <input type="date" id="brideDob">
+                    </div>
+
+                    <div class="sacraments-form-group non-member-bride" style="display: none;">
+                        <label>Pakia Passport Size (Picha):</label>
+                        <input type="file" id="bridePhoto" accept="image/*" onchange="handleFileUpload(this, 'bridePhotoBase64')">
+                        <input type="hidden" id="bridePhotoBase64">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taarifa za Ndoa & Wadhamini -->
+            <div class="partner-box">
+                <h3><i class="fa-solid fa-file-contract" style="color: #8b5cf6;"></i> Wadhamini na Taarifa za Ndoa</h3>
+                <div class="sacraments-form-grid">
+                    <div class="sacraments-form-group">
+                        <label>Jina la Mdhamini wa 1 (Mshuhuda):</label>
+                        <input type="text" id="sponsor1Name" required placeholder="Jina Kamili">
+                    </div>
+                    <div class="sacraments-form-group">
+                        <label>Jina la Mdhamini wa 2 (Mshuhuda):</label>
+                        <input type="text" id="sponsor2Name" required placeholder="Jina Kamili">
+                    </div>
+                    <div class="sacraments-form-group">
+                        <label>Tarehe ya Ndoa:</label>
+                        <input type="date" id="marriageDate" required>
+                    </div>
+                    <div class="sacraments-form-group">
+                        <label>Tarehe ya Usajili wa Ndoa:</label>
+                        <input type="date" id="marriageRegistrationDate" required>
+                    </div>
+                    <div class="sacraments-form-group">
+                        <label>Jina la Mchungaji (Aliyefungisha):</label>
+                        <input type="text" id="marriagePastorName" required placeholder="Mchungaji aliyefungisha">
+                    </div>
+                    <div class="sacraments-form-group">
+                        <label>Namba ya Cheti cha Ndoa:</label>
+                        <input type="text" id="marriageCertificateNo" required placeholder="Mfano: NDOA/2026/001">
+                    </div>
+                    <div class="sacraments-form-group" style="grid-column: 1 / -1;">
+                        <label>Pakia Cheti cha Ndoa (Picha au Document):</label>
+                        <input type="file" id="marriageCertificateFile" accept="image/*,.pdf" onchange="handleFileUpload(this, 'marriageCertificateBase64')">
+                        <input type="hidden" id="marriageCertificateBase64">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="formSubmitBtn" class="sacraments-btn-submit">
+                <i class="fa-solid fa-floppy-disk"></i> Hifadhi Taarifa za Ndoa
+            </button>
+        </form>
+
+        <!-- Table Filters & Table -->
+        <div class="table-header-filter">
+            <div class="sacraments-section-title">
+                <i class="fa-solid fa-list-check" style="color: var(--brand-color);"></i> Orodha ya Ndoa Zilizosajiliwa
+            </div>
+            <div class="filter-group">
+                <label for="marriageYearFilter"><i class="fa-solid fa-filter"></i> Mwaka:</label>
+                <select id="marriageYearFilter" onchange="renderMarriageTable()">
+                    <option value="all">Mwaka Wote (Zote)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="sacraments-table">
+                <thead>
+                    <tr>
+                        <th>Na.</th>
+                        <th>Bwana Harusi</th>
+                        <th>Bibi Harusi</th>
+                        <th>Tarehe ya Ndoa</th>
+                        <th>Wadhamini</th>
+                        <th>Mchungaji</th>
+                        <th>Cheti No.</th>
+                        <th style="text-align: center;">Kitendo</th>
+                    </tr>
+                </thead>
+                <tbody id="marriageTableBody">
+                    <tr><td colspan="8" style="text-align: center; color: #888; padding: 20px;">Hakuna ndoa zilizosajiliwa bado.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Details -->
+<div id="marriageDetailsModal" class="sacraments-modal">
+    <div class="sacraments-modal-content">
+        <span class="close-modal" onclick="closeMarriageModal()">&times;</span>
+        <h3 style="color: var(--primary); border-bottom: 2px solid var(--border-color); padding-bottom: 12px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-address-card" style="color: var(--brand-color);"></i> Taarifa Kamili za Ndoa
+        </h3>
+        <div id="marriageModalBody"></div>
+        <div class="modal-footer-actions" id="modalFooterActions"></div>
+    </div>
+</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+ <script>
+const API_BASE_URL = "https://kms-api-f5rm.onrender.com/api";
+
+let marriageMembers = [];
+
+// Kusoma washirika kutoka MongoDB
+async function loadMarriageMembers() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/members`);
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kupata washirika.");
+        }
+
+        marriageMembers = result.members || [];
+
+        console.log("Washirika kutoka MongoDB:", marriageMembers);
+
+    } catch (error) {
+        console.error("Hitilafu ya kupata washirika:", error);
+        alert("Imeshindikana kusoma orodha ya washirika kutoka kwenye Database.");
+    }
+}
+
+let marriageRecords = [];
+
+// CACHE YA PICHA ZA NDOA
+const marriagePhotoCache = new Map();
+
+async function marriageGetPhotoUrl(fileId) {
+    if (!fileId) return "";
+
+    if (marriagePhotoCache.has(fileId)) {
+        return marriagePhotoCache.get(fileId);
+    }
+
+    const token = sessionStorage.getItem("adminToken");
+
+    const response = await fetch(
+        `${API_BASE_URL}/files/${encodeURIComponent(fileId)}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: Imeshindikana kupakia picha.`);
+    }
+
+    const blob = await response.blob();
+    const imageUrl = URL.createObjectURL(blob);
+
+    marriagePhotoCache.set(fileId, imageUrl);
+
+    return imageUrl;
+}
+
+// Kupakia picha zote za GridFS zilizopo kwenye modal
+async function marriageLoadProtectedPhotos(container) {
+    const images = container.querySelectorAll("img[data-file-id]");
+
+    await Promise.all([...images].map(async img => {
+        try {
+            const fileId = img.dataset.fileId;
+            const imageUrl = await marriageGetPhotoUrl(fileId);
+
+            img.src = imageUrl;
+        } catch (error) {
+            console.error("Hitilafu ya picha ya ndoa:", error);
+
+            img.alt = "Picha haijapatikana";
+        }
+    }));
+}
+
+// Kusoma taarifa za ndoa kutoka MongoDB
+async function loadMarriagesFromMongoDB() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/marriages`);
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kupata taarifa za ndoa.");
+        }
+
+        marriageRecords = result.marriages || [];
+
+        console.log("Taarifa za ndoa kutoka MongoDB:", marriageRecords);
+
+    } catch (error) {
+        console.error("Hitilafu ya kusoma ndoa:", error);
+        alert("Imeshindikana kusoma taarifa za ndoa kutoka kwenye Database.");
+    }
+}
+
+// Funkshoni ya kuhesabu umri kutoka tarehe ya kuzaliwa
+function calculateAge(dobString) {
+    if (!dobString) return "Haikujazwa";
+    const birthDate = new Date(dobString);
+    if (isNaN(birthDate.getTime())) return "Haikujazwa";
+    
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+    return age > 0 ? `${age} Miaka` : "Chini ya mwaka 1";
+}
+
+function toggleMemberUI(target, isMember) {
+    const searchGroup = document.getElementById(`${target}SearchGroup`);
+    const nonMemberInputs = document.querySelectorAll(`.non-member-${target}`);
+    const nonMemberNameInput = document.getElementById(`${target}NonMemberFullName`);
+
+    resetMemberSelection(target);
+
+    if (isMember) {
+        searchGroup.style.display = "flex";
+        nonMemberInputs.forEach(el => el.style.display = "none");
+        nonMemberNameInput.removeAttribute('required');
+    } else {
+        searchGroup.style.display = "none";
+        nonMemberInputs.forEach(el => el.style.display = "flex");
+        nonMemberNameInput.setAttribute('required', 'true');
+    }
+}
+
+
+function filterMembers(query, resultsContainerId, target) {
+    const resultsContainer = document.getElementById(resultsContainerId);
+    resultsContainer.innerHTML = "";
+
+    if (!query.trim()) {
+        resultsContainer.style.display = "none";
+        return;
+    }
+
+    // CHUJA KWA JINSIA KULINGANA NA SEHEMU YA UTAFUTAJI
+    const jinsiaInayotakiwa = target === "groom" ? "Mume" : "Mke";
+
+    const filtered = marriageMembers.filter(m => {
+        const fullName = `${m.firstName || ''} ${m.middleName || ''} ${m.lastName || ''}`.toLowerCase();
+
+        return (
+            m.gender === jinsiaInayotakiwa &&
+            fullName.includes(query.toLowerCase())
+        );
+    });
+
+    if (filtered.length === 0) {
+        resultsContainer.innerHTML = `<div class="search-item" style="color: #888;">Hakuna msharika wa jinsia inayotakiwa aliyepatikana</div>`;
+        resultsContainer.style.display = "block";
+        return;
+    }
+
+    filtered.forEach(m => {
+        const fullName = `${m.firstName || ''} ${m.middleName || ''} ${m.lastName || ''}`.trim();
+
+        const item = document.createElement("div");
+        item.className = "search-item";
+        item.innerText = `${fullName} (${m.jumuia || 'Hana Jumuiya'})`;
+
+        item.onclick = () => selectMember(m, target, resultsContainerId);
+        resultsContainer.appendChild(item);
+    });
+
+    resultsContainer.style.display = "block";
+}
+
+function selectMember(member, target, resultsContainerId) {
+    const fullName = `${member.firstName || ''} ${member.middleName || ''} ${member.lastName || ''}`.trim();
+    
+    document.getElementById(`${target}FullName`).value = fullName;
+    document.getElementById(`${target}MemberId`).value = member._id || member.id || "";
+    
+    document.getElementById(`${target}SearchInput`).style.display = "none";
+    document.getElementById(resultsContainerId).style.display = "none";
+    
+    const displayBox = document.getElementById(`${target}SelectedDisplay`);
+    document.getElementById(`${target}SelectedText`).innerHTML = `<i class="fa-solid fa-circle-check"></i> ${fullName}`;
+    displayBox.style.display = "flex";
+}
+
+function resetMemberSelection(target) {
+    document.getElementById(`${target}FullName`).value = "";
+    document.getElementById(`${target}MemberId`).value = "";
+    document.getElementById(`${target}SearchInput`).value = "";
+    document.getElementById(`${target}SearchInput`).style.display = "block";
+    document.getElementById(`${target}SelectedDisplay`).style.display = "none";
+}
+
+document.addEventListener("click", function (e) {
+    if (!e.target.closest('.sacraments-form-group')) {
+        document.querySelectorAll('.search-results').forEach(el => el.style.display = "none");
+    }
+});
+
+
+function handleFileUpload(input, targetHiddenId) {
+    const file = input.files[0];
+
+    if (!file) {
+        document.getElementById(targetHiddenId).value = "";
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Faili ni kubwa mno! Tafadhali chagua faili lisilozidi 2MB.");
+        input.value = "";
+        document.getElementById(targetHiddenId).value = "";
+        return;
+    }
+
+    // Faili halisi litabaki kwenye input ili litumwe MongoDB.
+    document.getElementById(targetHiddenId).value = file.name;
+}
+
+
+
+async function saveMarriageData(e) {
+    e.preventDefault();
+
+    const editingId = document.getElementById('editingRecordId').value;
+
+    const groomIsMember =
+        document.querySelector('input[name="groomIsMember"]:checked').value === "Ndiyo";
+
+    const brideIsMember =
+        document.querySelector('input[name="brideIsMember"]:checked').value === "Ndiyo";
+
+    const groomName = groomIsMember
+        ? document.getElementById('groomFullName').value
+        : document.getElementById('groomNonMemberFullName').value;
+
+    const brideName = brideIsMember
+        ? document.getElementById('brideFullName').value
+        : document.getElementById('brideNonMemberFullName').value;
+
+    if (!groomName || !brideName) {
+        alert("Tafadhali hakikisha umechagua au kujaza majina ya maharusi wote wawili.");
+        return;
+    }
+
+    // Taarifa za maharusi
+    const recordData = {
+        groom: {
+            isMember: groomIsMember,
+            memberId: groomIsMember
+                ? (document.getElementById('groomMemberId').value || null)
+                : null,
+            name: groomName,
+            phone: !groomIsMember
+                ? document.getElementById('groomPhone').value
+                : null,
+            denomination: !groomIsMember
+                ? document.getElementById('groomDenomination').value
+                : 'mkristo',
+            dob: !groomIsMember
+                ? document.getElementById('groomDob').value
+                : null
+        },
+
+        bride: {
+            isMember: brideIsMember,
+            memberId: brideIsMember
+                ? (document.getElementById('brideMemberId').value || null)
+                : null,
+            name: brideName,
+            phone: !brideIsMember
+                ? document.getElementById('bridePhone').value
+                : null,
+            denomination: !brideIsMember
+                ? document.getElementById('brideDenomination').value
+                : 'mkristo',
+            dob: !brideIsMember
+                ? document.getElementById('brideDob').value
+                : null
+        },
+
+        sponsor1: document.getElementById('sponsor1Name').value,
+        sponsor2: document.getElementById('sponsor2Name').value,
+        marriageDate: document.getElementById('marriageDate').value,
+        registrationDate: document.getElementById('marriageRegistrationDate').value,
+        pastor: document.getElementById('marriagePastorName').value,
+        certNo: document.getElementById('marriageCertificateNo').value
+    };
+
+    // Kutengeneza FormData kwa ajili ya MongoDB na GridFS
+    const formData = new FormData();
+
+    formData.append("marriageData", JSON.stringify(recordData));
+
+    // Picha ya bwana harusi
+    const groomFile = document.getElementById('groomPhoto').files[0];
+
+    if (!groomIsMember && groomFile) {
+        formData.append("groomPhoto", groomFile);
+    }
+
+    // Picha ya bibi harusi
+    const brideFile = document.getElementById('bridePhoto').files[0];
+
+    if (!brideIsMember && brideFile) {
+        formData.append("bridePhoto", brideFile);
+    }
+
+    // Cheti cha ndoa
+    const certificateFile =
+        document.getElementById('marriageCertificateFile').files[0];
+
+    if (certificateFile) {
+        formData.append("certificateFile", certificateFile);
+    }
+
+    try {
+        const url = editingId
+            ? `${API_BASE_URL}/marriages/${editingId}`
+            : `${API_BASE_URL}/marriages`;
+
+        const method = editingId ? "PUT" : "POST";
+
+        const response = await fetch(url, {
+            method: method,
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Imeshindikana kuhifadhi taarifa za ndoa."
+            );
+        }
+
+        // Kusoma upya taarifa kutoka MongoDB
+        await loadMarriagesFromMongoDB();
+
+        populateMarriageYearDropdown();
+        renderMarriageTable();
+
+        if (editingId) {
+            alert("Taarifa za ndoa zimehaririwa na kuhifadhiwa kikamilifu!");
+            cancelEditMode();
+        } else {
+            alert("Taarifa za ndoa zimehifadhiwa kikamilifu!");
+
+            document.getElementById('marriageRegistrationForm').reset();
+
+            document.getElementById('groomPhotoBase64').value = "";
+            document.getElementById('bridePhotoBase64').value = "";
+            document.getElementById('marriageCertificateBase64').value = "";
+
+            toggleMemberUI('groom', true);
+            toggleMemberUI('bride', true);
+        }
+
+    } catch (error) {
+        console.error("Hitilafu ya kuhifadhi ndoa:", error);
+        alert("Hitilafu: " + error.message);
+    }
+}
+
+function cancelEditMode() {
+    document.getElementById('editingRecordId').value = "";
+    document.getElementById('marriageRegistrationForm').reset();
+    document.getElementById('groomPhotoBase64').value = "";
+    document.getElementById('bridePhotoBase64').value = "";
+    document.getElementById('marriageCertificateBase64').value = "";
+    toggleMemberUI('groom', true);
+    toggleMemberUI('bride', true);
+    document.getElementById('formSectionTitle').innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: var(--brand-color);"></i> Sajili Ndoa Mpya`;
+    document.getElementById('formSubmitBtn').innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Hifadhi Taarifa za Ndoa`;
+}
+
+
+function editMarriageRecord(id) {
+    // Tafuta ndoa kutoka kwenye taarifa zilizopakiwa MongoDB
+    const rec = marriageRecords.find(r => r._id === id);
+
+    if (!rec) {
+        alert("Taarifa za ndoa hazijapatikana kutoka kwenye Database.");
+        return;
+    }
+
+    closeMarriageModal();
+
+    document.getElementById('editingRecordId').value = rec._id;
+
+    document.getElementById('formSectionTitle').innerHTML =
+        `<i class="fa-solid fa-pen-to-square" style="color: var(--brand-color);"></i> Hariri Taarifa za Ndoa (${rec.certNo || ''})`;
+
+    document.getElementById('formSubmitBtn').innerHTML =
+        `<i class="fa-solid fa-floppy-disk"></i> Sasisha Taarifa za Ndoa`;
+
+    // Bwana Harusi
+    const groomRadio = document.querySelector(
+        `input[name="groomIsMember"][value="${rec.groom.isMember ? 'Ndiyo' : 'Hapana'}"]`
+    );
+
+    if (groomRadio) {
+        groomRadio.checked = true;
+        toggleMemberUI('groom', rec.groom.isMember);
+    }
+
+    if (rec.groom.isMember) {
+        document.getElementById('groomFullName').value = rec.groom.name || "";
+        document.getElementById('groomMemberId').value = rec.groom.memberId || "";
+
+        document.getElementById('groomSearchInput').style.display = "none";
+
+        const displayBox = document.getElementById('groomSelectedDisplay');
+
+        document.getElementById('groomSelectedText').innerHTML =
+            `<i class="fa-solid fa-circle-check"></i> ${rec.groom.name || ''}`;
+
+        displayBox.style.display = "flex";
+
+    } else {
+        document.getElementById('groomNonMemberFullName').value = rec.groom.name || "";
+        document.getElementById('groomPhone').value = rec.groom.phone || "";
+        document.getElementById('groomDenomination').value = rec.groom.denomination || "";
+        document.getElementById('groomDob').value = rec.groom.dob || "";
+
+        document.getElementById('groomPhotoBase64').value = "";
+    }
+
+    // Bibi Harusi
+    const brideRadio = document.querySelector(
+        `input[name="brideIsMember"][value="${rec.bride.isMember ? 'Ndiyo' : 'Hapana'}"]`
+    );
+
+    if (brideRadio) {
+        brideRadio.checked = true;
+        toggleMemberUI('bride', rec.bride.isMember);
+    }
+
+    if (rec.bride.isMember) {
+        document.getElementById('brideFullName').value = rec.bride.name || "";
+        document.getElementById('brideMemberId').value = rec.bride.memberId || "";
+
+        document.getElementById('brideSearchInput').style.display = "none";
+
+        const displayBox = document.getElementById('brideSelectedDisplay');
+
+        document.getElementById('brideSelectedText').innerHTML =
+            `<i class="fa-solid fa-circle-check"></i> ${rec.bride.name || ''}`;
+
+        displayBox.style.display = "flex";
+
+    } else {
+        document.getElementById('brideNonMemberFullName').value = rec.bride.name || "";
+        document.getElementById('bridePhone').value = rec.bride.phone || "";
+        document.getElementById('brideDenomination').value = rec.bride.denomination || "";
+        document.getElementById('brideDob').value = rec.bride.dob || "";
+
+        document.getElementById('bridePhotoBase64').value = "";
+    }
+
+    // Wadhamini na taarifa za ndoa
+    document.getElementById('sponsor1Name').value = rec.sponsor1 || "";
+    document.getElementById('sponsor2Name').value = rec.sponsor2 || "";
+    document.getElementById('marriageDate').value = rec.marriageDate || "";
+    document.getElementById('marriageRegistrationDate').value = rec.registrationDate || "";
+    document.getElementById('marriagePastorName').value = rec.pastor || "";
+    document.getElementById('marriageCertificateNo').value = rec.certNo || "";
+
+    document.getElementById('marriageCertificateBase64').value =
+        rec.certificateFile?.fileId || "";
+
+    // Faili za zamani zinabaki MongoDB.
+    // Mtumiaji anaweza kuchagua faili jipya kama anataka kubadilisha.
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function populateMarriageYearDropdown() {
+    const records = marriageRecords || [];
+    const select = document.getElementById('marriageYearFilter');
+    const selectedValue = select.value;
+
+    const years = [...new Set(
+        records.map(r => new Date(r.marriageDate).getFullYear())
+    )]
+    .filter(y => !isNaN(y))
+    .sort((a, b) => b - a);
+
+    select.innerHTML = `<option value="all">Mwaka Wote (Zote)</option>`;
+
+    years.forEach(year => {
+        const opt = document.createElement('option');
+        opt.value = year;
+        opt.innerText = year;
+        select.appendChild(opt);
+    });
+
+    if (years.includes(parseInt(selectedValue))) {
+        select.value = selectedValue;
+    }
+}
+
+function renderMarriageTable() {
+    const records = marriageRecords || [];
+    const tbody = document.getElementById('marriageTableBody');
+    const selectedYear = document.getElementById('marriageYearFilter').value;
+
+    tbody.innerHTML = "";
+
+    const filteredRecords = records.filter(rec => {
+        if (selectedYear === "all") return true;
+
+        const recYear = new Date(rec.marriageDate).getFullYear().toString();
+        return recYear === selectedYear;
+    });
+
+    if (filteredRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #888; padding: 20px;">Hakuna ndoa zilizosajiliwa ${selectedYear === 'all' ? 'bado' : 'kwa mwaka ' + selectedYear}.</td></tr>`;
+        return;
+    }
+
+    filteredRecords.forEach((rec, idx) => {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td><strong>${rec.groom?.name || ''}</strong> <br><small style="color:#64748b;">(${rec.groom?.isMember ? 'MUUMINI WA KKKT KAMETI' : rec.groom?.denomination || ''})</small></td>
+            <td><strong>${rec.bride?.name || ''}</strong> <br><small style="color:#64748b;">(${rec.bride?.isMember ? 'MUUMINI WA KKKT KAMETI' : rec.bride?.denomination || ''})</small></td>
+            <td>${rec.marriageDate || ''}</td>
+            <td><small>1. ${rec.sponsor1 || ''}<br>2. ${rec.sponsor2 || ''}</small></td>
+            <td>${rec.pastor || ''}</td>
+            <td><span style="background:#e0f2fe; color:#0369a1; padding:2px 6px; border-radius:4px; font-weight:600;">${rec.certNo || ''}</span></td>
+            <td style="text-align: center;">
+                <button class="btn-view" onclick="viewMarriageDetails('${rec._id}')"><i class="fa-solid fa-eye"></i> Tazama</button>
+            </td>
+        `;
+
+        tbody.appendChild(tr);
+    });
+}
+
+
+function viewMarriageDetails(id) {
+    // Tafuta ndoa kutoka MongoDB
+    const rec = marriageRecords.find(r => r._id === id);
+
+    if (!rec) {
+        alert("Taarifa za ndoa hazijapatikana kutoka kwenye Database.");
+        return;
+    }
+
+    const defaultPhoto = "https://via.placeholder.com/96?text=No+Photo";
+
+    // Kupata URL ya picha kutoka GridFS au picha ya zamani
+    function getMarriageFileId(file) {
+    if (!file) return "";
+
+    if (typeof file === "object" && file.fileId) {
+        return file.fileId;
+    }
+
+    return "";
+}
+    // Tafuta mshirika kutoka MongoDB
+function getMemberDetails(partner) {
+    const member = marriageMembers.find(
+        w => String(w._id || w.id) === String(partner.memberId)
+    );
+
+    if (partner.isMember && member) {
+        return {
+            photoFileId: getMarriageFileId(member.photo),
+            dob: member.dateOfBirth || member.dob || "",
+            phone: member.phone || "Haikujazwa",
+            jumuia: member.jumuia || "Hana"
+        };
+    }
+
+    return {
+        photoFileId: getMarriageFileId(partner.photo),
+        dob: partner.dob || "",
+        phone: partner.phone || "Haikujazwa",
+        jumuia: "Hana"
+    };
+}
+    // Taarifa za maharusi
+    const groomDetails = getMemberDetails(rec.groom);
+    const brideDetails = getMemberDetails(rec.bride);
+
+    // Onyesho la cheti cha ndoa
+    let certificateHTML = "";
+
+    if (rec.certificateFile?.fileId) {
+        const certificateUrl =
+            `${API_BASE_URL}/files/${rec.certificateFile.fileId}`;
+
+        const isPdf =
+            (rec.certificateFile.contentType || "").includes("pdf");
+
+        const safeCertNo = (rec.certNo || "Ndoa")
+            .replace(/[^a-zA-Z0-9]/g, "_");
+
+        certificateHTML = `
+            <div class="certificate-download-box">
+                <h4 style="color: var(--primary); font-size: 0.95rem; margin-bottom: 8px;">
+                    <i class="fa-solid fa-file-certificate" style="color:var(--brand-color);"></i>
+                    Cheti cha Ndoa (Faili Lililopakizwa)
+                </h4>
+
+                ${isPdf
+                    ? `<p style="font-size:0.85rem; color:#64748b; margin-bottom:10px;">
+                        Faili ni la PDF
+                       </p>`
+                    : `<img src="${certificateUrl}"
+                        alt="Cheti cha Ndoa"
+                        class="certificate-preview-img"><br>`
+                }
+
+                <a href="${certificateUrl}"
+                   download="Cheti_Cha_Ndoa_${safeCertNo}"
+                   target="_blank"
+                   class="btn-download-cert">
+                    <i class="fa-solid fa-download"></i>
+                    Pakua Cheti Cha Ndoa
+                </a>
+            </div>
+        `;
+    } else {
+        certificateHTML = `
+            <div class="certificate-download-box"
+                 style="background:#fef2f2; border-color:#fecaca;">
+                <p style="font-size: 0.85rem; color: #991b1b;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    Hakuna cheti kilichopakizwa kwenye usajili huu.
+                </p>
+            </div>
+        `;
+    }
+
+    // Kuonyesha taarifa kwenye modal
+    const modalBody = document.getElementById('marriageModalBody');
+
+    modalBody.innerHTML = `
+        <div class="details-grid">
+
+            <div class="partner-detail-card">
+                <img
+    data-file-id="${groomDetails.photoFileId}"
+    src="${groomDetails.photoFileId ? '' : defaultPhoto}"
+    alt="Bwana Harusi">
+
+                <h4 style="color: var(--primary); margin-bottom: 4px; font-size:1rem;">
+                    ${rec.groom.name || ""}
+                </h4>
+
+                <div style="margin-bottom:10px;">
+                    <span class="${rec.groom.isMember ? 'badge-member' : 'badge-non-member'}">
+                        ${rec.groom.isMember ? 'MUUMINI WA KKKT KAMETI' : 'Sio Muumini'}
+                    </span>
+                </div>
+
+                <div style="font-size:0.83rem; text-align:left; display:flex; flex-direction:column; gap:4px; color:#475569;">
+                    <p><strong>Dhehebu:</strong> ${rec.groom.isMember ? 'KKKT' : rec.groom.denomination || 'Haikujazwa'}</p>
+                    <p><strong>Simu:</strong> ${groomDetails.phone}</p>
+                    <p><strong>Tarehe ya Kuzaliwa:</strong> ${groomDetails.dob || 'Haikujazwa'}</p>
+                    <p><strong>Umri Halisi:</strong> ${calculateAge(groomDetails.dob)}</p>
+                    ${rec.groom.isMember ? `<p><strong>Jumuiya:</strong> ${groomDetails.jumuia}</p>` : ''}
+                </div>
+            </div>
+
+            <div class="partner-detail-card">
+                <img
+    data-file-id="${brideDetails.photoFileId}"
+    src="${brideDetails.photoFileId ? '' : defaultPhoto}"
+    alt="Bibi Harusi">
+
+                <h4 style="color: var(--primary); margin-bottom: 4px; font-size:1rem;">
+                    ${rec.bride.name || ""}
+                </h4>
+
+                <div style="margin-bottom:10px;">
+                    <span class="${rec.bride.isMember ? 'badge-member' : 'badge-non-member'}">
+                        ${rec.bride.isMember ? 'MUUMINI WA KKKT KAMETI' : 'Sio Muumini'}
+                    </span>
+                </div>
+
+                <div style="font-size:0.83rem; text-align:left; display:flex; flex-direction:column; gap:4px; color:#475569;">
+                    <p><strong>Dhehebu:</strong> ${rec.bride.isMember ? 'KKKT' : rec.bride.denomination || 'Haikujazwa'}</p>
+                    <p><strong>Simu:</strong> ${brideDetails.phone}</p>
+                    <p><strong>Tarehe ya Kuzaliwa:</strong> ${brideDetails.dob || 'Haikujazwa'}</p>
+                    <p><strong>Umri Halisi:</strong> ${calculateAge(brideDetails.dob)}</p>
+                    ${rec.bride.isMember ? `<p><strong>Jumuiya:</strong> ${brideDetails.jumuia}</p>` : ''}
+                </div>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 20px; font-size: 0.88rem; border-top: 1px solid var(--border-color); padding-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background:#f8fafc; padding:15px; border-radius:8px;">
+
+            <p><strong>Namba ya Cheti:</strong><br>
+                <span style="color:var(--brand-color); font-weight:600;">
+                    ${rec.certNo || '-'}
+                </span>
+            </p>
+
+            <p><strong>Tarehe ya Ndoa:</strong><br>${rec.marriageDate || '-'}</p>
+
+            <p><strong>Tarehe ya Usajili:</strong><br>${rec.registrationDate || '-'}</p>
+
+            <p><strong>Mchungaji:</strong><br>${rec.pastor || '-'}</p>
+
+            <p><strong>Mdhamini 1:</strong><br>${rec.sponsor1 || '-'}</p>
+
+            <p><strong>Mdhamini 2:</strong><br>${rec.sponsor2 || '-'}</p>
+
+        </div>
+
+        ${certificateHTML}
+    `;
+
+    // Kitufe cha kuhariri kinatumia MongoDB ID
+    document.getElementById('modalFooterActions').innerHTML = `
+        <button class="btn-edit-record"
+                onclick="editMarriageRecord('${rec._id}')">
+            <i class="fa-solid fa-pen-to-square"></i>
+            Hariri Taarifa
+        </button>
+    `;
+
+    document.getElementById('marriageDetailsModal').style.display = 'flex';
+    marriageLoadProtectedPhotos(modalBody);
+}
+
+
+function closeMarriageModal() {
+    document.getElementById('marriageDetailsModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('marriageDetailsModal');
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadMarriageMembers();
+    await loadMarriagesFromMongoDB();
+
+    populateMarriageYearDropdown();
+    renderMarriageTable();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USIMAMIZI WA WATUMIAJI - KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+:root{--u-blue:#1769aa;--u-blue2:#10558d;--u-ink:#172b4d;--u-muted:#718096;--u-line:#e5ebf3;--u-bg:#f4f7fb}
+.content-area{min-width:0;padding:30px clamp(12px,2.5vw,34px);background:var(--u-bg)}
+.users-container{width:100%;max-width:1500px;margin:0 auto}
+.users-container:before{content:"USIMAMIZI WA MFUMO  /  WATUMIAJI";display:inline-flex;margin-bottom:12px;padding:7px 11px;border:1px solid #dce9f7;border-radius:99px;background:#edf5fd;color:#27699f;font-size:10px;font-weight:850;letter-spacing:1px}
+.users-heading{margin:0 0 7px;color:var(--u-ink);font-size:clamp(21px,2vw,28px);font-weight:850;letter-spacing:-.5px}
+.users-description{margin:0 0 23px;color:var(--u-muted);font-size:13px;line-height:1.7}
+#userForm{margin:0 0 30px;padding:clamp(16px,2.2vw,30px);background:#fff;border:1px solid var(--u-line);border-radius:16px;box-shadow:0 8px 28px rgba(25,45,75,.055)}
+.users-section-title{display:flex;align-items:center;gap:12px;margin:0 0 17px;padding:0 0 14px;border-bottom:1px solid var(--u-line);color:var(--u-ink);font-size:15px;font-weight:850}
+.users-section-title:not(:first-child){margin-top:29px}
+.users-section-title i{display:inline-flex;flex:0 0 38px;width:38px;height:38px;align-items:center;justify-content:center;border-radius:12px;background:#eef5fc;color:var(--u-blue)}
+.users-field{position:relative;display:flex;flex-direction:column;min-width:0}
+.users-field label{margin:0 0 8px;color:#40516a;font-size:11px;font-weight:850;letter-spacing:.4px;text-transform:uppercase}
+.users-field input,.users-field select{box-sizing:border-box;width:100%;height:47px;padding:0 14px;border:1px solid #dce4ee;border-radius:10px;background:#fbfcfe;color:#24364d;font-size:13px;outline:none;transition:.2s}
+.users-field input::placeholder{color:#a1adbb}
+.users-field input:focus,.users-field select:focus{border-color:var(--u-blue);background:#fff;box-shadow:0 0 0 4px rgba(23,105,170,.10)}
+.users-form-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 28px}
+.member-search-results{position:relative;z-index:100;width:100%;margin-top:4px}
+.member-result-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--u-line);border-bottom:0;background:#fff;color:#334155;font-size:13px;cursor:pointer}
+.member-result-item:last-child{border-bottom:1px solid var(--u-line);border-radius:0 0 10px 10px}
+.member-result-item:first-child{border-radius:10px 10px 0 0}
+.member-result-item:hover{background:#edf5ff;color:var(--u-blue)}
+.member-no-results{padding:12px 14px;border:1px solid var(--u-line);border-radius:10px;background:#fff;color:#c24141;font-size:12px}
+.selected-member{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 11px;border:1px solid #ccebd9;border-radius:9px;background:#f0fbf5;color:#16834a;font-size:12px;font-weight:750}
+#userForm>.users-description{margin:-5px 0 15px;font-size:12px}
+.users-table-wrapper{width:100%;overflow-x:auto;border:1px solid var(--u-line);border-radius:12px;background:#fff}
+.users-permission-table,.users-list-table{width:100%;border-collapse:separate;border-spacing:0}
+.users-permission-table{min-width:650px}
+.users-list-table{min-width:760px}
+.users-permission-table th,.users-list-table th{padding:14px 13px;border-bottom:1px solid var(--u-line);background:#f5f8fc;color:#607087;font-size:10px;font-weight:900;letter-spacing:.5px;text-align:left;white-space:nowrap}
+.users-permission-table th:not(:first-child){text-align:center}
+.users-permission-table td,.users-list-table td{padding:13px;border-bottom:1px solid #edf1f6;color:#485a70;font-size:12px}
+.users-permission-table tbody tr:last-child td,.users-list-table tbody tr:last-child td{border-bottom:0}
+.users-permission-table tbody tr:hover,.users-list-table tbody tr:hover{background:#f8fbff}
+.users-permission-table td:first-child,.users-list-table td:nth-child(2){font-weight:750;color:#30445e}
+.users-permission-table td:not(:first-child){text-align:center}
+.users-permission-table input[type=checkbox]{width:17px;height:17px;cursor:pointer;accent-color:var(--u-blue);vertical-align:middle}
+.users-list-table th:first-child,.users-list-table td:first-child{width:55px;text-align:center}
+.users-save-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:270px;height:48px;margin:25px 0 0 auto;border:0;border-radius:11px;background:linear-gradient(135deg,#1976bb,#14558d);color:#fff;font-size:11px;font-weight:900;letter-spacing:.5px;box-shadow:0 7px 16px rgba(23,105,170,.2);cursor:pointer;transition:.2s}
+.users-save-btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(23,105,170,.27)}
+.users-message{margin-top:15px;font-size:12px;font-weight:750;line-height:1.6}
+.users-edit-btn{padding:8px 12px;border:1px solid #cfe0f1;border-radius:8px;background:#eef6ff;color:#1769aa;font-size:10px;font-weight:850;cursor:pointer}
+.users-edit-btn:hover{border-color:#1769aa;background:#1769aa;color:#fff}
+.users-container>.users-section-title{margin-top:32px}
+@media(max-width:900px){.content-area{padding:22px 16px}.users-form-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.content-area{padding:17px 11px}.users-heading{font-size:20px}#userForm{padding:17px;border-radius:13px}.users-form-group{grid-template-columns:1fr;gap:15px;margin:19px 0 25px}.users-section-title{font-size:13px;gap:9px}.users-section-title i{width:34px;height:34px;flex-basis:34px}.users-save-btn{max-width:none}}
+</style>
+</head>
+<body>
+<script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            
+
+<nav class="nav-links">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+    <a href="ingiza_sadaka.html" class="nav-item">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+    <a href="jumuia_vikundi.html" class="nav-item">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+    <a href="washarika_list.html" class="nav-item">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+    <a href="ndoa.html" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+    <a href="ubatizo.html" class="nav-item">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+    <a href="kipaimara.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+    <a href="sms.html" class="nav-item">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+    <a href="matumizi.html" class="nav-item">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+    <a href="watumiaji.html" class="nav-item active">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+        
+<main class="content-area">
+
+    <div class="users-container">
+
+        <h2 class="users-heading">
+            USIMAMIZI WA WATUMIAJI WA MFUMO
+        </h2>
+
+        <p class="users-description">
+            Sajili watumishi na kupanga ruhusa zao za kutumia mfumo wa KKKT KAMETI.
+        </p>
+
+        <form id="userForm">
+            <input type="hidden" id="editingUserId">
+
+            <h3 class="users-section-title">
+                <i class="fa-solid fa-user-plus"></i>
+                TAARIFA ZA AKAUNTI
+            </h3>
+
+            <div class="users-field">
+                <label>Tafuta jina la msharika</label>
+                <input
+                    type="text"
+                    id="memberSearch"
+                    placeholder="Andika jina la msharika..."
+                    autocomplete="off"
+                    required
+                >
+                <div id="memberSearchResults" class="member-search-results"></div>
+                <div id="selectedMember" class="selected-member"></div>
+                <input type="hidden" id="memberId">
+            </div>
+
+            <div class="users-form-group" style="margin-top:20px;">
+
+                <div class="users-field">
+                    <label>USERNAME YA KUINGILIA</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Mfano: john.kameti"
+                        required
+                    >
+                </div>
+
+                <div class="users-field">
+                    <label>PASSWORD YA AWALI</label>
+                    <input
+                        type="password"
+                        id="password"
+                        minlength="4"
+                        placeholder="Weka password"
+                        required
+                    >
+                </div>
+
+                <div class="users-field">
+                    <label>CHEO / NAFASI</label>
+                    <select id="role" required>
+                        <option value="">-- Chagua cheo --</option>
+                        <option value="MCHUNGAJI">MCHUNGAJI</option>
+                        <option value="MWINJISTI">MWINJISTI</option>
+                        <option value="MZEE_KIONGOZI">MZEE KIONGOZI</option>
+                        <option value="MWEKA_HAZINA">MWEKA HAZINA</option>
+                        <option value="KARANI">KARANI</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <h3 class="users-section-title">
+                <i class="fa-solid fa-shield-halved"></i>
+                RUHUSA ZA KUTUMIA NAVIGATION
+            </h3>
+
+            <p class="users-description">
+                Chagua kurasa ambazo mtumiaji ataruhusiwa kutumia,
+                kisha weka kiwango cha ruhusa kwa kila ukurasa.
+            </p>
+
+            <div class="users-table-wrapper">
+                <table class="users-permission-table">
+
+                    <thead>
+                        <tr>
+                            <th>UKURASA / NAVIGATION</th>
+                            <th>ONA</th>
+                            <th>SAJILI</th>
+                            <th>HARIRI</th>
+                            <th>FUTA</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="permissionsTable">
+
+                        <tr data-nav="dashboard">
+                            <td>DASHBOARD / NYUMBANI</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="registration">
+                            <td>USAJILI</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="sadaka">
+                            <td>SADAKA</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="vitengo">
+                            <td>VITENGO / JUMUIA / VIKUNDI / IDARA</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="washarika">
+                            <td>WASHARIKA</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="ndoa">
+                            <td>NDOA</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="ubatizo">
+                            <td>UBATIZO</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="kipaimara">
+                            <td>KIPAIMARA</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                        <tr data-nav="matumizi">
+                            <td>MATUMIZI</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+                        <tr data-nav="sms">
+                            <td>SMS</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+                        <tr data-nav="watumiaji">
+                            <td>WATUMIAJI</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+                        <tr data-nav="systemHealth">
+                            <td>SYSTEM HEALTH</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+                        <tr data-nav="matangazo">
+                            <td>MATANGAZO</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+                        <tr data-nav="trash">
+                            <td>TRASH</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+                        <tr data-nav="backup">
+                            <td>BACKUP</td>
+                            <td><input type="checkbox" data-permission="view"></td>
+                            <td><input type="checkbox" data-permission="create"></td>
+                            <td><input type="checkbox" data-permission="edit"></td>
+                            <td><input type="checkbox" data-permission="delete"></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="submit" class="users-save-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                HIFADHI AKAUNTI
+            </button>
+
+            <div id="userMessage" class="users-message"></div>
+
+        </form>
+
+       
+<h3 class="users-section-title">
+    <i class="fa-solid fa-users"></i>
+    ORODHA YA WATUMIAJI WALIOSAJILIWA
+</h3>
+
+<div class="users-table-wrapper">
+    <table class="users-list-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>JINA LA MSHARIKA</th>
+                <th>USERNAME</th>
+                <th>CHEO</th>
+                <th>PASSWORD</th>
+                <th>HALI</th>
+                <th>VITENDO</th>
+            </tr>
+        </thead>
+
+        <tbody id="usersList">
+            <tr>
+                <td colspan="7">Inapakia watumiaji...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 class="users-section-title">
+    ORODHA YA AKAUNTI ZA WASHIRIKA WA PORTAL
+</h3>
+
+<div class="users-table-wrapper">
+    <table class="users-list-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>JINA LA MSHARIKA</th>
+                <th>USERNAME</th>
+                <th>HALI YA AKAUNTI</th>
+                <th>TAREHE YA USAJILI</th>
+                <th>VITENDO</th>
+            </tr>
+        </thead>
+
+        <tbody id="muuminiAccountsList">
+            <tr>
+                <td colspan="6">Inapakia akaunti za washirika...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+    </div>
+
+</main>
+
+</div>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+    <script>
+
+const API_URL = 'https://kms-api-f5rm.onrender.com/api';
+
+const memberSearch = document.getElementById('memberSearch');
+const memberResults = document.getElementById('memberSearchResults');
+const selectedMember = document.getElementById('selectedMember');
+const memberIdInput = document.getElementById('memberId');
+
+let membersData = [];
+
+function getAdminToken() {
+    return sessionStorage.getItem('adminToken');
+}
+
+async function loadMembers() {
+    try {
+        const response = await fetch(`${API_URL}/members`, {
+            headers: {
+                Authorization: `Bearer ${getAdminToken()}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Imeshindikana kupata washirika.');
+        }
+
+        membersData = Array.isArray(data)
+            ? data
+            : (data.members || []);
+
+    } catch (error) {
+        console.error('Member loading error:', error);
+    }
+}
+
+function getMemberName(member) {
+    return member.fullName ||
+        member.name ||
+        [
+            member.firstName,
+            member.middleName,
+            member.lastName
+        ].filter(Boolean).join(' ') ||
+        'Jina halijapatikana';
+}
+
+
+memberSearch.addEventListener('input', function () {
+    const search = this.value.trim().toLowerCase();
+
+    memberResults.innerHTML = '';
+    memberIdInput.value = '';
+    selectedMember.innerHTML = '';
+
+    if (search.length < 1) return;
+
+    const matches = membersData.filter(member => {
+        const name = getMemberName(member);
+        return name.toLowerCase().includes(search);
+    }).slice(0, 10);
+
+    if (matches.length === 0) {
+        memberResults.innerHTML = `
+            <div class="member-no-results">
+                Hakuna msharika aliyepatikana.
+            </div>
+        `;
+        return;
+    }
+
+    matches.forEach(member => {
+        const item = document.createElement('div');
+
+        item.className = 'member-result-item';
+        item.innerHTML = `
+            <i class="fa-solid fa-user"></i>
+            <span></span>
+        `;
+
+        item.querySelector('span').textContent = getMemberName(member);
+
+        item.addEventListener('click', function () {
+            memberIdInput.value = member._id;
+            memberSearch.value = getMemberName(member);
+
+            selectedMember.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                Msharika amechaguliwa: ${getMemberName(member)}
+            `;
+
+            memberResults.innerHTML = '';
+        });
+
+        memberResults.appendChild(item);
+    });
+});
+
+loadMembers();
+
+// =====================================
+// KUHIFADHI AKAUNTI YA MTUMIAJI
+// =====================================
+
+const userForm = document.getElementById('userForm');
+const userMessage = document.getElementById('userMessage');
+
+
+userForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const editingId = document.getElementById('editingUserId').value;
+    const memberId = memberIdInput.value;
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const role = document.getElementById('role').value;
+
+    if (!memberId) {
+        userMessage.textContent = 'Tafadhali chagua msharika kwanza.';
+        return;
+    }
+
+    if (!editingId && !password) {
+        userMessage.textContent = 'Tafadhali weka password.';
+        return;
+    }
+
+    const permissions = {};
+
+    document.querySelectorAll('#permissionsTable tr').forEach(row => {
+        const nav = row.dataset.nav;
+
+        const selected = [...row.querySelectorAll('input:checked')]
+            .map(input => input.dataset.permission);
+
+        if (selected.length) {
+            permissions[nav] = selected;
+        }
+    });
+
+    const payload = {
+        memberId,
+        username,
+        role,
+        permissions
+    };
+
+    // Tuma password ikiwa ni usajili mpya au imejazwa wakati wa kuhariri
+    if (password && !editingId) {
+    payload.password = password;
+}
+
+    try {
+        const response = await fetch(
+            editingId
+                ? `${API_URL}/users/${editingId}`
+                : `${API_URL}/users`,
+            {
+                method: editingId ? 'PUT' : 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${getAdminToken()}`
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Imeshindikana kuhifadhi akaunti.');
+        }
+
+        // Ikiwa ni kuhariri na password mpya imejazwa
+if (editingId && password) {
+    const passwordResponse = await fetch(
+        `${API_URL}/users/${editingId}/password`,
+        {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${getAdminToken()}`
+            },
+            body: JSON.stringify({ password })
+        }
+    );
+
+    const passwordData = await passwordResponse.json();
+
+    if (!passwordResponse.ok) {
+        throw new Error(
+            'Taarifa zimehifadhiwa, lakini password haikubadilika: ' +
+            (passwordData.message || 'Hitilafu imetokea.')
+        );
+    }
+}
+
+        userMessage.textContent = editingId
+            ? 'Taarifa za mtumiaji zimebadilishwa kikamilifu!'
+            : 'Akaunti imehifadhiwa kikamilifu!';
+
+        userMessage.style.color = 'green';
+
+        userForm.reset();
+        document.getElementById('editingUserId').value = '';
+        document.getElementById('password').required = true;
+
+        memberIdInput.value = '';
+        selectedMember.innerHTML = '';
+        memberResults.innerHTML = '';
+
+        await loadUsers();
+
+    } catch (error) {
+        userMessage.textContent = error.message;
+        userMessage.style.color = 'red';
+    }
+});
+
+// =====================================
+// KUPAKIA ORODHA YA WATUMIAJI
+// =====================================
+
+
+function editUser(user) {
+    const member = user.memberId || {};
+    const memberName = getMemberName(member);
+
+    document.getElementById('editingUserId').value = user._id;
+
+    // Jaza msharika bila kuhitaji kumchagua tena
+    memberIdInput.value = member._id || '';
+    memberSearch.value = memberName;
+    selectedMember.textContent = 'Msharika: ' + memberName;
+    memberResults.innerHTML = '';
+
+    document.getElementById('username').value = user.username || '';
+    document.getElementById('role').value = user.role || '';
+
+    // Password mpya ni ya hiari wakati wa kuhariri
+    const passwordInput = document.getElementById('password');
+    passwordInput.value = '';
+    passwordInput.required = false;
+    passwordInput.placeholder = 'Weka password mpya ukitaka kuibadilisha';
+
+    // Rudisha ruhusa zote za mtumiaji
+    document.querySelectorAll('#permissionsTable tr').forEach(row => {
+        const nav = row.dataset.nav;
+        const allowed = user.permissions?.[nav] || [];
+
+        row.querySelectorAll('input[data-permission]').forEach(input => {
+            input.checked = allowed.includes(input.dataset.permission);
+        });
+    });
+
+    userMessage.textContent =
+        'Unahariri akaunti ya ' + memberName +
+        '. Acha password wazi kama hutaki kuibadilisha.';
+
+    userMessage.style.color = '#b8860b';
+
+    userForm.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+async function loadUsers() {
+    const usersList = document.getElementById('usersList');
+
+    try {
+        const response = await fetch(`${API_URL}/users`, {
+            headers: {
+                Authorization: `Bearer ${getAdminToken()}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Imeshindikana kupakia watumiaji.');
+        }
+
+        const users = data.users || [];
+
+        usersList.innerHTML = '';
+
+        if (!users.length) {
+            usersList.innerHTML = `
+                <tr>
+                    <td colspan="7">Hakuna watumiaji waliosajiliwa.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        users.forEach((user, index) => {
+            const member = user.memberId || {};
+            const name = getMemberName(member);
+            const row = document.createElement('tr');
+
+            const values = [
+                index + 1,
+                name,
+                user.username || '',
+                user.role || '',
+                '********',
+                user.status || 'active'
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement('td');
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+
+// SEHEMU YA VITENDO
+const actionsCell = document.createElement('td');
+
+const editButton = document.createElement('button');
+editButton.type = 'button';
+editButton.textContent = 'EDIT';
+editButton.className = 'users-edit-btn';
+
+editButton.addEventListener('click', () => {
+    editUser(user);
+});
+
+actionsCell.appendChild(editButton);
+row.appendChild(actionsCell);
+
+
+            usersList.appendChild(row);
+        });
+
+    } catch (error) {
+        usersList.innerHTML = `
+            <tr>
+                <td colspan="7">${error.message}</td>
+            </tr>
+        `;
+    }
+}
+
+
+async function changeUserPassword(userId) {
+    const newPassword = prompt(
+        'Ingiza password mpya (angalau herufi 8):'
+    );
+
+    if (newPassword === null) return;
+
+    if (newPassword.length < 8) {
+        alert('Password lazima iwe na angalau herufi 8.');
+        return;
+    }
+
+    const confirmPassword = prompt('Rudia password mpya kuthibitisha:');
+
+    if (confirmPassword === null) return;
+
+    if (newPassword !== confirmPassword) {
+        alert('Password hazifanani. Jaribu tena.');
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/users/${userId}/password`,
+            {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${getAdminToken()}`
+                },
+                body: JSON.stringify({
+                    password: newPassword
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Imeshindikana kubadilisha password.');
+        }
+
+        alert('Password imebadilishwa kikamilifu!');
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// =====================================
+// PAKIA AKAUNTI ZA WASHIRIKA WA PORTAL
+// =====================================
+async function loadMuuminiAccounts() {
+    const list = document.getElementById('muuminiAccountsList');
+
+    try {
+        const response = await fetch(`${API_URL}/muumini-accounts`, {
+            headers: {
+                Authorization: `Bearer ${getAdminToken()}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Imeshindikana kupata akaunti za washirika.');
+        }
+
+        const accounts = data.accounts || [];
+        list.innerHTML = '';
+
+        if (!accounts.length) {
+            const row = document.createElement('tr');
+            const cell = document.createElement('td');
+            cell.colSpan = 6;
+            cell.textContent = 'Hakuna msharika aliyejisajili kwenye portal.';
+            row.appendChild(cell);
+            list.appendChild(row);
+            return;
+        }
+
+        accounts.forEach((account, index) => {
+            const row = document.createElement('tr');
+
+            const values = [
+                index + 1,
+                account.fullName || 'Jina halijapatikana',
+                account.username || '',
+                account.status === 'active' ? 'ACTIVE' : 'BLOCKED',
+                account.createdAt
+                    ? new Date(account.createdAt).toLocaleDateString('sw-TZ')
+                    : '-'
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement('td');
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const actionsCell = document.createElement('td');
+            const passwordButton = document.createElement('button');
+
+            passwordButton.type = 'button';
+            passwordButton.textContent = 'BADILISHA PASSWORD';
+            passwordButton.className = 'users-edit-btn';
+
+            passwordButton.addEventListener('click', () => {
+                changeMuuminiPassword(account._id);
+            });
+
+            actionsCell.appendChild(passwordButton);
+            row.appendChild(actionsCell);
+            list.appendChild(row);
+        });
+
+    } catch (error) {
+        list.innerHTML = '';
+
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 6;
+        cell.textContent = error.message;
+
+        row.appendChild(cell);
+        list.appendChild(row);
+    }
+}
+
+
+// =====================================
+// BADILISHA PASSWORD YA MSHA RIKA
+// =====================================
+async function changeMuuminiPassword(accountId) {
+    const newPassword = prompt(
+        'Ingiza password mpya (angalau herufi 8):'
+    );
+
+    if (newPassword === null) return;
+
+    if (newPassword.length < 8) {
+        alert('Password lazima iwe na angalau herufi 8.');
+        return;
+    }
+
+    const confirmPassword = prompt('Rudia password mpya kuthibitisha:');
+
+    if (confirmPassword === null) return;
+
+    if (newPassword !== confirmPassword) {
+        alert('Password hazifanani. Jaribu tena.');
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/muumini-accounts/${accountId}/password`,
+            {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${getAdminToken()}`
+                },
+                body: JSON.stringify({
+                    password: newPassword
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Imeshindikana kubadilisha password.');
+        }
+
+        alert(data.message || 'Password imebadilishwa kikamilifu.');
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// Pakia watumiaji ukurasa unapofunguliwa
+loadUsers();
+loadMuuminiAccounts();
+
+
+</script>
+</body>
+</html>

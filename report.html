@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --analysis-primary-color: #003366;
+            --analysis-primary-light: #1e88e5;
+            --analysis-bg-color: #f4f6f9;
+            --analysis-card-bg: #ffffff;
+            --analysis-text-main: #333;
+            --analysis-border-color: #cbd5e1;
+            --analysis-success-color: #2e7d32;
+            --analysis-danger-color: #d32f2f;
+            --analysis-warning-color: #ed6c02;
+            --analysis-purple-color: #7b1fa2;
+            --analysis-teal-color: #00796b;
+            --analysis-radius: 8px;
+            --analysis-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Total Balance Banner */
+        .analysis-balance-banner {
+            font-size: 0.85rem; 
+            opacity: 0.9;  
+            font-weight: 500;  
+            border-radius: 8px; 
+            text-align: left; 
+            margin-bottom: 5px; 
+            box-shadow: 0 4px 10px rgba(0, 51, 102, 0.2); 
+        }
+        .analysis-balance-banner h3 { 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            opacity: 0.9; 
+            margin-bottom: 5px; 
+        }
+        .analysis-balance-banner .analysis-balance-value { 
+            font-size: 1.0rem; 
+            font-weight: bold; 
+            color: #4caf50; 
+        }
+         .analysis-balance-sub { 
+            font-size: 0.85rem; 
+            opacity: 0.9;  
+            font-weight: 500;
+            padding-bottom: 5px; 
+        }
+
+         </style>
+</head>
+<body>
+
+
+    <header class="top-bar">
+        <div class="logo-section">
+    <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+    <span class="logo-text">KKKT KAMETI</span>
+</div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon">
+                <i class="fa-sliders-h fa-solid"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+
+<nav class="nav-links">
+    <a href="index.html" class="nav-item active" data-nav="dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>NYUMBANI</span>
+    </a>
+
+    <a href="registration.html" class="nav-item" data-nav="registration">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>USAJILI</span>
+    </a>
+
+    <a href="ingiza_sadaka.html" class="nav-item" data-nav="sadaka">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>SADAKA</span>
+    </a>
+
+    <a href="jumuia_vikundi.html" class="nav-item" data-nav="vitengo">
+        <i class="fa-solid fa-people-group"></i>
+        <span>VITENGO</span>
+    </a>
+
+    <a href="washarika_list.html" class="nav-item" data-nav="washarika">
+        <i class="fa-solid fa-address-card"></i>
+        <span>WASHARIKA</span>
+    </a>
+
+    <a href="ndoa.html" class="nav-item" data-nav="ndoa">
+        <i class="fa-solid fa-heart"></i>
+        <span>NDOA</span>
+    </a>
+
+    <a href="ubatizo.html" class="nav-item" data-nav="ubatizo">
+        <i class="fa-solid fa-droplet"></i>
+        <span>UBATIZO</span>
+    </a>
+
+    <a href="kipaimara.html" class="nav-item" data-nav="kipaimara">
+        <i class="fa-solid fa-fire"></i>
+        <span>KIPAIMARA</span>
+    </a>
+
+    <a href="sms.html" class="nav-item" data-nav="muumini">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>SMS</span>
+    </a>
+
+    <a href="matumizi.html" class="nav-item" data-nav="matumizi">
+        <i class="fa-solid fa-receipt"></i>
+        <span>MATUMIZI</span>
+    </a>
+
+    <a href="watumiaji.html" class="nav-item" data-admin-only="true">
+        <i class="fa-solid fa-users-gear"></i>
+        <span>WATUMIAJI</span>
+    </a>
+    <a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+</nav>
+
+            <div class="logout-container">
+                <a href="#" class="logout-link">logout</a>
+            </div>
+        </aside>
+
+<main class="content-area">
+
+<style>
+/* ===================================
+   KKKT REPORT CENTER
+=================================== */
+.report-center {
+    width: 100%;
+    padding: 22px;
+    color: #263449;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.report-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.report-heading h2 {
+    font-size: 23px;
+    color: #003366;
+    margin: 0 0 5px;
+}
+
+.report-heading p {
+    color: #7b8798;
+    font-size: 13px;
+    margin: 0;
+}
+
+.report-date {
+    background: #fff;
+    border: 1px solid #e1e7ef;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #526174;
+}
+
+/* SUMMARY */
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.report-stat {
+    background: #fff;
+    padding: 19px;
+    border: 1px solid #e7ebf1;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.025);
+}
+
+.report-stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+}
+
+.report-stat:nth-child(1) .report-stat-icon {
+    background: #e8f1ff;
+    color: #1565c0;
+}
+
+.report-stat:nth-child(2) .report-stat-icon {
+    background: #e7f7ed;
+    color: #23964b;
+}
+
+.report-stat:nth-child(3) .report-stat-icon {
+    background: #fff3e5;
+    color: #e68a20;
+}
+
+.report-stat:nth-child(4) .report-stat-icon {
+    background: #f3eaff;
+    color: #8745b9;
+}
+
+.report-stat h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #173456;
+}
+
+.report-stat p {
+    font-size: 11px;
+    color: #8490a0;
+    margin: 4px 0 0;
+}
+
+/* SECTION */
+.report-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 15px;
+    gap: 10px;
+}
+
+.report-section-title h3 {
+    font-size: 16px;
+    color: #183b60;
+    margin: 0;
+}
+
+.report-section-title span {
+    font-size: 11px;
+    color: #8a96a5;
+}
+
+/* REPORT CARDS */
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.report-card {
+    background: #fff;
+    border: 1px solid #e4e9f0;
+    border-radius: 11px;
+    padding: 19px;
+    cursor: pointer;
+    transition: .2s;
+    position: relative;
+}
+
+.report-card:hover {
+    border-color: #1e88e5;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0,51,102,.08);
+}
+
+.report-card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.rc-blue { background:#e8f1ff;color:#1765b5; }
+.rc-green { background:#e7f7ed;color:#23964b; }
+.rc-orange { background:#fff2e4;color:#e18a20; }
+.rc-purple { background:#f3eaff;color:#8745b9; }
+.rc-red { background:#ffeaea;color:#d34848; }
+.rc-teal { background:#e4f7f5;color:#008b80; }
+
+.report-card h4 {
+    margin: 0 0 7px;
+    color: #263c56;
+    font-size: 14px;
+}
+
+.report-card p {
+    color: #8490a0;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.report-card button {
+    border: none;
+    background: transparent;
+    color: #1765b5;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+}
+
+.report-card button i {
+    margin-left: 5px;
+}
+
+/* REPORT WORKSPACE */
+.report-workspace {
+    background: white;
+    border: 1px solid #e4e9f0;
+    border-radius: 11px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.report-workspace-header {
+    padding: 17px 20px;
+    border-bottom: 1px solid #edf0f4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.report-workspace-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #173b60;
+}
+
+.report-workspace-header p {
+    font-size: 11px;
+    color: #8a96a5;
+    margin: 5px 0 0;
+}
+
+.report-filters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    padding: 20px;
+    background: #fbfcfe;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.report-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #526174;
+    margin-bottom: 7px;
+}
+
+.report-field input,
+.report-field select {
+    width: 100%;
+    height: 39px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    padding: 0 10px;
+    background: #fff;
+    font-size: 11px;
+    outline: none;
+    color: #34465d;
+}
+
+.report-field input:focus,
+.report-field select:focus {
+    border-color: #1e88e5;
+}
+
+.report-actions {
+    display: flex;
+    gap: 9px;
+    align-items: end;
+}
+
+.report-btn {
+    border: none;
+    border-radius: 6px;
+    height: 39px;
+    padding: 0 15px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.report-btn-primary {
+    background: #003f78;
+    color: white;
+}
+
+.report-btn-light {
+    background: #eaf1f8;
+    color: #17466f;
+}
+
+.report-btn:hover {
+    opacity: .85;
+}
+
+.report-table-wrap {
+    overflow-x: auto;
+    padding: 18px;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.report-table th {
+    background: #f4f7fb;
+    color: #526174;
+    text-align: left;
+    padding: 13px 12px;
+    font-size: 11px;
+    border-bottom: 1px solid #e4e9f0;
+}
+
+.report-table td {
+    padding: 13px 12px;
+    font-size: 11px;
+    border-bottom: 1px solid #edf0f4;
+    color: #46566b;
+}
+
+.report-table tr:hover td {
+    background: #fafcff;
+}
+
+.report-empty {
+    text-align: center;
+    padding: 35px 10px !important;
+    color: #8995a5 !important;
+}
+
+.report-empty i {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #b8c5d4;
+}
+
+.report-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e7f7ed;
+    color: #258448;
+    font-size: 10px;
+}
+
+/* PRINT */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #reportPrintArea,
+    #reportPrintArea * {
+        visibility: visible;
+    }
+
+    #reportPrintArea {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border: none;
+    }
+
+    .report-filters,
+    .report-actions,
+    .report-heading,
+    .report-summary,
+    .report-grid,
+    .report-section-title {
+        display: none !important;
+    }
+}
+
+@media(max-width:1100px) {
+    .report-summary { grid-template-columns: repeat(2,1fr); }
+    .report-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+    .report-center { padding: 12px; }
+    .report-summary { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .report-stat { padding: 12px 8px; gap: 8px; }
+    .report-stat-icon { width: 35px; height: 35px; font-size: 15px; }
+    .report-stat h3 { font-size: 16px; }
+    .report-stat p { font-size: 9px; }
+    .report-grid { grid-template-columns: 1fr; }
+    .report-filters { grid-template-columns: 1fr 1fr; }
+    .report-actions { grid-column: 1/-1; }
+    .report-heading h2 { font-size: 19px; }
+}
+</style>
+
+<div class="report-center">
+
+    <!-- HEADER -->
+    <div class="report-heading">
+        <div>
+            <h2><i class="fa-solid fa-chart-pie"></i> Kituo cha Ripoti</h2>
+            <p>Karibu kwenye mfumo wa usimamizi na ufuatiliaji wa ripoti za kanisa.</p>
+        </div>
+
+        <div class="report-date">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="reportToday"></span>
+        </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="report-summary">
+
+        <div class="report-stat">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <h3 id="summaryMembers">--</h3>
+                <p>Jumla ya Washarika</p>
+            </div>
+        </div>
+
+        <div class="report-stat">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <div>
+                <h3 id="summaryIncome">--</h3>
+                <p>Jumla ya Mapato (TZS)</p>
+            </div>
+        </div>
+
+        <div class="report-stat">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div>
+                <h3 id="summaryExpenses">--</h3>
+                <p>Jumla ya Matumizi (TZS)</p>
+            </div>
+        </div>
+
+        <div class="report-stat">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+                <h3 id="summaryBalance">--</h3>
+                <p>Salio (TZS)</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REPORT CATEGORIES -->
+    <div class="report-section-title">
+        <h3><i class="fa-solid fa-folder-open"></i> Chagua Aina ya Ripoti</h3>
+        <span>Ripoti zote za kanisa</span>
+    </div>
+
+    <div class="report-grid">
+
+        <div class="report-card" onclick="selectReport('washarika')">
+            <div class="report-card-icon rc-blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <h4>Ripoti za Washarika</h4>
+            <p>Orodha ya washirika, jinsia, umri, makazi na hali ya usajili.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('sadaka')">
+            <div class="report-card-icon rc-green">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <h4>Ripoti za Sadaka</h4>
+            <p>Sadaka zilizokusanywa, aina za sadaka na mapato kwa kipindi.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('matumizi')">
+            <div class="report-card-icon rc-orange">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+            </div>
+            <h4>Ripoti za Matumizi</h4>
+            <p>Matumizi ya kanisa, gharama na mwenendo wa matumizi.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('ndoa')">
+            <div class="report-card-icon rc-purple">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <h4>Ripoti za Ndoa</h4>
+            <p>Orodha ya ndoa, taarifa za wanandoa na kumbukumbu za ndoa.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('ubatizo')">
+            <div class="report-card-icon rc-teal">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+            <h4>Ripoti za Ubatizo</h4>
+            <p>Rekodi za waliobatizwa na tarehe za ubatizo.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('kipaimara')">
+            <div class="report-card-icon rc-red">
+                <i class="fa-solid fa-fire"></i>
+            </div>
+            <h4>Ripoti za Kipaimara</h4>
+            <p>Orodha ya waliopokea kipaimara na kumbukumbu zao.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('vikundi')">
+            <div class="report-card-icon rc-blue">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+            <h4>Ripoti za Jumuia na Vikundi</h4>
+            <p>Idadi ya wanachama, vikundi na ushiriki wa washirika.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('sms')">
+            <div class="report-card-icon rc-purple">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h4>Ripoti za SMS</h4>
+            <p>Ujumbe uliotumwa, waliopokea na kumbukumbu za mawasiliano.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="report-card" onclick="selectReport('watumiaji')">
+            <div class="report-card-icon rc-orange">
+                <i class="fa-solid fa-user-gear"></i>
+            </div>
+            <h4>Ripoti za Watumiaji</h4>
+            <p>Watumiaji wa mfumo na taarifa za shughuli zao.</p>
+            <button>Fungua Ripoti <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+    </div>
+
+    <!-- REPORT WORKSPACE -->
+    <div class="report-workspace" id="reportPrintArea">
+
+        <div class="report-workspace-header">
+            <div>
+                <h3 id="selectedReportTitle">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Ripoti ya Kanisa
+                </h3>
+                <p id="selectedReportDescription">
+                    Chagua aina ya ripoti hapo juu ili kuanza.
+                </p>
+            </div>
+
+            <div class="report-actions">
+                <button class="report-btn report-btn-light"
+                    onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> Print / PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="report-filters">
+
+            <div class="report-field">
+                <label>TAREHE YA KUANZIA</label>
+                <input type="date" id="reportStartDate">
+            </div>
+
+            <div class="report-field">
+                <label>TAREHE YA MWISHO</label>
+                <input type="date" id="reportEndDate">
+            </div>
+
+            <div class="report-field">
+                <label>AINA YA RIPOTI</label>
+                <select id="reportType">
+                    <option value="washarika">Washarika</option>
+                    <option value="sadaka">Sadaka</option>
+                    <option value="matumizi">Matumizi</option>
+                    <option value="ndoa">Ndoa</option>
+                    <option value="ubatizo">Ubatizo</option>
+                    <option value="kipaimara">Kipaimara</option>
+                    <option value="vikundi">Jumuia na Vikundi</option>
+                    <option value="sms">SMS</option>
+                    <option value="watumiaji">Watumiaji</option>
+                </select>
+            </div>
+
+            <div class="report-field">
+                <label>TAFUTA TAARIFA</label>
+                <input type="search" id="reportSearch"
+                    placeholder="Andika jina au taarifa...">
+            </div>
+
+            <div class="report-actions">
+                <button class="report-btn report-btn-primary"
+                    onclick="generateReport()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Angalia Ripoti
+                </button>
+
+                <button class="report-btn report-btn-light"
+                    onclick="resetReportFilters()">
+                    <i class="fa-solid fa-rotate"></i>
+                    Reset
+                </button>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="report-table-wrap">
+
+            <table class="report-table">
+
+                <thead id="reportTableHead">
+                    <tr>
+                        <th>#</th>
+                        <th>TAARIFA</th>
+                        <th>TAREHE</th>
+                        <th>MAELEZO</th>
+                        <th>HALI</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportTableBody">
+                    <tr>
+                        <td colspan="5" class="report-empty">
+                            <i class="fa-solid fa-folder-open"></i>
+                            Tafadhali chagua aina ya ripoti ili kuona taarifa.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+/* ===================================
+   KKKT REPORT CENTER JAVASCRIPT
+=================================== */
+
+const reportConfigurations = {
+
+    washarika: {
+        title: "Ripoti za Washarika",
+        description: "Taarifa za usajili wa washirika wa kanisa.",
+        columns: ["#", "JINA LA MSHARIKA", "JINSIA", "SIMU", "JUMUIA"]
+    },
+
+    sadaka: {
+        title: "Ripoti za Sadaka",
+        description: "Muhtasari wa sadaka zilizokusanywa.",
+        columns: ["#", "AINA YA SADAKA", "KIASI (TZS)", "TAREHE", "ALIYEPOKEA"]
+    },
+
+    matumizi: {
+        title: "Ripoti za Matumizi",
+        description: "Taarifa za matumizi ya fedha za kanisa.",
+        columns: ["#", "AINA YA MATUMIZI", "KIASI (TZS)", "TAREHE", "MAELEZO"]
+    },
+
+    ndoa: {
+        title: "Ripoti za Ndoa",
+        description: "Kumbukumbu za ndoa za washirika.",
+        columns: ["#", "JINA LA MWANAUME", "JINA LA MWANAMKE", "TAREHE", "HALI"]
+    },
+
+    ubatizo: {
+        title: "Ripoti za Ubatizo",
+        description: "Kumbukumbu za washirika waliobatizwa.",
+        columns: ["#", "JINA", "JINSIA", "TAREHE", "MAELEZO"]
+    },
+
+    kipaimara: {
+        title: "Ripoti za Kipaimara",
+        description: "Taarifa za waliopokea kipaimara.",
+        columns: ["#", "JINA", "JUMUIA", "TAREHE", "HALI"]
+    },
+
+    vikundi: {
+        title: "Ripoti za Jumuia na Vikundi",
+        description: "Taarifa za vikundi na wanachama.",
+        columns: ["#", "JINA LA KIKUNDI", "IDADI YA WANACHAMA", "JUMUIA", "HALI"]
+    },
+
+    sms: {
+        title: "Ripoti za SMS",
+        description: "Taarifa za ujumbe uliotumwa.",
+        columns: ["#", "UJUMBE", "IDADI", "TAREHE", "HALI"]
+    },
+
+    watumiaji: {
+        title: "Ripoti za Watumiaji",
+        description: "Taarifa za watumiaji wa mfumo.",
+        columns: ["#", "JINA", "USERNAME", "NAFASI", "HALI"]
+    }
+
+};
+
+function selectReport(type) {
+
+    const config = reportConfigurations[type];
+
+    if (!config) return;
+
+    document.getElementById("reportType").value = type;
+
+    document.getElementById("selectedReportTitle").innerHTML =
+        '<i class="fa-solid fa-file-lines"></i> ' + config.title;
+
+    document.getElementById("selectedReportDescription").textContent =
+        config.description;
+
+    document.getElementById("reportTableHead").innerHTML =
+        "<tr>" +
+        config.columns.map(col => `<th>${col}</th>`).join("") +
+        "</tr>";
+
+    document.getElementById("reportTableBody").innerHTML = `
+        <tr>
+            <td colspan="${config.columns.length}" class="report-empty">
+                <i class="fa-solid fa-database"></i>
+                Bofya Angalia Ripoti ili kupata taarifa.
+            </td>
+        </tr>
+    `;
+
+    document.getElementById("reportWorkspace")?.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function generateReport() {
+
+    const type = document.getElementById("reportType").value;
+
+    selectReport(type);
+
+    /*
+      HAPA TUTAUNGANISHA API ZAKO ZA BACKEND.
+      Kila aina ya ripoti itachukua taarifa zake
+      kutoka kwenye database ya mfumo.
+    */
+
+    console.log("Generating report:", {
+        type,
+        startDate: document.getElementById("reportStartDate").value,
+        endDate: document.getElementById("reportEndDate").value,
+        search: document.getElementById("reportSearch").value
+    });
+
+}
+
+function resetReportFilters() {
+
+    document.getElementById("reportStartDate").value = "";
+    document.getElementById("reportEndDate").value = "";
+    document.getElementById("reportSearch").value = "";
+
+    selectReport(document.getElementById("reportType").value);
+}
+
+/* DATE */
+document.getElementById("reportToday").textContent =
+    new Date().toLocaleDateString("sw-TZ", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+/* DEFAULT REPORT */
+selectReport("washarika");
+
+</script>
+
+</main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+<script></script>
+</body>
+</html>

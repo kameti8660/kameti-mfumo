@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT KAMETI - Usimamizi wa Sadaka</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sacraments-primary: #003366;
+            --sacraments-primary-light: #1e88e5;
+            --sacraments-bg: #f4f6f9;
+            --sacraments-card: #ffffff;
+            --sacraments-border: #cbd5e1;
+            --sacraments-text: #333;
+            --sacraments-radius: 8px;
+            --sacraments-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            --success-color: #16a34a;
+            --warning-color: #eab308;
+            --danger-color: #dc2626;
+            --sadaka-indigo-color: #4f46e5;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sacraments-bg); color: var(--sacraments-text); margin: 0; }
+        
+        /* Tabs Navigation - Ndogo, Kushoto Juu, Bila Icon */
+        .tabs-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 4px;
+            background: #e2e8f0;
+            padding: 4px 6px 0 6px;
+            border-radius: var(--sacraments-radius) var(--sacraments-radius) 0 0;
+            overflow-x: auto;
+            border-bottom: 2px solid var(--sacraments-primary);
+        }
+        .tab-btn {
+            padding: 7px 12px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.78rem;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border-radius: 5px 5px 0 0;
+        }
+        .tab-btn:hover { background: #cbd5e1; color: var(--sacraments-primary); }
+        .tab-btn.active { background: var(--sacraments-primary); color: white; }
+
+        .tab-content, .sadaka-tab-content {
+            display: none;
+            background: var(--sacraments-card);
+            padding: 25px;
+            border-radius: 0 0 var(--sacraments-radius) var(--sacraments-radius);
+            box-shadow: var(--sacraments-shadow);
+        }
+        .tab-content.active, .sadaka-tab-content.active { display: block; }
+
+        /* Forms & Inputs (General + Sadaka Classes) */
+        .sacraments-form-grid, .sadaka-form-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px; align-items: end; 
+        }
+        .sacraments-form-group, .sadaka-field { display: flex; flex-direction: column; position: relative; }
+        .sacraments-form-group label, .sadaka-field label, .sadaka-search-box label { 
+            font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--sacraments-primary); display: block;
+        }
+        .sacraments-form-group input, .sacraments-form-group select,
+        .sadaka-field input, .sadaka-field select, .sadaka-search-controls input { 
+            padding: 10px; border: 1px solid var(--sacraments-border); border-radius: 5px; font-size: 0.9rem; width: 100%; box-sizing: border-box;
+        }
+        .sacraments-form-group input:focus, .sacraments-form-group select:focus,
+        .sadaka-field input:focus, .sadaka-field select:focus, .sadaka-search-controls input:focus {
+            outline: none; border-color: var(--sacraments-primary-light); box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+        }
+
+        /* Search Bar & Inline Actions */
+        .search-action-row, .sadaka-search-box {
+            background: #f8fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 15px; position: relative;
+        }
+        .search-action-row { display: flex; gap: 12px; align-items: flex-end; }
+        .search-action-row .sacraments-form-group { flex: 1; margin-bottom: 0; }
+        .sadaka-search-controls { position: relative; }
+
+        .sadaka-inline-action-row { display: flex; gap: 8px; align-items: center; }
+        .sadaka-inline-action-row .sadaka-field { flex: 1; }
+
+        /* Selected Entity Card (Idara / Vikundi) */
+        .sadaka-muumini-card {
+            background: #eff6ff; border-left: 4px solid var(--sacraments-primary);
+            padding: 10px 15px; border-radius: 4px; margin-bottom: 18px; display: none;
+        }
+        .sadaka-muumini-card h4 { margin: 0; color: var(--sacraments-primary); font-size: 1rem; }
+
+        /* Autocomplete Dropdown */
+        .search-results-list, .sadaka-search-results {
+            position: absolute; top: 100%; left: 0; right: 0; background: #ffffff;
+            border: 1px solid var(--sacraments-border); border-radius: 0 0 5px 5px;
+            max-height: 200px; overflow-y: auto; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); display: none;
+        }
+        .search-item { padding: 10px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
+        .search-item:hover { background-color: #f0f4f8; color: var(--sacraments-primary); }
+        .search-item small { display: block; color: #64748b; font-size: 0.75rem; }
+
+        /* Buttons */
+        .sacraments-btn-submit, .sadaka-btn { 
+            background: var(--sacraments-primary); color: white; border: none; padding: 11px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.92rem; transition: 0.2s; 
+        }
+        .sacraments-btn-submit:hover { background: var(--sacraments-primary-light); }
+        .sadaka-btn-warning { background: #d97706; color: white; }
+        .sadaka-btn-warning:hover { background: #b45309; }
+        .sadaka-btn-indigo { background: var(--sadaka-indigo-color); color: white; }
+        .sadaka-btn-indigo:hover { background: #4338ca; }
+
+        .btn-secondary-action, .sadaka-btn-sm-action { 
+            background: #0284c7; color: white; border: none; padding: 10px 14px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.85rem; white-space: nowrap; height: 40px; 
+        }
+        .btn-secondary-action:hover, .sadaka-btn-sm-action:hover { opacity: 0.9; }
+
+        .btn-fufua { background: var(--warning-color); color: #1e293b; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.82rem; }
+        .btn-fufua:hover { background: #ca8a04; color: white; }
+
+        /* Dynamic Target / Salio Boxes */
+        .target-info-box {
+            background: #eff6ff; border-left: 4px solid var(--sacraments-primary-light);
+            padding: 12px 15px; border-radius: 4px; margin-bottom: 15px;
+            display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+        }
+        .target-info-box div span { display: block; font-size: 0.78rem; color: #475569; font-weight: 600; }
+        .target-info-box div strong { font-size: 1.05rem; color: var(--sacraments-primary); }
+
+        .sadaka-ahadi-box {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #f59e0b;
+            padding: 15px; border-radius: 6px; margin-bottom: 20px; display: none;
+        }
+        .sadaka-ahadi-box h5 { margin: 0 0 12px 0; color: var(--sacraments-primary); font-size: 0.9rem; }
+        .sadaka-ahadi-box .sadaka-form-grid { margin-bottom: 0; }
+
+        /* Tables & Filters */
+        .table-header-controls {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            margin: 25px 0 10px 0; border-bottom: 2px solid #eef2f6; padding-bottom: 8px;
+        }
+        .sacraments-section-title { font-size: 1.05rem; color: var(--sacraments-primary); font-weight: 700; margin: 0; }
+        .filter-group { display: flex; gap: 8px; align-items: center; }
+        .filter-group select { padding: 6px 10px; border: 1px solid var(--sacraments-border); border-radius: 4px; font-size: 0.85rem; }
+
+        .table-responsive { overflow-x: auto; }
+        .sacraments-table, .sadaka-history-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
+        .sacraments-table th, .sacraments-table td, .sadaka-history-table th, .sadaka-history-table td { 
+            border: 1px solid var(--sacraments-border); padding: 10px; text-align: left; 
+        }
+        .sacraments-table th, .sadaka-history-table th { background: #f1f5f9; font-weight: 700; color: var(--sacraments-primary); }
+        .sacraments-table tfoot td { background: #e2e8f0; font-weight: 700; color: var(--sacraments-primary); }
+
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
+        .badge-completed { background: #dcfce7; color: #166534; }
+        .badge-ongoing { background: #fef9c3; color: #854d0e; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.55); display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-card {
+            background: white; padding: 25px; border-radius: var(--sacraments-radius);
+            width: 92%; max-width: 550px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); position: relative; max-height: 90vh; overflow-y: auto;
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 1.15rem; font-weight: bold; color: var(--sacraments-primary);
+            margin-bottom: 15px; border-bottom: 1px solid var(--sacraments-border); padding-bottom: 10px;
+        }
+        .modal-footer { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn-close { background: #64748b; color: white; border: none; padding: 9px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-close:hover { background: #475569; }
+    </style>
+    <script src="auth.js"></script>
+</head>
+<body>
+<script>
+    if (!sessionStorage.getItem('adminToken')) {
+        window.location.replace('login.html');
+    }
+</script>
+    <header class="top-bar">
+        <div class="logo-section">
+            <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+            <span class="logo-text">KKKT KAMETI</span>
+        </div>
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Type here">
+                <button class="search-btn">search</button>
+            </div>
+        </div>
+        <div class="user-section">
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="user-profile">
+    <span id="loggedInUsername">User</span>
+    <div class="avatar" id="loggedInAvatar">U</div>
+</div>
+            <div class="menu-icon"><i class="fa-sliders-h fa-solid"></i></div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="nav-links">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>NYUMBANI</span></a>
+                <a href="registration.html" class="nav-item"><i class="fa-solid fa-user-plus"></i><span>USAJILI</span></a>
+                <a href="ingiza_sadaka.html" class="nav-item active"><i class="fa-solid fa-hand-holding-dollar"></i><span>SADAKA</span></a>
+                <a href="jumuia_vikundi.html" class="nav-item"><i class="fa-solid fa-people-group"></i><span>VITENGO</span></a>
+                <a href="washarika_list.html" class="nav-item"><i class="fa-solid fa-address-card"></i><span>WASHARIKA</span></a>
+                <a href="ndoa.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>NDOA</span></a>
+                <a href="ubatizo.html" class="nav-item"><i class="fa-solid fa-droplet"></i><span>UBATIZO</span></a>
+                <a href="kipaimara.html" class="nav-item"><i class="fa-solid fa-fire"></i><span>KIPAIMARA</span></a>
+                <a href="sms.html" class="nav-item"><i class="fa-solid fa-paper-plane"></i><span>SMS</span></a>
+                <a href="matumizi.html" class="nav-item"><i class="fa-solid fa-receipt"></i><span>MATUMIZI</span></a>
+                <a href="watumiaji.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>WATUMIAJI</span>
+</a>
+<a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+            </nav>
+            <div class="logout-container"><a href="#" class="logout-link">logout</a></div>
+        </aside>
+
+        <main class="content-area">
+            <div style="padding: 15px;">
+                <!-- TABS NAVIGATION -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" onclick="openTab(event, 'tab-kanisa')">Kanisa</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tab-muumini')">Muumini</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tab-jumuia')">Jumuia</button>
+                    <button class="tab-btn" onclick="openTab(event, 'idaraSadakaTab')">Idara</button>
+                    <button class="tab-btn" onclick="openTab(event, 'vikundiSadakaTab')">Vikundi</button>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 1: SADAKA ZA KANISA                    -->
+                <!-- ========================================== -->
+                <div id="tab-kanisa" class="tab-content active">
+                    <h3 class="sacraments-section-title" style="margin-top:0;">Ingiza Sadaka za Kanisa (Ibada)</h3>
+                    <form id="form-kanisa" onsubmit="saveKanisaSadaka(event)">
+                        <div class="sacraments-form-grid">
+                            <div class="sacraments-form-group">
+                                <label>Tarehe *</label>
+                                <input type="date" id="k-tarehe" required>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Njia ya Malipo *</label>
+                                <select id="k-njia" required>
+                                    <option value="Taslimu (Cash)">Taslimu (Cash)</option>
+                                    <option value="Benki (CRDB/NMB)">Benki (CRDB/NMB)</option>
+                                    <option value="M-Pesa / Tigo Pesa / Airtel">M-Pesa / Tigo Pesa / Airtel</option>
+                                </select>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Sadaka ya Shukrani (TZS) </label>
+                                <input type="number" id="k-shukrani" min="0" placeholder="0" required>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Sadaka ya Fungu la Kumi (TZS) </label>
+                                <input type="number" id="k-fungu" min="0" placeholder="0" required>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Aliyeingiza Sadaka </label>
+                                <input type="text" id="k-mhusika" value="Jina" required>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <button type="submit" class="sacraments-btn-submit"><i class="fa-solid fa-plus"></i> Hifadhi</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="table-header-controls">
+                        <h4 class="sacraments-section-title">Historia ya Miamala (Sadaka za Kanisa)</h4>
+                        <div class="filter-group">
+                            <select id="k-filter-month" onchange="renderKanisaTable()"></select>
+                            <select id="k-filter-year" onchange="renderKanisaTable()"></select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="sacraments-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarehe</th>
+                                    <th>Sadaka ya Shukrani</th>
+                                    <th>Fungu la Kumi</th>
+                                    <th>Njia ya Malipo</th>
+                                    <th>Aliyeingiza</th>
+                                </tr>
+                            </thead>
+                            <tbody id="k-table-body"></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><strong>JUMLA KWA MWEZI HUU:</strong></td>
+                                    <td id="k-total-shukrani">0 TZS</td>
+                                    <td id="k-total-fungu">0 TZS</td>
+                                    <td colspan="2" id="k-grand-total">Jumla Kuu: 0 TZS</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 2: SADAKA ZA MUUMINI                   -->
+                <!-- ========================================== -->
+                <div id="tab-muumini" class="tab-content">
+                    <div class="search-action-row">
+                        <div class="sacraments-form-group">
+                            <label>Tafuta Muumini (Jina, Namba ya Bahasha ya Jengo au Ahadi) *</label>
+                            <input type="text" id="m-search-input" placeholder="Andika jina au namba ya bahasha..." onkeyup="searchMuumini(this.value)" autocomplete="off">
+                            <input type="hidden" id="m-selected-id">
+                            <div id="m-search-results" class="search-results-list"></div>
+                        </div>
+                        <button type="button" class="btn-secondary-action" onclick="openMuuminiCampaignModal()">
+                            <i class="fa-solid fa-hand-holding-heart"></i> Michango
+                        </button>
+                    </div>
+
+                    <form id="form-muumini" onsubmit="saveMuuminiSadaka(event)">
+                        <div class="sacraments-form-grid">
+                            <div class="sacraments-form-group">
+                                <label>Tarehe *</label>
+                                <input type="date" id="m-tarehe" required>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Aina ya Sadaka / Mchango *</label>
+                                <select id="m-aina-sadaka" onchange="handleMuuminiSadakaChange()" required>
+                                    <option value="Fungu la Kumi">Fungu la Kumi</option>
+                                    <option value="Sadaka ya Jengo">Sadaka ya Jengo</option>
+                                    <option value="Ahadi">Ahadi</option>
+                                </select>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Njia ya Malipo *</label>
+                                <select id="m-njia" required>
+                                    <option value="Taslimu (Cash)">Taslimu (Cash)</option>
+                                    <option value="Benki">Benki</option>
+                                    <option value="Simu (M-Pesa/TigoPesa)">Simu (M-Pesa/TigoPesa)</option>
+                                </select>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Kiasi Anachowasilisha Leo (TZS) *</label>
+                                <input type="number" id="m-kiasi" min="1" placeholder="Ingiza kiasi..." required>
+                            </div>
+                        </div>
+
+                        <div id="m-target-box" class="target-info-box">
+                            <div><span>Kiasi Alichoahidi (Lengo):</span><strong id="m-info-ahadi">0 TZS</strong></div>
+                            <div><span>Kilicholipwa Mpaka Sasa:</span><strong id="m-info-kilicholipwa">0 TZS</strong></div>
+                            <div><span>Kiasi Kilichobaki (Deni):</span><strong id="m-info-baki" style="color: var(--danger-color);">0 TZS</strong></div>
+                        </div>
+
+                        <button type="submit" class="sacraments-btn-submit" style="max-width: 220px;"><i class="fa-solid fa-save"></i> Hifadhi Sadaka</button>
+                    </form>
+
+                    <div class="table-header-controls">
+                        <h4 class="sacraments-section-title">Orodha na Hali ya Michango ya Muumini Huyu</h4>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="sacraments-table">
+                            <thead>
+                                <tr>
+                                    <th>Jina la Mchango</th>
+                                    <th>Jumla Aliyotamani Kuchangia</th>
+                                    <th>Alichochangia</th>
+                                    <th>Salio la Deni</th>
+                                    <th>Hali</th>
+                                </tr>
+                            </thead>
+                            <tbody id="m-pledges-table-body">
+                                <tr><td colspan="5" style="text-align:center; color:#64748b;">Tafuta muumini hapo juu kuona michango yake.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-header-controls">
+                        <h4 class="sacraments-section-title">Historia ya Sadaka za Waumini (Mwezi Huu)</h4>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="sacraments-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarehe</th>
+                                    <th>Jina la Muumini</th>
+                                    <th>Aina ya Sadaka</th>
+                                    <th>Kiasi (TZS)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="m-history-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 3: JUMUIA                              -->
+                <!-- ========================================== -->
+                <div id="tab-jumuia" class="tab-content">
+                    <div class="search-action-row">
+                        <div class="sacraments-form-group">
+                            <label>Tafuta Jumuia kwa Jina *</label>
+                            <input type="text" id="j-search-input" placeholder="Andika jina la jumuia..." onkeyup="searchJumuia(this.value)" autocomplete="off">
+                            <input type="hidden" id="j-selected-id">
+                            <div id="j-search-results" class="search-results-list"></div>
+                        </div>
+                        <button type="button" class="btn-secondary-action" onclick="openJumuiaSadakaModal()">
+                            <i class="fa-solid fa-plus-circle"></i> Sajili Sadaka Mpya
+                        </button>
+                    </div>
+
+                    <form id="form-jumuia" onsubmit="saveJumuiaSadaka(event)">
+                        <div class="sacraments-form-grid">
+                            <div class="sacraments-form-group">
+                                <label>Aina ya Sadaka *</label>
+                                <select id="j-aina-sadaka" onchange="handleJumuiaSadakaChange()" required>
+                                    <option value="Sadaka ya Jumuia">Sadaka ya Jumuia</option>
+                                </select>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Tarehe *</label>
+                                <input type="date" id="j-tarehe" required>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Njia ya Malipo *</label>
+                                <select id="j-njia" required>
+                                    <option value="Taslimu (Cash)">Taslimu (Cash)</option>
+                                    <option value="Benki">Benki</option>
+                                    <option value="Simu (M-Pesa/TigoPesa)">Simu (M-Pesa/TigoPesa)</option>
+                                </select>
+                            </div>
+                            <div class="sacraments-form-group">
+                                <label>Kiasi Kilichowasilishwa (TZS) *</label>
+                                <input type="number" id="j-kiasi" min="1" placeholder="Ingiza kiasi..." required>
+                            </div>
+                        </div>
+
+                        <div id="j-target-box" class="target-info-box">
+                            <div><span>Kiasi Kilichotegemewa (Lengo):</span><strong id="j-info-lengo">0 TZS</strong></div>
+                            <div><span>Kilichowasilishwa Mpaka Sasa:</span><strong id="j-info-kilicholipwa">0 TZS</strong></div>
+                            <div><span>Kiasi Kilichobaki:</span><strong id="j-info-baki" style="color: var(--danger-color);">0 TZS</strong></div>
+                        </div>
+
+                        <button type="submit" class="sacraments-btn-submit" style="max-width: 220px;"><i class="fa-solid fa-save"></i> Hifadhi Sadaka</button>
+                    </form>
+
+                    <div class="table-header-controls">
+                        <h4 class="sacraments-section-title">Historia ya Sadaka za Jumuia (Mwezi Huu)</h4>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="sacraments-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarehe</th>
+                                    <th>Jina la Jumuia</th>
+                                    <th>Jina la Sadaka</th>
+                                    <th>Kiasi (TZS)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="j-history-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 4: SADAKA NA MICHANGO YA IDARA         -->
+                <!-- ========================================== -->
+                <div id="idaraSadakaTab" class="sadaka-tab-content">
+                    <div class="sadaka-search-box">
+                        <label>Tafuta Idara</label>
+                        <div class="sadaka-search-controls">
+                            <input type="text" id="sadakaSearchIdaraInput" placeholder="Andika Jina la Idara..." autocomplete="off">
+                            <div id="sadakaSearchIdaraResults" class="sadaka-search-results"></div>
+                        </div>
+                    </div>
+
+                    <div id="sadakaIdaraCard" class="sadaka-muumini-card">
+                        <h4 id="sadakaIName">---</h4>
+                    </div>
+
+                    <form id="sadakaIdaraSadakaForm">
+                        <input type="hidden" id="sadakaIdaraSelect">
+                        <div class="sadaka-form-grid">
+                            <div class="sadaka-field">
+                                <label>Aina ya Sadaka / Mchango *</label>
+                                <div class="sadaka-inline-action-row">
+                                    <div class="sadaka-field" style="margin-bottom:0;">
+                                        <select id="sadakaIdaraMchangoType" required>
+                                            <option value="">-- Tafuta Idara Kwanza --</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" class="sadaka-btn-sm-action" style="background: var(--sadaka-indigo-color);" onclick="sadakaOpenMchangoModal('IDARA')">+ Sajili Sadaka Mpya</button>
+                                </div>
+                            </div>
+                            <div class="sadaka-field">
+                                <label>Tarehe ya Mchango *</label>
+                                <input type="date" id="sadakaIdaraDate" required>
+                            </div>
+                            <div class="sadaka-field">
+                                <label>Njia ya Malipo *</label>
+                                <select id="sadakaIdaraPayMethod" required>
+                                    <option value="CASH">CASH (Taslimu)</option>
+                                    <option value="BANK">Benki</option>
+                                    <option value="MOBILE_MONEY">Mobile Money</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- DYNAMIC TARGET/SALIO BOX KWA IDARA -->
+                        <div id="sadakaIdaraTargetPaymentSection" class="sadaka-ahadi-box">
+                            <h5>Taarifa za Malengo na Salio la Mchango Huu:</h5>
+                            <div class="sadaka-form-grid">
+                                <div class="sadaka-field">
+                                    <label>Lengo / Target (TZS)</label>
+                                    <input type="number" id="sadakaIdaraTargetAmount" readonly style="background-color: #fff3cd; font-weight: bold; color: #856404;">
+                                </div>
+                                <div class="sadaka-field">
+                                    <label>Kiasi Kilichokwishalipwa (TZS)</label>
+                                    <input type="number" id="sadakaIdaraPaidAmount" readonly style="background-color: #e8f5e9; font-weight: bold; color: #2e7d32;">
+                                </div>
+                                <div class="sadaka-field">
+                                    <label>Salio Lililobaki (TZS)</label>
+                                    <input type="number" id="sadakaIdaraRemainingBalance" readonly style="background-color: #ffebee; font-weight: bold; color: #c62828;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sadaka-form-grid">
+                            <div class="sadaka-field">
+                                <label>Kiasi Kilichowasilishwa (TZS) *</label>
+                                <input type="number" id="sadakaIdaraAmount" placeholder="k.m. 200000" min="100" required>
+                            </div>
+                            <div class="sadaka-field" style="grid-column: span 2;">
+                                <label>Aliyewasilisha (Kiongozi / Mhazini wa Idara)</label>
+                                <input type="text" id="sadakaIdaraLeader" placeholder="Jina la Mkuu/Mhazini wa Idara">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="sadaka-btn sadaka-btn-indigo">HIFADHI SADAKA YA IDARA</button>
+                    </form>
+
+                    <h4 style="margin-top: 30px; font-size: 1rem;">Kumbukumbu za Sadaka za Idara</h4>
+                    <div class="table-responsive">
+                        <table class="sadaka-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarehe</th>
+                                    <th>Idara</th>
+                                    <th>Aina ya Mchango</th>
+                                    <th>Kiasi (TZS)</th>
+                                    <th>Aliyewasilisha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sadakaIdaraHistoryBody">
+                                <tr><td colspan="5" style="text-align: center; color: #888;">Hakuna michango ya idara iliyowasilishwa.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 5: SADAKA NA MICHANGO YA VIKUNDI       -->
+                <!-- ========================================== -->
+                <div id="vikundiSadakaTab" class="sadaka-tab-content">
+                    <div class="sadaka-search-box">
+                        <label>Tafuta Kikundi</label>
+                        <div class="sadaka-search-controls">
+                            <input type="text" id="sadakaSearchKikundiInput" placeholder="Andika Jina la Kikundi..." autocomplete="off">
+                            <div id="sadakaSearchKikundiResults" class="sadaka-search-results"></div>
+                        </div>
+                    </div>
+
+                    <div id="sadakaKikundiCard" class="sadaka-muumini-card">
+                        <h4 id="sadakaKName">---</h4>
+                    </div>
+
+                    <form id="sadakaVikundiSadakaForm">
+                        <input type="hidden" id="sadakaKikundiSelect">
+                        <div class="sadaka-form-grid">
+                            <div class="sadaka-field">
+                                <label>Aina ya Sadaka / Mchango *</label>
+                                <div class="sadaka-inline-action-row">
+                                    <div class="sadaka-field" style="margin-bottom:0;">
+                                        <select id="sadakaKikundiMchangoType" required>
+                                            <option value="">-- Tafuta Kikundi Kwanza --</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" class="sadaka-btn-sm-action" onclick="sadakaOpenMchangoModal('VIKUNDI')">+ Sajili Sadaka Mpya</button>
+                                </div>
+                            </div>
+                            <div class="sadaka-field">
+                                <label>Tarehe ya Mchango *</label>
+                                <input type="date" id="sadakaKikundiDate" required>
+                            </div>
+                            <div class="sadaka-field">
+                                <label>Njia ya Malipo *</label>
+                                <select id="sadakaKikundiPayMethod" required>
+                                    <option value="CASH">CASH (Taslimu)</option>
+                                    <option value="BANK">Benki</option>
+                                    <option value="MOBILE_MONEY">Mobile Money</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- DYNAMIC TARGET/SALIO BOX KWA VIKUNDI -->
+                        <div id="sadakaKikundiTargetPaymentSection" class="sadaka-ahadi-box">
+                            <h5>Taarifa za Malengo na Salio la Mchango Huu:</h5>
+                            <div class="sadaka-form-grid">
+                                <div class="sadaka-field">
+                                    <label>Lengo / Target (TZS)</label>
+                                    <input type="number" id="sadakaKikundiTargetAmount" readonly style="background-color: #fff3cd; font-weight: bold; color: #856404;">
+                                </div>
+                                <div class="sadaka-field">
+                                    <label>Kiasi Kilichokwishalipwa (TZS)</label>
+                                    <input type="number" id="sadakaKikundiPaidAmount" readonly style="background-color: #e8f5e9; font-weight: bold; color: #2e7d32;">
+                                </div>
+                                <div class="sadaka-field">
+                                    <label>Salio Lililobaki (TZS)</label>
+                                    <input type="number" id="sadakaKikundiRemainingBalance" readonly style="background-color: #ffebee; font-weight: bold; color: #c62828;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sadaka-form-grid">
+                            <div class="sadaka-field">
+                                <label>Kiasi Kilichowasilishwa (TZS) *</label>
+                                <input type="number" id="sadakaKikundiAmount" placeholder="k.m. 300000" min="100" required>
+                            </div>
+                            <div class="sadaka-field" style="grid-column: span 2;">
+                                <label>Aliyewasilisha (Kiongozi wa Kikundi)</label>
+                                <input type="text" id="sadakaKikundiLeader" placeholder="Jina la Mhazini/Kiongozi">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="sadaka-btn sadaka-btn-warning">HIFADHI SADAKA YA KIKUNDI</button>
+                    </form>
+
+                    <h4 style="margin-top: 30px; font-size: 1rem;">Kumbukumbu za Sadaka za Vikundi</h4>
+                    <div class="table-responsive">
+                        <table class="sadaka-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarehe</th>
+                                    <th>Kikundi</th>
+                                    <th>Aina ya Mchango</th>
+                                    <th>Kiasi (TZS)</th>
+                                    <th>Aliyewasilisha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sadakaKikundiHistoryBody">
+                                <tr><td colspan="5" style="text-align: center; color: #888;">Hakuna michango ya vikundi iliyowasilishwa.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 1: KUSAJILI MICHANGO YA MUUMINI                                     -->
+    <!-- ========================================================================= -->
+    <div id="modal-muumini-michango" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span>Sajili Mchango Mpya</span>
+                <button type="button" class="btn-fufua" onclick="openFufuaModal('muumini')">
+                    <i class="fa-solid fa-rotate-right"></i> Fufua Mchango
+                </button>
+            </div>
+            <div style="background:#f1f5f9; padding:10px; border-radius:5px; margin-bottom:15px;">
+                <strong>Muumini:</strong> <span id="modal-m-name" style="color:var(--sacraments-primary);"></span>
+            </div>
+            <form onsubmit="saveMuuminiNewPledge(event)">
+                <div class="sacraments-form-group" style="margin-bottom:12px;">
+                    <label>Jina la Mchango *</label>
+                    <input type="text" id="new-m-pledge-name" placeholder="Mfano: Harusi, Ujenzi wa Kanisa, Mnada..." required>
+                </div>
+                <div class="sacraments-form-group" style="margin-bottom:12px;">
+                    <label>Kiasi Alichoahidi Kuchangia (TZS) *</label>
+                    <input type="number" id="new-m-pledge-amount" min="1" placeholder="Mfano: 100000" required>
+                </div>
+                <div class="sacraments-form-group" style="margin-bottom:15px;">
+                    <label>Tarehe ya Kuahidi *</label>
+                    <input type="date" id="new-m-pledge-date" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-close" onclick="closeModal('modal-muumini-michango')">Funga</button>
+                    <button type="submit" class="sacraments-btn-submit" style="margin:0; width:auto;">Hifadhi Mchango</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 2: KUSAJILI SADAKA MPYA (JUMUIA / IDARA / VIKUNDI)                  -->
+    <!-- ========================================================================= -->
+    <div id="modal-entity-sadaka" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span id="modal-entity-title">Sajili Sadaka Mpya</span>
+                <button type="button" class="btn-fufua" id="modal-entity-fufua-btn">
+                    <i class="fa-solid fa-rotate-right"></i> Fufua
+                </button>
+            </div>
+            <div style="background:#f1f5f9; padding:10px; border-radius:5px; margin-bottom:15px;">
+                <strong id="modal-entity-label">Kitengo:</strong> <span id="modal-entity-name" style="color:var(--sacraments-primary);"></span>
+            </div>
+            <form onsubmit="saveEntityNewTarget(event)">
+                <div class="sacraments-form-group" style="margin-bottom:12px;">
+                    <label>Jina la Sadaka / Mchango *</label>
+                    <input type="text" id="new-entity-target-name" placeholder="Mfano: Mavuno, Ujenzi, Tegemeza..." required>
+                </div>
+                <div class="sacraments-form-group" style="margin-bottom:15px;">
+                    <label>Lengo / Target (Kiasi Kinachotegemewa - TZS) *</label>
+                    <input type="number" id="new-entity-target-amount" min="1" placeholder="Mfano: 500000" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-close" onclick="closeModal('modal-entity-sadaka')">Funga</button>
+                    <button type="submit" class="sacraments-btn-submit" style="margin:0; width:auto;">Hifadhi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3: FUFUA MCHANGO / SADAKA ILIYOKAMILIKA                             -->
+    <!-- ========================================================================= -->
+    <div id="modal-fufua" class="modal-overlay">
+        <div class="modal-card" style="max-width: 650px;">
+            <div class="modal-header">
+                <span>Fufua Sadaka / Michango Iliyokamilika</span>
+            </div>
+            <p style="font-size:0.85rem; color:#475569; margin-bottom:10px;">
+                Orodha ya sadaka zilizokamilika. Ingiza kiasi kipya kisha bofya <strong>Anzisha</strong> ili ianze upya.
+            </p>
+            <div class="table-responsive">
+                <table class="sacraments-table">
+                    <thead>
+                        <tr>
+                            <th>Jina la Sadaka/Mchango</th>
+                            <th>Lengo la Awali</th>
+                            <th>Kiasi Kipya (TZS)</th>
+                            <th>Kitendo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fufua-table-body"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-close" onclick="closeModal('modal-fufua')">Funga</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+       <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const username =
+        sessionStorage.getItem("username") ||
+        sessionStorage.getItem("adminUsername") ||
+        "User";
+
+    document.getElementById("loggedInUsername").textContent = username;
+
+    document.getElementById("loggedInAvatar").textContent =
+        username.trim().charAt(0).toUpperCase() || "U";
+});
+</script>
+    <script>
+    let db = {
+        // Taarifa za Kanisa
+        kanisa: JSON.parse(localStorage.getItem('kkkt_kanisa')) || [],
+
+        // Washarika - hupakiwa kutoka MongoDB
+        waumini: [],
+
+        // Ahadi na historia za Muumini
+        muuminiPledges: JSON.parse(localStorage.getItem('kkkt_m_pledges')) || [],
+        muuminiHistory: JSON.parse(localStorage.getItem('kkkt_m_history')) || [],
+
+        // Jumuia - hupakiwa kutoka MongoDB
+        jumuia: [],
+        jumuiaTargets: JSON.parse(localStorage.getItem('kkkt_j_targets')) || [],
+        jumuiaHistory: JSON.parse(localStorage.getItem('kkkt_j_history')) || [],
+
+        // Idara - hupakiwa kutoka MongoDB
+        idaraList: [],
+        idaraTargets: JSON.parse(localStorage.getItem('kkkt_idara_targets')) || [],
+        idaraHistory: [],
+
+        // Vikundi - hupakiwa kutoka MongoDB
+        vikundiList: [],
+        vikundiTargets: JSON.parse(localStorage.getItem('kkkt_vikundi_targets')) || [],
+        vikundiHistory: []
+    };
+
+        let activeEntityModalContext = '';
+        let currentFufuaContext = '';
+
+        async function sadakaLoadEntitiesFromMongoDB() {
+    try {
+        // Pata washirika
+        const membersResponse = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/members'
+        );
+
+        const membersResult = await membersResponse.json();
+
+        if (!membersResponse.ok || !membersResult.success) {
+            throw new Error('Imeshindikana kupata washirika.');
+        }
+
+        db.waumini = (membersResult.members || []).map(member => ({
+            id: member._id,
+            jina: [
+                member.firstName,
+                member.middleName,
+                member.lastName
+            ].filter(Boolean).join(' '),
+            bahashaJengo: member.buildingCardNumber || '',
+            bahashaAhadi: member.pledgeCardNumber || ''
+        }));
+
+
+
+        // Pata Jumuia, Vikundi na Idara
+        const groupsResponse = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/groups'
+        );
+
+        const groupsResult = await groupsResponse.json();
+
+        if (!groupsResponse.ok || !groupsResult.success) {
+            throw new Error('Imeshindikana kupata Jumuia, Vikundi na Idara.');
+        }
+
+        const groups = groupsResult.groups || [];
+
+        db.jumuia = groups
+            .filter(group => group.groupCategory === 'Jumuia')
+            .map(group => ({
+                id: group._id,
+                jina: group.name
+            }));
+
+        db.idaraList = groups
+            .filter(group => group.groupCategory === 'Idara')
+            .map(group => ({
+                id: group._id,
+                jina: group.name
+            }));
+
+        db.vikundiList = groups
+            .filter(group => group.groupCategory === 'Kikundi')
+            .map(group => ({
+                id: group._id,
+                jina: group.name
+            }));
+
+        console.log('WAUMINI:', db.waumini);
+        console.log('JUMUIA:', db.jumuia);
+        console.log('IDARA:', db.idaraList);
+        console.log('VIKUNDI:', db.vikundiList);
+
+    } catch (error) {
+        console.error('Hitilafu ya kupakia taarifa:', error);
+        alert(error.message);
+    }
+}
+
+
+
+async function sadakaLoadMuuminiPledgesFromMongoDB() {
+    try {
+        const response = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/pledges',
+            {
+                headers: {
+                    'Authorization': `Bearer ${sessionStorage.getItem('adminToken')}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Imeshindikana kupata Ahadi za Waumini.'
+            );
+        }
+
+        db.muuminiPledges = (result.pledges || []).map(pledge => ({
+            id: String(pledge._id),
+            muuminiId: String(pledge.memberId?._id || pledge.memberId || ''),
+            jina: pledge.title,
+            ahadi: Number(pledge.totalAmount || 0),
+            kilicholipwa: Number(pledge.paidAmount || 0),
+            salio: Number(pledge.remainingAmount || 0),
+            tarehe: pledge.date,
+            status: pledge.status,
+            pledgeHistory: pledge.pledgeHistory || []
+        }));
+
+        console.log(
+            'Ahadi za Waumini kutoka MongoDB:',
+            db.muuminiPledges
+        );
+
+    } catch (error) {
+        console.error('Hitilafu ya kusoma Ahadi:', error);
+        alert(error.message);
+    }
+}
+
+
+async function sadakaLoadEntityTargetsFromMongoDB() {
+    try {
+        const response = await fetch(
+    'https://kms-api-f5rm.onrender.com/api/contribution-types',
+    {
+        headers: {
+            'Authorization': `Bearer ${sessionStorage.getItem('adminToken')}`
+        }
+    }
+);
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Imeshindikana kusoma malengo ya michango.'
+            );
+        }
+
+        const targets = result.contributionTypes || [];
+
+        const mapTarget = item => ({
+    id: String(item._id),
+    entityId: String(item.ownerId?._id || item.ownerId || ''),
+    jina: item.title,
+    lengo: Number(item.target || 0),
+    kilicholipwa: Number(item.paidAmount || 0),
+    isActive: item.isActive
+});
+
+        db.jumuiaTargets = targets
+            .filter(t => t.category === 'JUMUIA')
+            .map(mapTarget);
+
+        db.idaraTargets = targets
+            .filter(t => t.category === 'IDARA')
+            .map(mapTarget);
+
+        db.vikundiTargets = targets
+            .filter(t => t.category === 'VIKUNDI')
+            .map(mapTarget);
+
+            db.muuminiTargets = targets
+    .filter(t => t.category === 'MUUMINI')
+    .map(mapTarget);
+
+        console.log('Malengo kutoka MongoDB:', targets);
+
+    } catch (error) {
+        console.error('Hitilafu ya kusoma malengo:', error);
+        alert(error.message);
+    }
+}
+
+
+        function syncStorage() {
+            localStorage.setItem('kkkt_kanisa', JSON.stringify(db.kanisa));
+            localStorage.setItem('kkkt_m_pledges', JSON.stringify(db.muuminiPledges));
+            localStorage.setItem('kkkt_m_history', JSON.stringify(db.muuminiHistory));
+            localStorage.setItem('kkkt_j_targets', JSON.stringify(db.jumuiaTargets));
+            localStorage.setItem('kkkt_j_history', JSON.stringify(db.jumuiaHistory));
+            localStorage.setItem('kkkt_idara_targets', JSON.stringify(db.idaraTargets));
+            localStorage.setItem('kkkt_idara_history', JSON.stringify(db.idaraHistory));
+            localStorage.setItem('kkkt_vikundi_targets', JSON.stringify(db.vikundiTargets));
+            localStorage.setItem('kkkt_vikundi_history', JSON.stringify(db.vikundiHistory));
+        }
+
+        function formatTZS(num) {
+            return Number(num).toLocaleString('sw-TZ') + ' TZS';
+        }
+
+        window.onload = async function() {
+    await sadakaLoadEntitiesFromMongoDB();
+await sadakaLoadMuuminiPledgesFromMongoDB();
+await sadakaLoadEntityTargetsFromMongoDB();
+await sadakaLoadJumuiaHistoryFromMongoDB();
+await sadakaLoadIdaraHistoryFromMongoDB();
+await sadakaLoadVikundiHistoryFromMongoDB();
+await sadakaLoadMuuminiOfferingsFromMongoDB();
+await sadakaLoadKanisaFromMongoDB();
+
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(el => el.value = today);
+
+            initKanisaFilters();
+            renderKanisaTable();
+            renderMuuminiHistoryTable();
+            renderJumuiaHistoryTable();
+            renderIdaraHistoryTable();
+            renderVikundiHistoryTable();
+
+            document.getElementById('sadakaSearchIdaraInput').addEventListener('keyup', function() { searchIdara(this.value); });
+            document.getElementById('sadakaIdaraMchangoType').addEventListener('change', handleIdaraMchangoChange);
+            document.getElementById('sadakaIdaraSadakaForm').addEventListener('submit', saveIdaraSadaka);
+
+            document.getElementById('sadakaSearchKikundiInput').addEventListener('keyup', function() { searchKikundi(this.value); });
+            document.getElementById('sadakaKikundiMchangoType').addEventListener('change', handleKikundiMchangoChange);
+            document.getElementById('sadakaVikundiSadakaForm').addEventListener('submit', saveKikundiSadaka);
+        };
+
+        function openTab(evt, tabId) {
+            document.querySelectorAll('.tab-content, .sadaka-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function initKanisaFilters() {
+            const months = ["Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"];
+            const mSelect = document.getElementById('k-filter-month');
+            const ySelect = document.getElementById('k-filter-year');
+            const now = new Date();
+
+            months.forEach((m, idx) => {
+                const opt = new Option(m, String(idx + 1).padStart(2, '0'));
+                if (idx === now.getMonth()) opt.selected = true;
+                mSelect.add(opt);
+            });
+
+            for (let y = now.getFullYear() - 2; y <= now.getFullYear() + 1; y++) {
+                const opt = new Option(y, y);
+                if (y === now.getFullYear()) opt.selected = true;
+                ySelect.add(opt);
+            }
+        }
+
+
+async function saveKanisaSadaka(e) {
+    e.preventDefault();
+
+    const tarehe = document.getElementById('k-tarehe').value;
+    const njia = document.getElementById('k-njia').value;
+    const mhusika = document.getElementById('k-mhusika').value;
+
+    const shukrani = Number(
+        document.getElementById('k-shukrani').value
+    );
+
+    const fungu = Number(
+        document.getElementById('k-fungu').value
+    );
+
+    if (!tarehe) {
+        alert('Tafadhali chagua tarehe.');
+        return;
+    }
+
+    if (shukrani <= 0 && fungu <= 0) {
+        alert('Ingiza kiasi cha Shukrani au Fungu la Kumi.');
+        return;
+    }
+
+    const sadakaZaKuhifadhi = [];
+
+    if (shukrani > 0) {
+        sadakaZaKuhifadhi.push({
+            category: 'Kanisa',
+            mchangoType: 'Shukrani',
+            date: tarehe,
+            amount: shukrani,
+            collector: mhusika,
+            method: njia,
+            reference: ''
+        });
+    }
+
+    if (fungu > 0) {
+        sadakaZaKuhifadhi.push({
+            category: 'Kanisa',
+            mchangoType: 'Fungu la Kumi',
+            date: tarehe,
+            amount: fungu,
+            collector: mhusika,
+            method: njia,
+            reference: ''
+        });
+    }
+
+    try {
+        for (const sadaka of sadakaZaKuhifadhi) {
+            const response = await fetch(
+                'https://kms-api-f5rm.onrender.com/api/offerings',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(sadaka)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || 'Imeshindikana kuhifadhi sadaka.'
+                );
+            }
+        }
+
+        await sadakaLoadKanisaFromMongoDB();
+
+        document.getElementById('k-shukrani').value = '';
+        document.getElementById('k-fungu').value = '';
+
+        alert('Sadaka zimehifadhiwa kikamilifu.');
+
+    } catch (error) {
+        console.error('Hitilafu ya kuhifadhi sadaka:', error);
+        alert(error.message);
+    }
+}
+
+       
+let sadakaKanisaMongo = [];
+
+async function sadakaLoadKanisaFromMongoDB() {
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/offerings?category=Kanisa');
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindikana kupata sadaka za Kanisa.');
+        }
+
+        sadakaKanisaMongo = result.offerings || [];
+
+        db.kanisa = [];
+
+        sadakaKanisaMongo.forEach(item => {
+            db.kanisa.push({
+                id: item._id,
+                tarehe: item.date,
+                njia: item.method || '',
+                shukrani: item.mchangoType === 'Shukrani' ? Number(item.amount) : 0,
+                fungu: item.mchangoType === 'Fungu la Kumi' ? Number(item.amount) : 0,
+                mhusika: item.collector || ''
+            });
+        });
+
+        renderKanisaTable();
+
+        console.log('Sadaka za Kanisa kutoka MongoDB:', sadakaKanisaMongo);
+
+    } catch (error) {
+        console.error('Hitilafu ya kusoma sadaka za Kanisa:', error);
+        alert(error.message);
+    }
+}
+ 
+
+
+function renderKanisaTable() {
+    const fMonth = document.getElementById('k-filter-month').value;
+    const fYear = document.getElementById('k-filter-year').value;
+    const tbody = document.getElementById('k-table-body');
+
+    tbody.innerHTML = '';
+
+    let sumShukrani = 0;
+    let sumFungu = 0;
+
+    const filtered = db.kanisa.filter(item => {
+        const [y, m] = item.tarehe.split('-');
+        return y === fYear && m === fMonth;
+    });
+
+    // Unganisha miamala yenye tarehe, njia na mhusika wanaofanana
+    const grouped = {};
+
+    filtered.forEach(item => {
+        const key = [
+            item.tarehe,
+            item.njia,
+            item.mhusika
+        ].join('|');
+
+        if (!grouped[key]) {
+            grouped[key] = {
+                tarehe: item.tarehe,
+                njia: item.njia,
+                mhusika: item.mhusika,
+                shukrani: 0,
+                fungu: 0
+            };
+        }
+
+        grouped[key].shukrani += Number(item.shukrani || 0);
+        grouped[key].fungu += Number(item.fungu || 0);
+    });
+
+    const rows = Object.values(grouped);
+
+    if (rows.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align:center; color:#64748b;">
+                    Hakuna miamala kwa mwezi huu.
+                </td>
+            </tr>`;
+    } else {
+        rows.forEach(item => {
+            sumShukrani += item.shukrani;
+            sumFungu += item.fungu;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${item.tarehe}</td>
+                    <td>${formatTZS(item.shukrani)}</td>
+                    <td>${formatTZS(item.fungu)}</td>
+                    <td>${item.njia}</td>
+                    <td>${item.mhusika}</td>
+                </tr>`;
+        });
+    }
+
+    document.getElementById('k-total-shukrani').innerText =
+        formatTZS(sumShukrani);
+
+    document.getElementById('k-total-fungu').innerText =
+        formatTZS(sumFungu);
+
+    document.getElementById('k-grand-total').innerText =
+        'Jumla Kuu: ' + formatTZS(sumShukrani + sumFungu);
+}
+
+        function searchMuumini(query) {
+            const list = document.getElementById('m-search-results');
+            if (!query.trim()) { list.style.display = 'none'; return; }
+
+            const q = query.toLowerCase();
+            const matches = db.waumini.filter(m => 
+                m.jina.toLowerCase().includes(q) || m.bahashaJengo.toLowerCase().includes(q) || m.bahashaAhadi.toLowerCase().includes(q)
+            );
+
+            list.innerHTML = '';
+            if (matches.length > 0) {
+                matches.forEach(m => {
+                    const div = document.createElement('div');
+                    div.className = 'search-item';
+                    div.innerHTML = `<strong>${m.jina}</strong> <small>Jengo: ${m.bahashaJengo} | Ahadi: ${m.bahashaAhadi}</small>`;
+                    div.onclick = () => selectMuumini(m);
+                    list.appendChild(div);
+                });
+                list.style.display = 'block';
+            } else {
+                list.innerHTML = `<div class="search-item">Hakuna muumini aliyepatikana</div>`;
+                list.style.display = 'block';
+            }
+        }
+
+        function selectMuumini(muumini) {
+            document.getElementById('m-search-input').value = `${muumini.jina} (${muumini.bahashaJengo})`;
+            document.getElementById('m-selected-id').value = muumini.id;
+            document.getElementById('m-search-results').style.display = 'none';
+            refreshMuuminiDropdownAndTable();
+        }
+
+
+        function openMuuminiCampaignModal() {
+    const mId = document.getElementById('m-selected-id').value;
+
+    if (!mId) {
+        alert('Tafadhali tafuta na uchague Muumini kwanza!');
+        return;
+    }
+
+    const muumini = db.waumini.find(
+        m => String(m.id) === String(mId)
+    );
+
+    if (!muumini) {
+        alert('Taarifa za Muumini hazijapatikana.');
+        return;
+    }
+
+    activeEntityModalContext = 'MUUMINI';
+
+    document.getElementById('modal-entity-title').innerText =
+        'Sajili Mchango wa Muumini';
+
+    document.getElementById('modal-entity-label').innerText =
+        'Muumini:';
+
+    document.getElementById('modal-entity-name').innerText =
+        muumini.jina;
+
+    const fufuaBtn = document.getElementById('modal-entity-fufua-btn');
+
+fufuaBtn.style.display = 'inline-flex';
+fufuaBtn.onclick = () => openFufuaModal('muumini');
+
+    document.getElementById('modal-entity-sadaka').style.display =
+        'flex';
+}
+
+        
+async function saveMuuminiNewPledge(e) {
+    e.preventDefault();
+
+    const mId = document.getElementById('m-selected-id').value;
+    const jina = document.getElementById('new-m-pledge-name').value.trim();
+    const ahadi = Number(document.getElementById('new-m-pledge-amount').value);
+    const tarehe = document.getElementById('new-m-pledge-date').value;
+
+    if (!mId) {
+        alert('Tafadhali chagua Muumini kwanza.');
+        return;
+    }
+
+    if (!jina || !ahadi || ahadi <= 0 || !tarehe) {
+        alert('Tafadhali jaza taarifa zote za Ahadi kwa usahihi.');
+        return;
+    }
+
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/pledges', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                memberId: mId,
+                title: jina,
+                totalAmount: ahadi,
+                date: tarehe
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindikana kuhifadhi Ahadi.');
+        }
+
+        await sadakaLoadMuuminiPledgesFromMongoDB();
+
+        document.getElementById('new-m-pledge-name').value = '';
+        document.getElementById('new-m-pledge-amount').value = '';
+
+        closeModal('modal-muumini-michango');
+        refreshMuuminiDropdownAndTable();
+
+        alert('Ahadi imehifadhiwa kikamilifu!');
+
+    } catch (error) {
+        console.error('Hitilafu ya kuhifadhi Ahadi:', error);
+        alert(error.message);
+    }
+}
+
+ function refreshMuuminiDropdownAndTable() {
+    const mId = String(
+        document.getElementById('m-selected-id').value
+    );
+
+    const select = document.getElementById('m-aina-sadaka');
+    const tbody = document.getElementById('m-pledges-table-body');
+
+    select.innerHTML = `
+        <option value="Fungu la Kumi">Fungu la Kumi</option>
+        <option value="Sadaka ya Jengo">Sadaka ya Jengo</option>
+        <option value="Ahadi">Ahadi</option>
+    `;
+
+    tbody.innerHTML = '';
+
+    // KAMPENI ZA MUUMINI HUYU PEKEE
+    const userCampaigns = (db.muuminiTargets || []).filter(t =>
+        String(t.entityId) === mId
+    );
+
+    // Ongeza kampeni ambazo bado zina salio kwenye dropdown
+    userCampaigns
+        .filter(t => Number(t.kilicholipwa || 0) < Number(t.lengo || 0))
+        .forEach(t => {
+            select.add(new Option(
+                `${t.jina} (Mchango wa Kampeni)`,
+                `campaign:${t.id}`
+            ));
+        });
+
+    // Onyesha kampeni zote kwenye jedwali
+    userCampaigns.forEach(t => {
+        const baki = Math.max(
+            0,
+            Number(t.lengo || 0) - Number(t.kilicholipwa || 0)
+        );
+
+        const imekamilika = baki === 0;
+
+        tbody.innerHTML += `
+            <tr>
+                <td><strong>${t.jina}</strong></td>
+                <td>${formatTZS(t.lengo)}</td>
+                <td>${formatTZS(t.kilicholipwa)}</td>
+                <td>${formatTZS(baki)}</td>
+                <td>
+                    <span class="badge ${imekamilika ? 'badge-completed' : 'badge-ongoing'}">
+                        ${imekamilika ? 'Imekamilika' : 'Inaendelea'}
+                    </span>
+                </td>
+            </tr>
+        `;
+    });
+
+    // AHADI BINAFSI ZA MUUMINI HUYU
+    const userPledges = db.muuminiPledges.filter(p =>
+        String(p.muuminiId) === mId
+    );
+
+    userPledges.forEach(p => {
+        const baki = Math.max(
+            0,
+            Number(p.ahadi || 0) - Number(p.kilicholipwa || 0)
+        );
+
+        const imekamilika = baki === 0;
+
+        if (!imekamilika) {
+            select.add(new Option(`${p.jina} (Ahadi)`, p.id));
+        }
+
+        tbody.innerHTML += `
+            <tr>
+                <td><strong>${p.jina}</strong></td>
+                <td>${formatTZS(p.ahadi)}</td>
+                <td>${formatTZS(p.kilicholipwa)}</td>
+                <td>${formatTZS(baki)}</td>
+                <td>
+                    <span class="badge ${imekamilika ? 'badge-completed' : 'badge-ongoing'}">
+                        ${imekamilika ? 'Imekamilika' : 'Inaendelea'}
+                    </span>
+                </td>
+            </tr>
+        `;
+    });
+
+    if (userCampaigns.length === 0 && userPledges.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align:center;color:#64748b;">
+                    Muumini huyu hana Michango wala Ahadi zilizosajiliwa.
+                </td>
+            </tr>
+        `;
+    }
+
+    handleMuuminiSadakaChange();
+    renderMuuminiHistoryTable();
+}
+
+
+function handleMuuminiSadakaChange() {
+    const val = document.getElementById('m-aina-sadaka').value;
+    const box = document.getElementById('m-target-box');
+
+    let lengo = 0;
+    let kilicholipwa = 0;
+
+    // KAMPENI
+    if (val.startsWith('campaign:')) {
+        const campaignId = val.replace('campaign:', '');
+
+        const campaign = (db.muuminiTargets || []).find(
+            t => String(t.id) === String(campaignId)
+        );
+
+        if (campaign) {
+            lengo = Number(campaign.lengo || 0);
+            kilicholipwa = Number(campaign.kilicholipwa || 0);
+        }
+
+    } else {
+        // AHADI BINAFSI
+        const pledge = db.muuminiPledges.find(
+            p => String(p.id) === String(val)
+        );
+
+        if (pledge) {
+            lengo = Number(pledge.ahadi || 0);
+            kilicholipwa = Number(pledge.kilicholipwa || 0);
+        }
+    }
+
+    if (lengo > 0) {
+        document.getElementById('m-info-ahadi').innerText =
+            formatTZS(lengo);
+
+        document.getElementById('m-info-kilicholipwa').innerText =
+            formatTZS(kilicholipwa);
+
+        document.getElementById('m-info-baki').innerText =
+            formatTZS(Math.max(0, lengo - kilicholipwa));
+
+        box.style.display = 'grid';
+
+    } else {
+        box.style.display = 'none';
+    }
+}
+
+async function saveMuuminiSadaka(e) {
+    e.preventDefault();
+
+    const mId = document.getElementById('m-selected-id').value;
+    const selectedVal = document.getElementById('m-aina-sadaka').value;
+    const kiasi = Number(document.getElementById('m-kiasi').value);
+    const tarehe = document.getElementById('m-tarehe').value;
+
+    if (!mId) {
+        alert('Tafadhali chagua Muumini kwanza!');
+        return;
+    }
+
+    const muumini = db.waumini.find(m => m.id === mId);
+
+    if (!muumini) {
+        alert('Taarifa za Muumini hazijapatikana.');
+        return;
+    }
+
+    if (!selectedVal || !Number.isFinite(kiasi) || kiasi <= 0 || !tarehe) {
+        alert('Tafadhali jaza taarifa zote kwa usahihi.');
+        return;
+    }
+
+    const campaignId = selectedVal.startsWith('campaign:')
+    ? selectedVal.replace('campaign:', '')
+    : null;
+
+const campaign = campaignId
+    ? (db.muuminiTargets || []).find(t => t.id === campaignId)
+    : null;
+
+const pledge = db.muuminiPledges.find(p => p.id === selectedVal);
+
+    try {
+        let response;
+
+        if (campaign) {
+    // MALIPO YA KAMPENI YA MUUMINI
+    response = await fetch(
+        'https://kms-api-f5rm.onrender.com/api/offerings',
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                category: 'Muumini',
+                memberId: mId,
+                memberName: muumini.jina,
+                mchangoType: campaign.jina,
+                contributionTypeId: campaign.id,
+                date: tarehe,
+                amount: kiasi
+            })
+        }
+    );
+
+} else if (pledge) {
+    // MALIPO YA AHADI MAALUM
+            // MALIPO YA AHADI MAALUM
+            const baki = pledge.ahadi - pledge.kilicholipwa;
+
+            if (kiasi > baki) {
+                alert('Malipo yamezidi salio la Ahadi. Salio ni ' + formatTZS(baki));
+                return;
+            }
+
+            response = await fetch(
+                `https://kms-api-f5rm.onrender.com/api/pledges/${pledge.id}/payment-with-offering`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        amount: kiasi,
+                        date: tarehe
+                    })
+                }
+            );
+
+        } else {
+            // SADAKA ZA KAWAIDA ZA MUUMINI
+            response = await fetch(
+                'https://kms-api-f5rm.onrender.com/api/offerings',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        category: 'Muumini',
+                        memberId: mId,
+                        memberName: muumini.jina,
+                        mchangoType: selectedVal,
+                        date: tarehe,
+                        amount: kiasi
+                    })
+                }
+            );
+        }
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindikana kuhifadhi sadaka.');
+        }
+
+        // SOMA UPYA AHADI KUTOKA MONGODB
+       await sadakaLoadMuuminiPledgesFromMongoDB();
+await sadakaLoadMuuminiOfferingsFromMongoDB();
+await sadakaLoadEntityTargetsFromMongoDB();
+
+document.getElementById('m-kiasi').value = '';
+
+        refreshMuuminiDropdownAndTable();
+
+        alert('Sadaka imehifadhiwa kikamilifu!');
+
+    } catch (error) {
+        console.error('HITILAFU YA KUHIFADHI SADAKA:', error);
+        alert(error.message);
+    }
+}
+
+        function renderMuuminiHistoryTable() {
+            const currentYM = new Date().toISOString().slice(0, 7);
+const tbody = document.getElementById('m-history-table-body');
+tbody.innerHTML = '';
+
+const selectedMemberId = document.getElementById('m-selected-id').value;
+
+const monthly = db.muuminiHistory.filter(h =>
+    h.tarehe.startsWith(currentYM) &&
+    String(h.muuminiId) === String(selectedMemberId)
+);
+            if (monthly.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b;">Hakuna sadaka za waumini zilizorekodiwa mwezi huu.</td></tr>`;
+                return;
+            }
+            monthly.forEach(h => {
+    const aina = h.ainaRekodi === 'Kampeni ya Mchango'
+        ? `${h.aina} <span class="badge badge-ongoing">Kampeni</span>`
+        : `${h.aina} <span class="badge">Sadaka ya Kawaida</span>`;
+
+    tbody.innerHTML += `<tr>
+        <td>${h.tarehe}</td>
+        <td>${h.muuminiJina}</td>
+        <td>${aina}</td>
+        <td>${formatTZS(h.kiasi)}</td>
+    </tr>`;
+});
+        }
+
+        function searchJumuia(query) {
+            const list = document.getElementById('j-search-results');
+            if (!query.trim()) { list.style.display = 'none'; return; }
+            const matches = db.jumuia.filter(j => j.jina.toLowerCase().includes(query.toLowerCase()));
+            list.innerHTML = '';
+            if (matches.length > 0) {
+                matches.forEach(j => {
+                    const div = document.createElement('div');
+                    div.className = 'search-item';
+                    div.innerHTML = `<strong>${j.jina}</strong>`;
+                    div.onclick = () => {
+                        document.getElementById('j-search-input').value = j.jina;
+                        document.getElementById('j-selected-id').value = j.id;
+                        list.style.display = 'none';
+                        refreshJumuiaDropdown();
+                    };
+                    list.appendChild(div);
+                });
+                list.style.display = 'block';
+            } else {
+                list.innerHTML = `<div class="search-item">Hakuna jumuia iliyopatikana</div>`;
+                list.style.display = 'block';
+            }
+        }
+
+
+async function sadakaLoadMuuminiOfferingsFromMongoDB() {
+    try {
+        const response = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/offerings?category=Muumini'
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Imeshindikana kupata historia ya sadaka.'
+            );
+        }
+
+        db.muuminiHistory = (result.offerings || []).map(item => ({
+    id: item._id,
+    muuminiId: item.memberId?._id || item.memberId,
+    tarehe: item.date,
+    muuminiJina: item.memberName || '',
+    aina: item.mchangoType || '',
+    kiasi: Number(item.amount || 0),
+
+    contributionTypeId: item.contributionTypeId?._id || item.contributionTypeId || null,
+    campaignId: item.campaignId?._id || item.campaignId || null,
+
+    ainaRekodi: (
+        item.contributionTypeId || item.campaignId
+    ) ? 'Kampeni ya Mchango' : 'Sadaka ya Kawaida'
+}));
+
+        renderMuuminiHistoryTable();
+
+        console.log(
+            'Historia ya Sadaka za Waumini kutoka MongoDB:',
+            db.muuminiHistory
+        );
+
+    } catch (error) {
+        console.error('HITILAFU YA KUSOMA HISTORIA:', error);
+        alert(error.message);
+    }
+}
+
+
+        function openJumuiaSadakaModal() {
+            sadakaOpenMchangoModal('JUMUIA');
+        }
+
+function refreshJumuiaDropdown() {
+    const jId = document.getElementById('j-selected-id').value;
+    const select = document.getElementById('j-aina-sadaka');
+
+    select.innerHTML = `<option value="Sadaka ya Jumuia">Sadaka ya Jumuia</option>`;
+
+    db.jumuiaTargets
+        .filter(t =>
+            String(t.entityId) === String(jId) &&
+            t.isActive !== false &&
+            t.kilicholipwa < t.lengo
+        )
+        .forEach(t => {
+            select.add(new Option(t.jina, t.id));
+        });
+
+    handleJumuiaSadakaChange();
+}
+        function handleJumuiaSadakaChange() {
+            const val = document.getElementById('j-aina-sadaka').value;
+            const box = document.getElementById('j-target-box');
+            const target = db.jumuiaTargets.find(t => t.id === val);
+            if (target) {
+                document.getElementById('j-info-lengo').innerText = formatTZS(target.lengo);
+                document.getElementById('j-info-kilicholipwa').innerText = formatTZS(target.kilicholipwa);
+                document.getElementById('j-info-baki').innerText = formatTZS(Math.max(0, target.lengo - target.kilicholipwa));
+                box.style.display = 'grid';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+   
+async function saveJumuiaSadaka(e) {
+    e.preventDefault();
+
+    const jId = document.getElementById('j-selected-id').value;
+    const selectedVal = document.getElementById('j-aina-sadaka').value;
+    const kiasi = Number(document.getElementById('j-kiasi').value);
+    const tarehe = document.getElementById('j-tarehe').value;
+
+    if (!jId) {
+        alert('Tafadhali chagua Jumuia kwanza!');
+        return;
+    }
+
+    const jumuia = db.jumuia.find(j => String(j.id) === String(jId));
+
+    if (!jumuia || !selectedVal || !Number.isFinite(kiasi) || kiasi <= 0 || !tarehe) {
+        alert('Tafadhali jaza taarifa zote kwa usahihi.');
+        return;
+    }
+
+    // Tambua kama ni mchango wenye lengo maalum
+    const target = db.jumuiaTargets.find(t => String(t.id) === String(selectedVal));
+
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/offerings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                category: 'Jumuia',
+                ownerId: jId,
+                ownerName: jumuia.jina,
+                memberId: null,
+                memberName: '',
+                mchangoType: target ? target.jina : selectedVal,
+                contributionTypeId: target ? target.id : null,
+                date: tarehe,
+                amount: kiasi,
+                collector: '',
+                method: ''
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindikana kuhifadhi Sadaka ya Jumuia.');
+        }
+
+        await sadakaLoadJumuiaHistoryFromMongoDB();
+        await sadakaLoadEntityTargetsFromMongoDB();
+
+        document.getElementById('j-kiasi').value = '';
+
+        refreshJumuiaDropdown();
+        renderJumuiaHistoryTable();
+
+        alert('Sadaka ya Jumuia imehifadhiwa MongoDB kikamilifu!');
+
+    } catch (error) {
+        console.error('Hitilafu ya kuhifadhi Sadaka ya Jumuia:', error);
+        alert(error.message);
+    }
+}
+
+
+async function sadakaLoadJumuiaHistoryFromMongoDB() {
+    try {
+        const response = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/offerings?category=Jumuia'
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindikana kupata historia ya Jumuia.');
+        }
+
+        db.jumuiaHistory = (result.offerings || []).map(item => ({
+            id: item._id,
+            tarehe: item.date,
+            jumuiaJina: item.ownerName || '',
+            aina: item.mchangoType || '',
+            kiasi: Number(item.amount || 0)
+        }));
+
+        renderJumuiaHistoryTable();
+
+        console.log('Historia ya Jumuia kutoka MongoDB:', db.jumuiaHistory);
+
+    } catch (error) {
+        console.error('Hitilafu ya kusoma historia ya Jumuia:', error);
+        alert(error.message);
+    }
+}
+
+async function sadakaLoadIdaraHistoryFromMongoDB() {
+    try {
+        const response = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/offerings?category=Idara'
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindikana kupata historia ya Idara.');
+        }
+
+        db.idaraHistory = (result.offerings || []).map(item => ({
+            id: item._id,
+            tarehe: item.date,
+            idaraJina: item.ownerName || '',
+            aina: item.mchangoType || '',
+            kiasi: Number(item.amount || 0),
+            leader: item.collector || '-'
+        }));
+
+        renderIdaraHistoryTable();
+
+    } catch (error) {
+        console.error('Hitilafu ya kusoma historia ya Idara:', error);
+        alert(error.message);
+    }
+}
+
+
+async function sadakaLoadVikundiHistoryFromMongoDB() {
+    try {
+        const response = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/offerings?category=Kikundi'
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Imeshindikana kupata historia ya Vikundi.');
+        }
+
+        db.vikundiHistory = (result.offerings || []).map(item => ({
+            id: item._id,
+            tarehe: item.date,
+            kikundiJina: item.ownerName || '',
+            aina: item.mchangoType || '',
+            kiasi: Number(item.amount || 0),
+            leader: item.collector || '-'
+        }));
+
+        renderVikundiHistoryTable();
+
+    } catch (error) {
+        console.error('Hitilafu ya kusoma historia ya Vikundi:', error);
+        alert(error.message);
+    }
+}
+        function renderJumuiaHistoryTable() {
+            const currentYM = new Date().toISOString().slice(0, 7);
+            const tbody = document.getElementById('j-history-table-body');
+            tbody.innerHTML = '';
+            const monthly = db.jumuiaHistory.filter(h => h.tarehe.startsWith(currentYM));
+            if (monthly.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b;">Hakuna sadaka za jumuia zilizorekodiwa mwezi huu.</td></tr>`;
+                return;
+            }
+            monthly.forEach(h => { tbody.innerHTML += `<tr><td>${h.tarehe}</td><td>${h.jumuiaJina}</td><td>${h.aina}</td><td>${formatTZS(h.kiasi)}</td></tr>`; });
+        }
+
+        function searchIdara(query) {
+            const list = document.getElementById('sadakaSearchIdaraResults');
+            if (!query.trim()) { list.style.display = 'none'; return; }
+            const matches = db.idaraList.filter(i => i.jina.toLowerCase().includes(query.toLowerCase()));
+            list.innerHTML = '';
+            if (matches.length > 0) {
+                matches.forEach(idara => {
+                    const div = document.createElement('div');
+                    div.className = 'search-item';
+                    div.innerHTML = `<strong>${idara.jina}</strong>`;
+                    div.onclick = () => {
+                        document.getElementById('sadakaSearchIdaraInput').value = idara.jina;
+                        document.getElementById('sadakaIdaraSelect').value = idara.id;
+                        document.getElementById('sadakaIName').innerText = idara.jina;
+                        document.getElementById('sadakaIdaraCard').style.display = 'block';
+                        list.style.display = 'none';
+                        refreshIdaraDropdown();
+                    };
+                    list.appendChild(div);
+                });
+                list.style.display = 'block';
+            } else {
+                list.innerHTML = `<div class="search-item">Hakuna idara iliyopatikana</div>`;
+                list.style.display = 'block';
+            }
+        }
+
+function refreshIdaraDropdown() {
+    const idaraId = document.getElementById('sadakaIdaraSelect').value;
+    const select = document.getElementById('sadakaIdaraMchangoType');
+
+    select.innerHTML = `<option value="Sadaka ya Kawaida ya Idara">Sadaka ya Kawaida ya Idara</option>`;
+
+    db.idaraTargets
+        .filter(t =>
+            String(t.entityId) === String(idaraId) &&
+            t.isActive !== false &&
+            t.kilicholipwa < t.lengo
+        )
+        .forEach(t => {
+            select.add(new Option(t.jina, t.id));
+        });
+
+    handleIdaraMchangoChange();
+}
+        function handleIdaraMchangoChange() {
+            const val = document.getElementById('sadakaIdaraMchangoType').value;
+            const box = document.getElementById('sadakaIdaraTargetPaymentSection');
+            const target = db.idaraTargets.find(t => t.id === val);
+            if (target) {
+                document.getElementById('sadakaIdaraTargetAmount').value = target.lengo;
+                document.getElementById('sadakaIdaraPaidAmount').value = target.kilicholipwa;
+                document.getElementById('sadakaIdaraRemainingBalance').value = Math.max(0, target.lengo - target.kilicholipwa);
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+async function saveIdaraSadaka(e) {
+    e.preventDefault();
+
+    const idaraId = document.getElementById('sadakaIdaraSelect').value;
+    if (!idaraId) {
+        alert('Tafadhali tafuta na uchague Idara kwanza!');
+        return;
+    }
+
+    const idaraObj = db.idaraList.find(
+        i => String(i.id) === String(idaraId)
+    );
+
+    if (!idaraObj) {
+        alert('Idara iliyochaguliwa haijapatikana!');
+        return;
+    }
+
+    const selectedVal = document.getElementById('sadakaIdaraMchangoType').value;
+    const kiasi = Number(document.getElementById('sadakaIdaraAmount').value);
+    const tarehe = document.getElementById('sadakaIdaraDate').value;
+    const leader = document.getElementById('sadakaIdaraLeader').value || '-';
+
+    if (!selectedVal || !tarehe || !Number.isFinite(kiasi) || kiasi <= 0) {
+        alert('Tafadhali jaza taarifa zote na kiasi sahihi!');
+        return;
+    }
+
+    const target = db.idaraTargets.find(
+        t => String(t.id) === String(selectedVal)
+    );
+
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/offerings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                category: 'Idara',
+                ownerId: idaraObj.id,
+                ownerName: idaraObj.jina,
+                mchangoType: target ? target.jina : selectedVal,
+                contributionTypeId: target ? target.id : undefined,
+                date: tarehe,
+                amount: kiasi,
+                collector: leader
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Imeshindikana kuhifadhi sadaka.');
+        }
+
+        await sadakaLoadIdaraHistoryFromMongoDB();
+
+        await sadakaLoadEntityTargetsFromMongoDB();
+
+        document.getElementById('sadakaIdaraAmount').value = '';
+        document.getElementById('sadakaIdaraLeader').value = '';
+
+        refreshIdaraDropdown();
+        renderIdaraHistoryTable();
+
+        alert('Sadaka ya Idara imehifadhiwa MongoDB kikamilifu!');
+
+    } catch (error) {
+        console.error('Hitilafu ya kuhifadhi sadaka ya Idara:', error);
+        alert('Sadaka haijahifadhiwa: ' + error.message);
+    }
+}
+       
+function renderIdaraHistoryTable() {
+            const tbody = document.getElementById('sadakaIdaraHistoryBody');
+            if (db.idaraHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #888;">Hakuna michango ya idara iliyowasilishwa.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = '';
+            db.idaraHistory.forEach(h => {
+                tbody.innerHTML += `<tr><td>${h.tarehe}</td><td>${h.idaraJina}</td><td>${h.aina}</td><td>${formatTZS(h.kiasi)}</td><td>${h.leader}</td></tr>`;
+            });
+        }
+
+        function searchKikundi(query) {
+            const list = document.getElementById('sadakaSearchKikundiResults');
+            if (!query.trim()) { list.style.display = 'none'; return; }
+            const matches = db.vikundiList.filter(k => k.jina.toLowerCase().includes(query.toLowerCase()));
+            list.innerHTML = '';
+            if (matches.length > 0) {
+                matches.forEach(kikundi => {
+                    const div = document.createElement('div');
+                    div.className = 'search-item';
+                    div.innerHTML = `<strong>${kikundi.jina}</strong>`;
+                    div.onclick = () => {
+                        document.getElementById('sadakaSearchKikundiInput').value = kikundi.jina;
+                        document.getElementById('sadakaKikundiSelect').value = kikundi.id;
+                        document.getElementById('sadakaKName').innerText = kikundi.jina;
+                        document.getElementById('sadakaKikundiCard').style.display = 'block';
+                        list.style.display = 'none';
+                        refreshKikundiDropdown();
+                    };
+                    list.appendChild(div);
+                });
+                list.style.display = 'block';
+            } else {
+                list.innerHTML = `<div class="search-item">Hakuna kikundi kilichopatikana</div>`;
+                list.style.display = 'block';
+            }
+        }
+function refreshKikundiDropdown() {
+    const kikundiId = document.getElementById('sadakaKikundiSelect').value;
+    const select = document.getElementById('sadakaKikundiMchangoType');
+
+    select.innerHTML = `<option value="Sadaka ya Kikundi">Sadaka ya Kikundi</option>`;
+
+    db.vikundiTargets
+        .filter(t =>
+            String(t.entityId) === String(kikundiId) &&
+            t.isActive !== false &&
+            t.kilicholipwa < t.lengo
+        )
+        .forEach(t => {
+            select.add(new Option(t.jina, t.id));
+        });
+
+    handleKikundiMchangoChange();
+}
+        function handleKikundiMchangoChange() {
+            const val = document.getElementById('sadakaKikundiMchangoType').value;
+            const box = document.getElementById('sadakaKikundiTargetPaymentSection');
+            const target = db.vikundiTargets.find(t => t.id === val);
+            if (target) {
+                document.getElementById('sadakaKikundiTargetAmount').value = target.lengo;
+                document.getElementById('sadakaKikundiPaidAmount').value = target.kilicholipwa;
+                document.getElementById('sadakaKikundiRemainingBalance').value = Math.max(0, target.lengo - target.kilicholipwa);
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+async function saveKikundiSadaka(e) {
+    e.preventDefault();
+
+    const kikundiId = document.getElementById('sadakaKikundiSelect').value;
+
+    if (!kikundiId) {
+        alert('Tafadhali tafuta na uchague Kikundi kwanza!');
+        return;
+    }
+
+    const kikundiObj = db.vikundiList.find(
+        k => String(k.id) === String(kikundiId)
+    );
+
+    if (!kikundiObj) {
+        alert('Kikundi kilichochaguliwa hakijapatikana!');
+        return;
+    }
+
+    const selectedVal = document.getElementById('sadakaKikundiMchangoType').value;
+    const kiasi = Number(document.getElementById('sadakaKikundiAmount').value);
+    const tarehe = document.getElementById('sadakaKikundiDate').value;
+    const leader = document.getElementById('sadakaKikundiLeader').value || '-';
+
+    if (!selectedVal || !tarehe || !Number.isFinite(kiasi) || kiasi <= 0) {
+        alert('Tafadhali jaza taarifa zote na kiasi sahihi!');
+        return;
+    }
+
+    const target = db.vikundiTargets.find(
+        t => String(t.id) === String(selectedVal)
+    );
+
+    try {
+        const response = await fetch('https://kms-api-f5rm.onrender.com/api/offerings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                category: 'Kikundi',
+                ownerId: kikundiObj.id,
+                ownerName: kikundiObj.jina,
+                mchangoType: target ? target.jina : selectedVal,
+                contributionTypeId: target ? target.id : undefined,
+                date: tarehe,
+                amount: kiasi,
+                collector: leader
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Imeshindikana kuhifadhi sadaka.');
+        }
+
+        await sadakaLoadVikundiHistoryFromMongoDB();
+
+        await sadakaLoadEntityTargetsFromMongoDB();
+
+        document.getElementById('sadakaKikundiAmount').value = '';
+        document.getElementById('sadakaKikundiLeader').value = '';
+
+        refreshKikundiDropdown();
+        renderVikundiHistoryTable();
+
+        alert('Sadaka ya Kikundi imehifadhiwa kikamilifu!');
+
+    } catch (error) {
+        console.error('Hitilafu ya kuhifadhi sadaka ya Kikundi:', error);
+        alert('Sadaka haijahifadhiwa: ' + error.message);
+    }
+}
+ 
+function renderVikundiHistoryTable() {
+            const tbody = document.getElementById('sadakaKikundiHistoryBody');
+            if (db.vikundiHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #888;">Hakuna michango ya vikundi iliyowasilishwa.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = '';
+            db.vikundiHistory.forEach(h => {
+                tbody.innerHTML += `<tr><td>${h.tarehe}</td><td>${h.kikundiJina}</td><td>${h.aina}</td><td>${formatTZS(h.kiasi)}</td><td>${h.leader}</td></tr>`;
+            });
+        }
+
+        function sadakaOpenMchangoModal(type) {
+            activeEntityModalContext = type;
+            let entityId = '', entityName = '', label = '';
+
+            if (type === 'JUMUIA') {
+                entityId = document.getElementById('j-selected-id').value;
+                if (!entityId) { alert('Tafadhali tafuta na uchague Jumuia kwanza!'); return; }
+                entityName = db.jumuia.find(j => j.id === entityId).jina;
+                label = 'Jumuia:';
+            } else if (type === 'IDARA') {
+                entityId = document.getElementById('sadakaIdaraSelect').value;
+                if (!entityId) { alert('Tafadhali tafuta na uchague Idara kwanza!'); return; }
+                entityName = db.idaraList.find(i => i.id === entityId).jina;
+                label = 'Idara:';
+            } else if (type === 'VIKUNDI') {
+                entityId = document.getElementById('sadakaKikundiSelect').value;
+                if (!entityId) { alert('Tafadhali tafuta na uchague Kikundi kwanza!'); return; }
+                entityName = db.vikundiList.find(k => k.id === entityId).jina;
+                label = 'Kikundi:';
+            }
+
+            document.getElementById('modal-entity-label').innerText = label;
+            document.getElementById('modal-entity-name').innerText = entityName;
+            document.getElementById('modal-entity-fufua-btn').onclick = () => openFufuaModal(type.toLowerCase());
+            document.getElementById('modal-entity-sadaka').style.display = 'flex';
+        }
+
+ 
+async function saveEntityNewTarget(e) {
+    e.preventDefault();
+
+    const jina = document.getElementById('new-entity-target-name').value.trim();
+    const lengo = Number(document.getElementById('new-entity-target-amount').value);
+
+    if (!jina || !Number.isFinite(lengo) || lengo <= 0) {
+        alert('Tafadhali ingiza jina na lengo sahihi.');
+        return;
+    }
+
+    let category = '';
+    let entityId = '';
+    let entityName = '';
+
+    if (activeEntityModalContext === 'JUMUIA') {
+        entityId = document.getElementById('j-selected-id').value;
+        const entity = db.jumuia.find(x => String(x.id) === String(entityId));
+        category = 'JUMUIA';
+        entityName = entity?.jina || '';
+
+    } else if (activeEntityModalContext === 'IDARA') {
+        entityId = document.getElementById('sadakaIdaraSelect').value;
+        const entity = db.idaraList.find(x => String(x.id) === String(entityId));
+        category = 'IDARA';
+        entityName = entity?.jina || '';
+
+    } else if (activeEntityModalContext === 'VIKUNDI') {
+        entityId = document.getElementById('sadakaKikundiSelect').value;
+        const entity = db.vikundiList.find(x => String(x.id) === String(entityId));
+        category = 'VIKUNDI';
+        entityName = entity?.jina || '';
+
+    } else if (activeEntityModalContext === 'MUUMINI') {
+        entityId = document.getElementById('m-selected-id').value;
+
+        const muumini = db.waumini.find(
+            m => String(m.id) === String(entityId)
+        );
+
+        category = 'MUUMINI';
+        entityName = muumini?.jina || '';
+    }
+
+    if (!category || !entityId || !entityName) {
+        alert('Tafadhali chagua kundi au Muumini husika kwanza.');
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            'https://kms-api-f5rm.onrender.com/api/contribution-types',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${sessionStorage.getItem('adminToken')}`
+                },
+                body: JSON.stringify({
+                    title: jina,
+                    target: lengo,
+                    category: category,
+                    ownerId: entityId,
+                    ownerName: entityName
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Imeshindikana kuhifadhi lengo.'
+            );
+        }
+
+        await sadakaLoadEntityTargetsFromMongoDB();
+
+        if (category === 'JUMUIA') {
+            refreshJumuiaDropdown();
+
+        } else if (category === 'IDARA') {
+            refreshIdaraDropdown();
+
+        } else if (category === 'VIKUNDI') {
+            refreshKikundiDropdown();
+
+        } else if (category === 'MUUMINI') {
+            refreshMuuminiDropdownAndTable();
+        }
+
+        document.getElementById('new-entity-target-name').value = '';
+        document.getElementById('new-entity-target-amount').value = '';
+
+        closeModal('modal-entity-sadaka');
+
+        alert('Mchango wa kampeni umehifadhiwa kikamilifu.');
+
+    } catch (error) {
+        console.error('Hitilafu ya kuhifadhi lengo:', error);
+        alert(error.message);
+    }
+}
+ function openFufuaModal(context) {
+    currentFufuaContext = context;
+
+    const tbody = document.getElementById('fufua-table-body');
+    tbody.innerHTML = '';
+
+    let completedItems = [];
+
+    if (context === 'muumini') {
+        const mId = String(
+            document.getElementById('m-selected-id').value
+        );
+
+        // Kampeni za Muumini zilizokamilika
+        const completedCampaigns = (db.muuminiTargets || [])
+            .filter(t =>
+                String(t.entityId) === mId &&
+                Number(t.kilicholipwa) >= Number(t.lengo)
+            )
+            .map(t => ({
+                ...t,
+                itemType: 'campaign'
+            }));
+
+        // Ahadi za Muumini zilizokamilika
+        const completedPledges = (db.muuminiPledges || [])
+            .filter(p =>
+                String(p.muuminiId) === mId &&
+                p.status === 'Imekamilika'
+            )
+            .map(p => ({
+                ...p,
+                itemType: 'pledge'
+            }));
+
+        completedItems = [
+            ...completedCampaigns,
+            ...completedPledges
+        ];
+
+    } else if (context === 'jumuia') {
+
+        const jId = String(
+            document.getElementById('j-selected-id').value
+        );
+
+        completedItems = db.jumuiaTargets.filter(t =>
+            String(t.entityId) === jId &&
+            Number(t.kilicholipwa) >= Number(t.lengo)
+        );
+
+    } else if (context === 'idara') {
+
+        const idaraId = String(
+            document.getElementById('sadakaIdaraSelect').value
+        );
+
+        completedItems = db.idaraTargets.filter(t =>
+            String(t.entityId) === idaraId &&
+            Number(t.kilicholipwa) >= Number(t.lengo)
+        );
+
+    } else if (context === 'vikundi') {
+
+        const kikundiId = String(
+            document.getElementById('sadakaKikundiSelect').value
+        );
+
+        completedItems = db.vikundiTargets.filter(t =>
+            String(t.entityId) === kikundiId &&
+            Number(t.kilicholipwa) >= Number(t.lengo)
+        );
+    }
+
+    if (completedItems.length === 0) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" style="text-align:center; color:#64748b;">
+                    Hakuna sadaka/michango iliyokamilika kwa sasa.
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        completedItems.forEach(item => {
+
+            const lengoAwali =
+                item.itemType === 'pledge'
+                    ? item.ahadi
+                    : item.lengo;
+
+            const itemType = item.itemType || 'campaign';
+
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${item.jina}</strong></td>
+
+                    <td>${formatTZS(lengoAwali)}</td>
+
+                    <td>
+                        <input
+                            type="number"
+                            id="fufua-input-${item.id}"
+                            placeholder="Ingiza kiasi kipya..."
+                            min="1"
+                            style="padding:6px; width:130px; border:1px solid #cbd5e1; border-radius:4px;"
+                        >
+                    </td>
+
+                    <td>
+                        <button
+                            type="button"
+                            class="btn-fufua"
+                            onclick="anzishaUpya('${item.id}', '${itemType}')"
+                        >
+                            Anzisha
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    document.getElementById('modal-fufua').style.display = 'flex';
+}
+async function anzishaUpya(itemId, itemType = 'campaign') {
+    const input = document.getElementById(`fufua-input-${itemId}`);
+    const kiasiKipya = Number(input?.value);
+
+    if (!Number.isFinite(kiasiKipya) || kiasiKipya <= 0) {
+        alert('Tafadhali ingiza kiasi kipya kwanza kabla ya kuanzisha!');
+        return;
+    }
+
+    try {
+        let endpoint = '';
+        let successMessage = '';
+
+        // MUUMINI: AHADI
+        if (
+            currentFufuaContext === 'muumini' &&
+            itemType === 'pledge'
+        ) {
+            endpoint = `https://kms-api-f5rm.onrender.com/api/pledges/${itemId}/activate`;
+
+            successMessage =
+                'Ahadi ya Muumini imeanzishwa tena. Historia ya awali imehifadhiwa.';
+
+        } else {
+
+            // KAMPENI ZA MUUMINI, JUMUIA, IDARA NA VIKUNDI
+            endpoint = `https://kms-api-f5rm.onrender.com/api/contribution-types/${itemId}/activate`;
+
+            successMessage =
+                'Kampeni imeanzishwa tena kwa lengo jipya. Historia ya awali imehifadhiwa.';
+        }
+
+        const response = await fetch(endpoint, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${sessionStorage.getItem('adminToken')}`
+            },
+            body: JSON.stringify({
+                target: kiasiKipya
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Imeshindikana kuanzisha upya.'
+            );
+        }
+
+        // PAKIA UPYA TAARIFA ZA MONGODB
+        if (
+            currentFufuaContext === 'muumini' &&
+            itemType === 'pledge'
+        ) {
+            await sadakaLoadMuuminiPledgesFromMongoDB();
+
+            refreshMuuminiDropdownAndTable();
+
+        } else {
+
+            await sadakaLoadEntityTargetsFromMongoDB();
+
+            if (currentFufuaContext === 'muumini') {
+                refreshMuuminiDropdownAndTable();
+
+            } else if (currentFufuaContext === 'jumuia') {
+                refreshJumuiaDropdown();
+
+            } else if (currentFufuaContext === 'idara') {
+                refreshIdaraDropdown();
+
+            } else if (currentFufuaContext === 'vikundi') {
+                refreshKikundiDropdown();
+            }
+        }
+
+        closeModal('modal-fufua');
+        closeModal('modal-entity-sadaka');
+
+        alert(successMessage);
+
+    } catch (error) {
+        console.error('HITILAFU YA KUFUFUA KAMPENI:', error);
+
+        alert(
+            error.message ||
+            'Hitilafu imetokea wakati wa kufufua kampeni.'
+        );
+    }
+}
+</script>
+</body>
+</html>

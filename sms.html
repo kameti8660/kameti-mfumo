@@ -1,0 +1,1773 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS za Washarika - KKKT KAMETI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="auth.js"></script>
+
+    <style>
+        :root {
+            --sms-primary: #003366;
+            --sms-blue: #1e88e5;
+            --sms-bg: #f4f7fb;
+            --sms-white: #fff;
+            --sms-text: #263445;
+            --sms-muted: #8492a6;
+            --sms-border: #e5eaf1;
+            --sms-green: #16a36a;
+            --sms-red: #e05252;
+            --sms-radius: 13px;
+            --sms-shadow: 0 5px 20px rgba(20, 45, 75, .06);
+        }
+
+        .sms-page {
+            padding: 25px;
+            background: var(--sms-bg);
+            min-height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--sms-text);
+        }
+
+        .sms-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 23px;
+            flex-wrap: wrap;
+        }
+
+        .sms-heading h2 {
+            color: var(--sms-primary);
+            font-size: 23px;
+            margin: 0 0 6px;
+            font-weight: 800;
+        }
+
+        .sms-heading p {
+            color: var(--sms-muted);
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .sms-compose-btn {
+            background: var(--sms-primary);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 19px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .sms-compose-btn:hover {
+            background: var(--sms-blue);
+        }
+
+        /* SUMMARY CARDS */
+        .sms-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .sms-stat-card {
+            background: white;
+            border: 1px solid var(--sms-border);
+            border-radius: var(--sms-radius);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--sms-shadow);
+        }
+
+        .sms-stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            background: #eaf3ff;
+            color: var(--sms-blue);
+            flex-shrink: 0;
+        }
+
+        .sms-stat-card:nth-child(2) .sms-stat-icon {
+            background: #e8f8f0;
+            color: var(--sms-green);
+        }
+
+        .sms-stat-card:nth-child(3) .sms-stat-icon {
+            background: #fff4e5;
+            color: #e99a22;
+        }
+
+        .sms-stat-card:nth-child(4) .sms-stat-icon {
+            background: #f1edff;
+            color: #8262d9;
+        }
+
+        .sms-stat-card small {
+            color: var(--sms-muted);
+            font-size: 11px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .sms-stat-card strong {
+            font-size: 22px;
+            color: var(--sms-primary);
+        }
+
+        /* MAIN SMS PANEL */
+        .sms-panel {
+            background: white;
+            border: 1px solid var(--sms-border);
+            border-radius: var(--sms-radius);
+            box-shadow: var(--sms-shadow);
+            overflow: hidden;
+        }
+
+        .sms-tabs {
+            display: flex;
+            gap: 25px;
+            padding: 0 22px;
+            border-bottom: 1px solid var(--sms-border);
+            overflow-x: auto;
+        }
+
+        .sms-tab {
+            background: transparent;
+            border: none;
+            padding: 17px 3px;
+            color: var(--sms-muted);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .sms-tab.active {
+            color: var(--sms-primary);
+            border-bottom-color: var(--sms-blue);
+        }
+
+        .sms-tab span {
+            background: #edf3fa;
+            color: var(--sms-primary);
+            padding: 3px 7px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        .sms-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sms-search {
+            position: relative;
+            width: 280px;
+            max-width: 100%;
+        }
+
+        .sms-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--sms-muted);
+        }
+
+        .sms-search input {
+            width: 100%;
+            padding: 11px 12px 11px 36px;
+            border: 1px solid var(--sms-border);
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+
+        .sms-search input:focus,
+        .sms-form-control:focus {
+            border-color: var(--sms-blue);
+        }
+
+        .sms-filter {
+            padding: 10px 13px;
+            border: 1px solid var(--sms-border);
+            border-radius: 8px;
+            background: white;
+            color: var(--sms-text);
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        /* MESSAGE LIST */
+        .sms-message-list {
+            border-top: 1px solid var(--sms-border);
+        }
+
+        .sms-message {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 22px;
+            border-bottom: 1px solid #f0f2f6;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .sms-message:hover {
+            background: #f8fbff;
+        }
+
+        .sms-message.unread {
+            background: #f5f9ff;
+        }
+
+        .sms-avatar {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 50%;
+            background: #e5efff;
+            color: var(--sms-primary);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .sms-message-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sms-message-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .sms-message-top strong {
+            font-size: 13px;
+            color: var(--sms-primary);
+        }
+
+        .sms-message-top small {
+            color: var(--sms-muted);
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .sms-message-info p {
+            font-size: 12px;
+            color: #748195;
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sms-unread-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--sms-blue);
+            border-radius: 50%;
+        }
+
+        .sms-empty {
+            text-align: center;
+            padding: 55px 15px;
+            color: var(--sms-muted);
+        }
+
+        .sms-empty i {
+            font-size: 35px;
+            margin-bottom: 12px;
+            color: #b9c7d8;
+        }
+
+        .sms-empty p {
+            font-size: 13px;
+        }
+
+        /* COMPOSE FORM */
+        .sms-compose-area {
+            padding: 25px;
+            display: none;
+        }
+
+        .sms-compose-area.show {
+            display: block;
+        }
+
+        .sms-compose-area h3 {
+            color: var(--sms-primary);
+            font-size: 17px;
+            margin: 0 0 20px;
+        }
+
+        .sms-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .sms-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 17px;
+        }
+
+        .sms-form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .sms-form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--sms-primary);
+        }
+
+        .sms-form-control {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid var(--sms-border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            background: white;
+        }
+
+        .sms-member-results {
+            width: 100%;
+            max-height: 220px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid var(--sms-border);
+            border-radius: 8px;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .sms-member-result {
+            display: block;
+            width: 100%;
+            padding: 11px 12px;
+            border: none;
+            border-bottom: 1px solid var(--sms-border);
+            background: white;
+            text-align: left;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .sms-member-result:hover {
+            background: var(--sms-bg);
+        }
+        textarea.sms-form-control {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .sms-counter {
+            text-align: right;
+            color: var(--sms-muted);
+            font-size: 11px;
+        }
+
+        .sms-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .sms-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .sms-btn-primary {
+            background: var(--sms-primary);
+            color: white;
+        }
+
+        .sms-btn-light {
+            background: #edf1f6;
+            color: var(--sms-text);
+        }
+
+        /* MESSAGE DETAIL MODAL */
+        .sms-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 45, .58);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .sms-modal-overlay.show {
+            display: flex;
+        }
+
+        .sms-modal {
+            width: 100%;
+            max-width: 540px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sms-modal-header {
+            background: var(--sms-primary);
+            color: white;
+            padding: 18px 21px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sms-modal-header h3 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .sms-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        .sms-modal-body {
+            padding: 22px;
+            overflow-y: auto;
+        }
+
+        .sms-detail-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--sms-muted);
+            font-size: 11px;
+            margin-bottom: 17px;
+        }
+
+        .sms-detail-message {
+            background: #f2f6fb;
+            padding: 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--sms-text);
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .sms-modal-body h4 {
+            font-size: 12px;
+            color: var(--sms-primary);
+            margin-bottom: 10px;
+        }
+
+        .sms-toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #183d61;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 9px;
+            font-size: 12px;
+            z-index: 10000;
+            display: none;
+            box-shadow: var(--sms-shadow);
+        }
+
+        .sms-toast.show {
+            display: block;
+        }
+
+        @media(max-width: 950px) {
+            .sms-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sms-page {
+                padding: 14px;
+            }
+
+            .sms-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .sms-stat-card {
+                padding: 12px;
+                gap: 9px;
+            }
+
+            .sms-stat-icon {
+                width: 37px;
+                height: 37px;
+                font-size: 15px;
+            }
+
+            .sms-stat-card strong {
+                font-size: 18px;
+            }
+
+            .sms-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sms-form-group.full {
+                grid-column: auto;
+            }
+
+            .sms-message {
+                padding: 13px;
+            }
+
+            .sms-tabs {
+                gap: 17px;
+                padding: 0 14px;
+            }
+        }
+    
+/* ===== PROFESSIONAL SMS CONVERSATION MODAL ===== */
+
+.sms-modal {
+    width: calc(100% - 40px) !important;
+    max-width: 900px !important;
+    height: 82vh !important;
+    max-height: 900px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+}
+
+.sms-modal-header {
+    flex: 0 0 auto;
+    padding: 20px 26px !important;
+    background: linear-gradient(135deg, #073763, #07549a) !important;
+}
+
+.sms-modal-header h3 {
+    font-size: 17px !important;
+    font-weight: 700;
+}
+
+.sms-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    padding: 18px 24px 0 !important;
+    background: #f5f8fc;
+}
+
+.sms-detail-meta {
+    flex: 0 0 auto;
+    padding: 12px 16px;
+    margin-bottom: 12px !important;
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    border-radius: 12px;
+    font-size: 12px !important;
+}
+
+#detailSender {
+    color: #123b62;
+    font-weight: 700;
+}
+
+#detailDate {
+    color: #78899b;
+}
+
+.sms-detail-message {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    padding: 16px 18px !important;
+    margin: 0 !important;
+    background: #edf2f8 !important;
+    border: 1px solid #e1e8f0;
+    border-radius: 14px 14px 0 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #aab9c9 transparent;
+}
+
+.sms-chat-row {
+    display: flex;
+    width: 100%;
+}
+
+.sms-chat-member {
+    justify-content: flex-start;
+}
+
+.sms-chat-admin {
+    justify-content: flex-end;
+}
+
+.sms-chat-bubble {
+    max-width: 76%;
+    min-width: 180px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    box-shadow: 0 2px 7px rgba(20, 45, 75, .06);
+    overflow-wrap: anywhere;
+}
+
+.sms-chat-member .sms-chat-bubble {
+    background: #ffffff;
+    color: #26384b;
+    border: 1px solid #e5eaf0;
+    border-bottom-left-radius: 4px;
+}
+
+.sms-chat-admin .sms-chat-bubble {
+    background: #dceeff;
+    color: #173b5d;
+    border: 1px solid #c8e2f8;
+    border-bottom-right-radius: 4px;
+}
+
+.sms-chat-sender {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #164c7a;
+}
+
+.sms-chat-time {
+    font-size: 10px;
+    color: #8493a3;
+    margin-bottom: 9px;
+}
+
+.sms-chat-text {
+    font-size: 13px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+}
+
+#replySection {
+    flex: 0 0 auto;
+    padding: 14px 16px 17px;
+    background: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 -4px 12px rgba(20, 45, 75, .04);
+}
+
+#replySection h4 {
+    font-size: 13px !important;
+    font-weight: 700;
+    margin: 0 0 9px !important;
+}
+
+#replyText {
+    width: 100%;
+    min-height: 75px;
+    max-height: 110px;
+    resize: vertical;
+    border: 1px solid #dce4ed;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    outline: none;
+    background: #f9fbfd;
+}
+
+#replyText:focus {
+    border-color: #2877b8;
+    box-shadow: 0 0 0 3px rgba(40, 119, 184, .10);
+}
+
+#replySection .sms-form-actions {
+    margin-top: 9px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#replySection .sms-btn {
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .sms-modal {
+        width: calc(100% - 16px) !important;
+        height: 94vh !important;
+        max-height: 94vh !important;
+        border-radius: 13px !important;
+    }
+
+    .sms-modal-body {
+        padding: 12px 10px 0 !important;
+    }
+
+    .sms-detail-message {
+        padding: 12px 9px !important;
+    }
+
+    .sms-chat-bubble {
+        max-width: 90%;
+        min-width: 0;
+    }
+
+    .sms-modal-header {
+        padding: 16px !important;
+    }
+
+    #replySection {
+        padding: 11px;
+    }
+}
+
+/* ===== END PROFESSIONAL SMS MODAL ===== */
+</style>
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="logo-section">
+        <img src="logo.png" alt="KKKT Kameti Logo" class="logo-image">
+        <span class="logo-text">KKKT KAMETI</span>
+    </div>
+
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" placeholder="Type here">
+            <button class="search-btn">search</button>
+        </div>
+    </div>
+
+    <div class="user-section">
+        <div class="header-icons">
+            <i class="fa-regular fa-bell"></i>
+            <i class="fa-regular fa-circle-question"></i>
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+        <div class="user-profile">
+            <span id="loggedInUsername">User</span>
+            <div class="avatar" id="loggedInAvatar">U</div>
+        </div>
+
+        <div class="menu-icon">
+            <i class="fa-sliders-h fa-solid"></i>
+        </div>
+    </div>
+</header>
+
+<div class="main-container">
+
+    <aside class="sidebar">
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>NYUMBANI</span>
+            </a>
+
+            <a href="registration.html" class="nav-item">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>USAJILI</span>
+            </a>
+
+            <a href="ingiza_sadaka.html" class="nav-item">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <span>SADAKA</span>
+            </a>
+
+            <a href="jumuia_vikundi.html" class="nav-item">
+                <i class="fa-solid fa-people-group"></i>
+                <span>VITENGO</span>
+            </a>
+
+            <a href="washarika_list.html" class="nav-item">
+                <i class="fa-solid fa-address-card"></i>
+                <span>WASHARIKA</span>
+            </a>
+
+            <a href="ndoa.html" class="nav-item">
+                <i class="fa-solid fa-heart"></i>
+                <span>NDOA</span>
+            </a>
+
+            <a href="ubatizo.html" class="nav-item">
+                <i class="fa-solid fa-droplet"></i>
+                <span>UBATIZO</span>
+            </a>
+
+            <a href="kipaimara.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>KIPAIMARA</span>
+            </a>
+
+            <a href="sms.html" class="nav-item active">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>SMS</span>
+            </a>
+
+            <a href="matumizi.html" class="nav-item">
+                <i class="fa-solid fa-receipt"></i>
+                <span>MATUMIZI</span>
+            </a>
+
+            <a href="watumiaji.html" class="nav-item">
+                <i class="fa-solid fa-users-gear"></i>
+                <span>WATUMIAJI</span>
+            </a>
+            <a href="check.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>SYSTEM HEALTH</span>
+</a>
+<a href="matangazo.html" class="nav-item">
+    <i class="fa-solid fa-users-gear"></i>
+    <span>MATANGAZO</span>
+</a>
+                <!-- TRASH NAVIGATION -->
+                <a href="trash.html" class="nav-item" data-nav="trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>TRASH</span>
+                </a>
+                <a href="backup.html" class="nav-item" data-nav="backup">
+                    <i class="fa-solid fa-database"></i>
+                    <span>BACKUP</span>
+                </a>
+        </nav>
+
+        <div class="logout-container">
+            <a href="#" class="logout-link">logout</a>
+        </div>
+    </aside>
+
+    <main class="content-area">
+
+        <div class="sms-page">
+
+            <div class="sms-heading">
+                <div>
+                    <h2><i class="fa-solid fa-comments"></i> SMS ZA WASHARIKA</h2>
+                    <p>Simamia ujumbe, tuma taarifa na jibu SMS za waumini.</p>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="sms-stats">
+
+                <div class="sms-stat-card">
+                    <div class="sms-stat-icon">
+                        <i class="fa-solid fa-inbox"></i>
+                    </div>
+                    <div>
+                        <small>SMS Zilizopokelewa</small>
+                        <strong id="receivedCount">0</strong>
+                    </div>
+                </div>
+
+                <div class="sms-stat-card">
+                    <div class="sms-stat-icon">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <small>Unread SMS</small>
+                        <strong id="unreadMessageCount">0</strong>
+                    </div>
+                </div>
+
+                <div class="sms-stat-card">
+                    <div class="sms-stat-icon">
+                        <i class="fa-solid fa-reply"></i>
+                    </div>
+                    <div>
+                        <small>Majibu Yangu</small>
+                        <strong id="repliedCount">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SMS PANEL -->
+            <div class="sms-panel">
+
+                <div class="sms-tabs">
+    <button class="sms-tab active" onclick="switchTab('unread', this)">
+        <i class="fa-solid fa-envelope"></i> Unread SMS
+        <span id="unreadBadge">0</span>
+    </button>
+
+    <button class="sms-tab" onclick="switchTab('inbox', this)">
+        <i class="fa-solid fa-inbox"></i> Inbox
+        <span id="inboxBadge">0</span>
+    </button>
+
+    <button class="sms-tab" onclick="switchTab('sent', this)">
+        <i class="fa-solid fa-paper-plane"></i> Sent SMS
+        <span id="sentBadge">0</span>
+    </button>
+
+    <button class="sms-tab" onclick="showCompose(this)">
+        <i class="fa-solid fa-pen-to-square"></i> Tuma SMS
+    </button>
+</div>
+
+                <!-- INBOX / SENT TOOLBAR -->
+                <div class="sms-toolbar" id="smsToolbar">
+
+                    <div class="sms-search">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="smsSearch"
+                               placeholder="Tafuta jina, namba au ujumbe..."
+                               oninput="renderMessages()">
+                    </div>
+
+                    <select class="sms-filter" id="smsFilter" onchange="renderMessages()">
+                        <option value="all">SMS zote</option>
+                        <option value="unread">Hazijasomwa</option>
+                        <option value="read">Zilizosomwa</option>
+                    </select>
+
+                </div>
+
+                <div class="sms-message-list" id="smsMessageList"></div>
+
+                <!-- COMPOSE FORM -->
+                <div class="sms-compose-area" id="smsCompose">
+
+                    <h3><i class="fa-solid fa-envelope"></i> Andaa Ujumbe Mpya</h3>
+
+                    <form id="smsForm">
+
+                        <div class="sms-form-grid">
+
+                            <div class="sms-form-group">
+                                <label>Aina ya wapokeaji</label>
+                                <select class="sms-form-control" id="recipientType"
+                                        onchange="changeRecipientType()">
+                                    <option value="single">Msharika mmoja</option>
+                                    <option value="all">Washarika wote</option>
+                                    <option value="group">Kundi / Kitengo</option>
+                                </select>
+                            </div>
+
+                            <div class="sms-form-group" id="singleRecipient">
+    <label>Chagua muumini</label>
+    <input type="text" class="sms-form-control" id="recipientMemberSearch"
+           placeholder="Tafuta muumini..." autocomplete="off">
+    <input type="hidden" id="recipientMember">
+    <div id="recipientMemberResults" class="sms-member-results" style="display:none;"></div>
+    <small id="recipientMemberPhone"></small>
+</div>
+
+                            <div class="sms-form-group" id="groupRecipient" style="display:none">
+    <label>Chagua kundi</label>
+    <select class="sms-form-control" id="recipientGroupCategory">
+        <option value="">Chagua aina ya kundi</option>
+        <option value="Jumuia">Jumuia</option>
+        <option value="Idara">Idara</option>
+        <option value="Kikundi">Vikundi</option>
+    </select>
+    <select class="sms-form-control" id="recipientGroup" style="margin-top:8px">
+        <option value="">Chagua kundi</option>
+    </select>
+</div>
+<div class="sms-form-group full">
+    <label>Andika ujumbe wako</label>
+    <textarea class="sms-form-control"
+              id="smsBody"
+              maxlength="1000"
+              placeholder="Andika ujumbe hapa..."
+              oninput="updateCounter()"
+              required></textarea>
+
+    <div class="sms-counter">
+        <span id="smsCharacters">0</span>/1000
+        characters
+    </div>
+</div>
+
+
+                        </div>
+
+                        <div class="sms-form-actions">
+                            <button type="button" class="sms-btn sms-btn-light"
+                                    onclick="switchTab('inbox', document.querySelector('.sms-tab'))">
+                                Ghairi
+                            </button>
+
+                            <button type="submit" class="sms-btn sms-btn-primary">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Tuma Ujumbe
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<!-- MESSAGE DETAIL MODAL -->
+<div class="sms-modal-overlay" id="smsModal">
+    <div class="sms-modal">
+
+        <div class="sms-modal-header">
+            <h3><i class="fa-solid fa-message"></i> Maelezo ya SMS</h3>
+            <button class="sms-close" onclick="closeSmsModal()">&times;</button>
+        </div>
+
+        <div class="sms-modal-body">
+
+            <div class="sms-detail-meta">
+                <span id="detailSender"></span>
+                <span id="detailDate"></span>
+            </div>
+
+            <div class="sms-detail-message" id="detailMessage"></div>
+
+            <div id="replySection">
+                <h4>Jibu Ujumbe</h4>
+
+                <textarea class="sms-form-control" id="replyText"
+                          placeholder="Andika jibu lako hapa..."
+                          maxlength="1000"></textarea>
+
+                <div class="sms-form-actions">
+                    <button class="sms-btn sms-btn-primary"
+                            onclick="sendReply()">
+                        <i class="fa-solid fa-reply"></i>
+                        Tuma Jibu
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="sms-toast" id="smsToast"></div>
+
+<script src="script.js"></script>
+
+<script>
+function smsAuthHeaders(json = false) {
+    const token = sessionStorage.getItem("adminToken");
+
+    if (!token) {
+        window.location.href = "login.html";
+        throw new Error("Tafadhali ingia kwanza kwenye mfumo.");
+    }
+
+    const headers = {
+        "Authorization": `Bearer ${token}`
+    };
+
+    if (json) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+let currentTab = "unread";
+let selectedConversationId = null;
+let selectedConversation = null;
+let smsConversations = [];
+let viewedConversationIds = new Set();
+
+let smsMembers = [];
+
+async function loadSmsMembers() {
+    const searchInput = document.getElementById("recipientMemberSearch");
+
+    try {
+        searchInput.placeholder = "Inapakia washirika...";
+
+        const response = await fetch("https://kms-api-f5rm.onrender.com/api/members", {
+            headers: smsAuthHeaders()
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kupata washirika.");
+        }
+
+        smsMembers = result.members || [];
+        searchInput.placeholder = "Tafuta muumini...";
+
+    } catch (error) {
+        console.error("Load SMS members error:", error);
+        searchInput.placeholder = "Imeshindikana kupata washirika";
+        showToast(error.message);
+    }
+}
+
+function searchSmsMembers() {
+    const input = document.getElementById("recipientMemberSearch");
+    const hiddenInput = document.getElementById("recipientMember");
+    const results = document.getElementById("recipientMemberResults");
+    const phone = document.getElementById("recipientMemberPhone");
+
+    const query = input.value.trim().toLowerCase();
+
+    hiddenInput.value = "";
+    phone.textContent = "";
+    results.innerHTML = "";
+
+    if (!query) {
+        results.style.display = "none";
+        return;
+    }
+
+    const matches = smsMembers.filter(member => {
+        const name = [
+            member.firstName,
+            member.middleName,
+            member.lastName
+        ].filter(Boolean).join(" ");
+
+        const mobile = member.phone || member.mobile || "";
+
+        return name.toLowerCase().includes(query) ||
+            String(mobile).toLowerCase().includes(query);
+    }).slice(0, 10);
+
+    if (!matches.length) {
+        results.textContent = "Hakuna muumini aliyepatikana.";
+        results.style.display = "block";
+        return;
+    }
+
+    matches.forEach(member => {
+        const name = [
+            member.firstName,
+            member.middleName,
+            member.lastName
+        ].filter(Boolean).join(" ") || "Muumini";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "sms-member-result";
+        button.textContent = name;
+
+        button.addEventListener("mousedown", function(e) {
+            e.preventDefault();
+        });
+
+        button.addEventListener("click", function() {
+            input.value = name;
+            hiddenInput.value = member._id;
+            phone.textContent = member.phone || member.mobile || "";
+            results.style.display = "none";
+        });
+
+        results.appendChild(button);
+    });
+
+    results.style.display = "block";
+}
+
+document.getElementById("recipientMemberSearch")
+    .addEventListener("input", searchSmsMembers);
+
+document.addEventListener("click", function(e) {
+    const container = document.getElementById("singleRecipient");
+    const results = document.getElementById("recipientMemberResults");
+
+    if (container && !container.contains(e.target)) {
+        results.style.display = "none";
+    }
+});
+async function loadSmsConversations() {
+    const list = document.getElementById("smsMessageList");
+
+    try {
+        list.innerHTML = `
+            <div class="sms-empty">
+                <p>Inapakia mazungumzo...</p>
+            </div>`;
+
+        const response = await fetch(
+    "https://kms-api-f5rm.onrender.com/api/sms/conversations",
+    {
+        headers: smsAuthHeaders()
+    }
+);
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kupata ujumbe.");
+        }
+
+        smsConversations = result.conversations || [];
+
+        updateStats();
+        renderMessages();
+
+    } catch (error) {
+        console.error("SMS conversations error:", error);
+
+        list.innerHTML = `
+            <div class="sms-empty">
+                <p>${escapeHtml(error.message)}</p>
+            </div>`;
+    }
+}
+
+function getLastMessage(conversation) {
+    const messages = conversation.messages || [];
+    return messages.length ? messages[messages.length - 1] : null;
+}
+
+function hasMemberMessages(conversation) {
+    return (conversation.messages || []).some(
+        message => message.senderRole === "member"
+    );
+}
+
+function hasAdminMessages(conversation) {
+    return (conversation.messages || []).some(
+        message => message.senderRole === "admin"
+    );
+}
+
+function isConversationUnread(conversation) {
+    const messages = conversation.messages || [];
+
+    const lastReadAt = conversation.staffLastReadAt
+        ? new Date(conversation.staffLastReadAt).getTime()
+        : 0;
+
+    return messages.some(message =>
+        message.senderRole === "member" &&
+        new Date(message.sentAt).getTime() > lastReadAt
+    ) && !viewedConversationIds.has(String(conversation._id));
+}
+
+function updateStats() {
+    const received = smsConversations.reduce((total, conversation) => {
+        return total + (conversation.messages || []).filter(
+            message => message.senderRole === "member"
+        ).length;
+    }, 0);
+
+    const unread = smsConversations.reduce((total, conversation) => {
+        if (viewedConversationIds.has(String(conversation._id))) return total;
+
+        const messages = conversation.messages || [];
+        const lastReadAt = conversation.staffLastReadAt
+            ? new Date(conversation.staffLastReadAt).getTime()
+            : 0;
+
+        return total + messages.filter(message =>
+            message.senderRole === "member" &&
+            new Date(message.sentAt).getTime() > lastReadAt
+        ).length;
+    }, 0);
+
+    const sent = smsConversations.filter(hasAdminMessages);
+
+    document.getElementById("receivedCount").textContent = received;
+    document.getElementById("unreadMessageCount").textContent = unread;
+    document.getElementById("sentBadge").textContent = sent.length;
+    document.getElementById("unreadBadge").textContent = unread;
+    document.getElementById("inboxBadge").textContent = smsConversations.length;
+
+    document.getElementById("repliedCount").textContent =
+        smsConversations.filter(conversation => {
+            const messages = conversation.messages || [];
+            return messages.some(m => m.senderRole === "member") &&
+                   messages.some(m => m.senderRole === "admin");
+        }).length;
+}
+
+function switchTab(tab, button) {
+    currentTab = tab;
+
+    document.getElementById("smsCompose").classList.remove("show");
+    document.getElementById("smsToolbar").style.display = "flex";
+    document.getElementById("smsMessageList").style.display = "block";
+
+    document.querySelectorAll(".sms-tab").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    if (tab === "inbox" || tab === "unread" || tab === "sent") {
+    renderMessages();
+}
+}
+
+function showCompose(button) {
+    currentTab = "compose";
+
+    document.getElementById("smsToolbar").style.display = "none";
+    document.getElementById("smsMessageList").style.display = "none";
+    document.getElementById("smsCompose").classList.add("show");
+
+    document.querySelectorAll(".sms-tab").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button && button.classList.contains("sms-tab")) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".sms-tab")[3].classList.add("active");
+    }
+}
+
+function renderMessages() {
+    const list = document.getElementById("smsMessageList");
+    const search = document.getElementById("smsSearch").value.toLowerCase();
+    const filter = document.getElementById("smsFilter").value;
+
+    let conversations = smsConversations.filter(conversation => {
+        if (currentTab === "unread") return isConversationUnread(conversation);
+        if (currentTab === "inbox") return true;
+        if (currentTab === "sent") return hasAdminMessages(conversation);
+        return false;
+    });
+
+    if (filter === "unread" && currentTab === "inbox") {
+        conversations = conversations.filter(isConversationUnread);
+    }
+
+    if (filter === "read" && currentTab === "inbox") {
+        conversations = conversations.filter(c => !isConversationUnread(c));
+    }
+
+    conversations = conversations.filter(conversation => {
+        const last = getLastMessage(conversation);
+        const name = conversation.memberName || "";
+        const phone = conversation.phone || "";
+        const message = last?.body || "";
+
+        return (
+            name.toLowerCase().includes(search) ||
+            phone.toLowerCase().includes(search) ||
+            message.toLowerCase().includes(search)
+        );
+    });
+
+    conversations.sort(
+        (a, b) => new Date(b.lastMessageAt) - new Date(a.lastMessageAt)
+    );
+
+    if (!conversations.length) {
+        list.innerHTML = `
+            <div class="sms-empty">
+                <i class="fa-regular fa-envelope-open"></i>
+                <p>Hakuna ujumbe uliopatikana.</p>
+            </div>`;
+        updateStats();
+        return;
+    }
+
+    list.innerHTML = conversations.map(conversation => {
+        const last = getLastMessage(conversation);
+        const unread = isConversationUnread(conversation);
+
+        return `
+            <div class="sms-message ${unread && currentTab === "inbox" ? "unread" : ""}"
+                 onclick="openMessage('${conversation._id}')">
+
+                <div class="sms-avatar">
+                    ${escapeHtml((conversation.memberName || "W").charAt(0).toUpperCase())}
+                </div>
+
+                <div class="sms-message-info">
+                    <div class="sms-message-top">
+                        <strong>${escapeHtml(conversation.memberName || "Muumini")}</strong>
+                        <small>${formatDate(conversation.lastMessageAt)}</small>
+                    </div>
+
+                    <p>${escapeHtml(last?.body || "Hakuna ujumbe.")}</p>
+                </div>
+
+                ${unread && currentTab === "inbox"
+                    ? '<div class="sms-unread-dot"></div>' : ''}
+            </div>`;
+    }).join("");
+
+    updateStats();
+}
+
+async function openMessage(id) {
+    try {
+        selectedConversationId = String(id);
+
+        const response = await fetch(
+    `https://kms-api-f5rm.onrender.com/api/sms/conversations/${id}`,
+    {
+        headers: smsAuthHeaders()
+    }
+);
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kufungua mazungumzo.");
+        }
+
+        selectedConversation = result.conversation;
+
+        viewedConversationIds.add(String(id));
+
+        const conversation = selectedConversation;
+        const messages = conversation.messages || [];
+
+        document.getElementById("detailSender").textContent =
+            `${conversation.memberName} â€¢ ${conversation.phone || "Hakuna simu"}`;
+
+        document.getElementById("detailDate").textContent =
+            formatDate(conversation.lastMessageAt);
+
+        document.getElementById("detailMessage").innerHTML =
+            messages.map(message => `
+                <div class="sms-chat-row ${message.senderRole === "admin" ? "sms-chat-admin" : "sms-chat-member"}">
+                    <div class="sms-chat-bubble">
+                        <div class="sms-chat-sender">
+                            ${escapeHtml(message.senderName || (message.senderRole === "admin" ? "Kanisa" : conversation.memberName))}
+                        </div>
+                        <div class="sms-chat-time">
+                            ${formatDate(message.sentAt)}
+                        </div>
+                        <div class="sms-chat-text">${escapeHtml(message.body)}</div>
+                    </div>
+                </div>
+            `).join("");
+
+        document.getElementById("replySection").style.display =
+            conversation.status === "active" ? "block" : "none";
+
+        document.getElementById("replyText").value = "";
+
+        document.getElementById("smsModal").classList.add("show");
+
+        updateStats();
+        renderMessages();
+
+    } catch (error) {
+        console.error(error);
+        showToast(error.message);
+    }
+}
+
+function closeSmsModal() {
+    document.getElementById("smsModal").classList.remove("show");
+}
+
+async function sendReply() {
+    const reply = document.getElementById("replyText").value.trim();
+
+    if (!reply) {
+        showToast("Tafadhali andika ujumbe kwanza.");
+        return;
+    }
+
+    if (!selectedConversationId) {
+        showToast("Mazungumzo hayajachaguliwa.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+    `https://kms-api-f5rm.onrender.com/api/sms/conversations/${selectedConversationId}/reply`,
+    {
+        method: "POST",
+        headers: smsAuthHeaders(true),
+        body: JSON.stringify({ message: reply })
+    }
+);
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kutuma jibu.");
+        }
+
+        document.getElementById("replyText").value = "";
+
+        showToast("Jibu limehifadhiwa kwenye mazungumzo.");
+
+        await loadSmsConversations();
+        await openMessage(selectedConversationId);
+
+    } catch (error) {
+        console.error("SMS reply error:", error);
+        showToast(error.message);
+    }
+}
+
+
+    let smsDatabaseGroups = [];
+
+    async function loadSmsGroups() {
+        const categorySelect = document.getElementById("recipientGroupCategory");
+        const groupSelect = document.getElementById("recipientGroup");
+
+        if (!categorySelect || !groupSelect) return;
+
+        try {
+            const response = await fetch("https://kms-api-f5rm.onrender.com/api/groups", {
+                headers: smsAuthHeaders()
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Imeshindikana kupakia makundi.");
+            }
+
+            smsDatabaseGroups = result.groups || [];
+
+            categorySelect.value = "";
+            groupSelect.innerHTML = '<option value="">Chagua kundi</option>';
+
+        } catch (error) {
+            console.error("SMS groups loading error:", error);
+            groupSelect.innerHTML = '<option value="">Imeshindikana kupakia makundi</option>';
+        }
+    }
+
+    function filterSmsGroups() {
+        const category = document.getElementById("recipientGroupCategory").value;
+        const groupSelect = document.getElementById("recipientGroup");
+
+        groupSelect.innerHTML = '<option value="">Chagua kundi</option>';
+
+        const filteredGroups = smsDatabaseGroups.filter(group =>
+            group.groupCategory === category &&
+            String(group.status || "Active").toLowerCase() === "active"
+        );
+
+        filteredGroups.forEach(group => {
+            const option = document.createElement("option");
+            option.value = group._id;
+            option.textContent = group.name;
+            groupSelect.appendChild(option);
+        });
+
+        if (category && filteredGroups.length === 0) {
+            groupSelect.innerHTML = '<option value="">Hakuna kundi lililopatikana</option>';
+        }
+    }
+
+    document.getElementById("recipientGroupCategory")
+        ?.addEventListener("change", filterSmsGroups);
+    function changeRecipientType() {
+        const type = document.getElementById("recipientType").value;
+
+        document.getElementById("singleRecipient").style.display =
+            type === "single" ? "flex" : "none";
+
+        document.getElementById("groupRecipient").style.display =
+            type === "group" ? "flex" : "none";
+    }
+
+    function updateCounter() {
+        const length = document.getElementById("smsBody").value.length;
+        document.getElementById("smsCharacters").textContent = length;
+    }
+
+document.getElementById("smsForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const type = document.getElementById("recipientType").value;
+    const memberId = document.getElementById("recipientMember").value;
+    const groupId = document.getElementById("recipientGroup").value;
+    const message = document.getElementById("smsBody").value.trim();
+
+    if (type === "single" && !memberId) {
+        showToast("Tafadhali chagua muumini.");
+        return;
+    }
+
+    if (type === "group" && !groupId) {
+        showToast("Tafadhali chagua kundi.");
+        return;
+    }
+
+    if (type === "all") {
+        showToast("Tafadhali chagua muumini mmoja au kundi.");
+        return;
+    }
+
+    if (!message) {
+        showToast("Andika ujumbe kwanza.");
+        return;
+    }
+
+    const submitButton = this.querySelector('button[type="submit"]');
+
+    try {
+        submitButton.disabled = true;
+        submitButton.textContent = "Inatuma...";
+
+        const payload = {
+            subject: "",
+            message
+        };
+
+        if (type === "single") {
+            payload.memberId = memberId;
+        } else {
+            payload.groupId = groupId;
+        }
+
+        const response = await fetch("https://kms-api-f5rm.onrender.com/api/sms/send", {
+            method: "POST",
+            headers: smsAuthHeaders(true),
+            body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kuhifadhi ujumbe.");
+        }
+
+        this.reset();
+        updateCounter();
+        changeRecipientType();
+
+        showToast(result.message || "Ujumbe umehifadhiwa kwenye database.");
+        await loadSmsConversations();
+
+        switchTab("sent", document.querySelectorAll(".sms-tab")[2]);
+
+    } catch (error) {
+        console.error("SMS Error:", error);
+        showToast(error.message);
+    } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Tuma Ujumbe';
+    }
+});
+    function formatDate(date) {
+        return new Date(date).toLocaleString("sw-TZ", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function escapeHtml(value) {
+        return String(value || "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("smsToast");
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3500);
+    }
+
+    document.getElementById("smsModal").addEventListener("click", function(e) {
+        if (e.target === this) closeSmsModal();
+    });
+loadSmsMembers();
+loadSmsGroups();
+    loadSmsConversations();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
