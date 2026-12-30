@@ -53,6 +53,7 @@
         }
 
          </style>
+         
 </head>
 <body>
 
@@ -91,7 +92,7 @@
         <aside class="sidebar">
 
 <nav class="nav-links">
-    <a href="index.html" class="nav-item active" data-nav="dashboard">
+    <a href="index.html" class="nav-item" data-nav="dashboard">
         <i class="fa-solid fa-house"></i>
         <span>NYUMBANI</span>
     </a>
@@ -139,6 +140,10 @@
     <a href="matumizi.html" class="nav-item" data-nav="matumizi">
         <i class="fa-solid fa-receipt"></i>
         <span>MATUMIZI</span>
+    </a>
+    <a href="report.html" class="nav-item active" data-nav="dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>REPORT</span>
     </a>
 
     <a href="watumiaji.html" class="nav-item" data-admin-only="true">
@@ -813,144 +818,6 @@
 
 </div>
 
-<script>
-/* ===================================
-   KKKT REPORT CENTER JAVASCRIPT
-=================================== */
-
-const reportConfigurations = {
-
-    washarika: {
-        title: "Ripoti za Washarika",
-        description: "Taarifa za usajili wa washirika wa kanisa.",
-        columns: ["#", "JINA LA MSHARIKA", "JINSIA", "SIMU", "JUMUIA"]
-    },
-
-    sadaka: {
-        title: "Ripoti za Sadaka",
-        description: "Muhtasari wa sadaka zilizokusanywa.",
-        columns: ["#", "AINA YA SADAKA", "KIASI (TZS)", "TAREHE", "ALIYEPOKEA"]
-    },
-
-    matumizi: {
-        title: "Ripoti za Matumizi",
-        description: "Taarifa za matumizi ya fedha za kanisa.",
-        columns: ["#", "AINA YA MATUMIZI", "KIASI (TZS)", "TAREHE", "MAELEZO"]
-    },
-
-    ndoa: {
-        title: "Ripoti za Ndoa",
-        description: "Kumbukumbu za ndoa za washirika.",
-        columns: ["#", "JINA LA MWANAUME", "JINA LA MWANAMKE", "TAREHE", "HALI"]
-    },
-
-    ubatizo: {
-        title: "Ripoti za Ubatizo",
-        description: "Kumbukumbu za washirika waliobatizwa.",
-        columns: ["#", "JINA", "JINSIA", "TAREHE", "MAELEZO"]
-    },
-
-    kipaimara: {
-        title: "Ripoti za Kipaimara",
-        description: "Taarifa za waliopokea kipaimara.",
-        columns: ["#", "JINA", "JUMUIA", "TAREHE", "HALI"]
-    },
-
-    vikundi: {
-        title: "Ripoti za Jumuia na Vikundi",
-        description: "Taarifa za vikundi na wanachama.",
-        columns: ["#", "JINA LA KIKUNDI", "IDADI YA WANACHAMA", "JUMUIA", "HALI"]
-    },
-
-    sms: {
-        title: "Ripoti za SMS",
-        description: "Taarifa za ujumbe uliotumwa.",
-        columns: ["#", "UJUMBE", "IDADI", "TAREHE", "HALI"]
-    },
-
-    watumiaji: {
-        title: "Ripoti za Watumiaji",
-        description: "Taarifa za watumiaji wa mfumo.",
-        columns: ["#", "JINA", "USERNAME", "NAFASI", "HALI"]
-    }
-
-};
-
-function selectReport(type) {
-
-    const config = reportConfigurations[type];
-
-    if (!config) return;
-
-    document.getElementById("reportType").value = type;
-
-    document.getElementById("selectedReportTitle").innerHTML =
-        '<i class="fa-solid fa-file-lines"></i> ' + config.title;
-
-    document.getElementById("selectedReportDescription").textContent =
-        config.description;
-
-    document.getElementById("reportTableHead").innerHTML =
-        "<tr>" +
-        config.columns.map(col => `<th>${col}</th>`).join("") +
-        "</tr>";
-
-    document.getElementById("reportTableBody").innerHTML = `
-        <tr>
-            <td colspan="${config.columns.length}" class="report-empty">
-                <i class="fa-solid fa-database"></i>
-                Bofya Angalia Ripoti ili kupata taarifa.
-            </td>
-        </tr>
-    `;
-
-    document.getElementById("reportWorkspace")?.scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-function generateReport() {
-
-    const type = document.getElementById("reportType").value;
-
-    selectReport(type);
-
-    /*
-      HAPA TUTAUNGANISHA API ZAKO ZA BACKEND.
-      Kila aina ya ripoti itachukua taarifa zake
-      kutoka kwenye database ya mfumo.
-    */
-
-    console.log("Generating report:", {
-        type,
-        startDate: document.getElementById("reportStartDate").value,
-        endDate: document.getElementById("reportEndDate").value,
-        search: document.getElementById("reportSearch").value
-    });
-
-}
-
-function resetReportFilters() {
-
-    document.getElementById("reportStartDate").value = "";
-    document.getElementById("reportEndDate").value = "";
-    document.getElementById("reportSearch").value = "";
-
-    selectReport(document.getElementById("reportType").value);
-}
-
-/* DATE */
-document.getElementById("reportToday").textContent =
-    new Date().toLocaleDateString("sw-TZ", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-
-/* DEFAULT REPORT */
-selectReport("washarika");
-
-</script>
 
 </main>
 
@@ -972,6 +839,214 @@ document.addEventListener("DOMContentLoaded", function () {
         username.trim().charAt(0).toUpperCase() || "U";
 });
 </script>
-<script></script>
+<script>
+    (function () {
+    const API = "https://kms-api-f5rm.onrender.com/api";
+    const $ = id => document.getElementById(id);
+
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const day = v => {
+        const d = new Date(v);
+        return v && !isNaN(d) ? d.toLocaleDateString("en-CA") : "";
+    };
+    const show = v => day(v) ? day(v).split("-").reverse().join("/") : "-";
+    const money = v => Number(v || 0).toLocaleString("en-US");
+    const nameOf = m => m && typeof m === "object"
+        ? [m.firstName, m.middleName, m.lastName].filter(Boolean).join(" ") : "";
+    // Jina kutoka kwenye rekodi yenyewe au msharika aliyeunganishwa
+    const person = r => r.fullName || r.name || r.memberName ||
+        nameOf(r.memberId) || nameOf(r.member) || nameOf(r);
+
+    async function get(path, key) {
+        const res = await fetch(`${API}/${path}`);
+        const body = await res.json();
+        if (!res.ok || body.success === false) {
+            throw new Error(body.message || "Imeshindikana kupakua.");
+        }
+        const list = Array.isArray(body) ? body : body[key] || Object.values(body).find(Array.isArray);
+        if (!list) throw new Error("Server haikurudisha orodha.");
+        return list;
+    }
+
+    const REPORTS = {
+        washarika: {
+            title: "Ripoti za Washarika", path: "members", key: "members",
+            date: r => r.createdAt,
+            columns: ["JINA LA MSHARIKA", "JINSIA", "SIMU", "JUMUIA"],
+            row: r => [nameOf(r), r.gender, r.phone, r.jumuia || r.jumuiaName]
+        },
+        sadaka: {
+            title: "Ripoti za Sadaka", path: "offerings", key: "offerings",
+            date: r => r.date || r.createdAt, total: r => r.amount,
+            columns: ["AINA YA SADAKA", "KIASI (TZS)", "TAREHE", "ALIYEPOKEA"],
+            row: r => [r.type || r.offeringType || r.category, money(r.amount),
+                show(r.date || r.createdAt), r.receivedBy || r.recipient]
+        },
+        matumizi: {
+            title: "Ripoti za Matumizi", path: "expenses", key: "expenses",
+            date: r => r.date || r.createdAt, total: r => r.amount,
+            columns: ["AINA YA MATUMIZI", "KIASI (TZS)", "TAREHE", "MAELEZO"],
+            row: r => [r.type || r.source, money(r.amount), show(r.date || r.createdAt), r.notes]
+        },
+        ndoa: {
+            title: "Ripoti za Ndoa", path: "marriages", key: "marriages",
+            date: r => r.marriageDate || r.date || r.createdAt,
+            columns: ["JINA LA MWANAUME", "JINA LA MWANAMKE", "TAREHE", "HALI"],
+            row: r => [r.husbandName || r.groomName || nameOf(r.husbandId),
+                r.wifeName || r.brideName || nameOf(r.wifeId),
+                show(r.marriageDate || r.date), r.status]
+        },
+        ubatizo: {
+            title: "Ripoti za Ubatizo", path: "baptisms", key: "baptisms",
+            date: r => r.baptismDate || r.date || r.createdAt,
+            columns: ["JINA", "JINSIA", "TAREHE", "MAELEZO"],
+            row: r => [person(r), r.gender, show(r.baptismDate || r.date), r.notes]
+        },
+        kipaimara: {
+            title: "Ripoti za Kipaimara", path: "confirmations", key: "confirmations",
+            date: r => r.confirmationDate || r.date || r.createdAt,
+            columns: ["JINA", "JUMUIA", "TAREHE", "HALI"],
+            row: r => [person(r), r.jumuia, show(r.confirmationDate || r.date), r.status]
+        },
+        vikundi: {
+            title: "Ripoti za Jumuia na Vikundi", path: "groups", key: "groups",
+            columns: ["JINA", "IDADI YA WANACHAMA", "AINA", "HALI"],
+            row: r => [r.name || r.groupName, r.count, r.groupCategory, r.status]
+        },
+        sms: {
+            title: "Ripoti za SMS", path: "sms/conversations", key: "conversations",
+            date: r => r.updatedAt || r.createdAt,
+            columns: ["UJUMBE", "IDADI", "TAREHE", "HALI"],
+            row: r => [r.lastMessage?.text || r.lastMessage, r.messages?.length,
+                show(r.updatedAt || r.createdAt), r.status]
+        },
+        watumiaji: {
+            title: "Ripoti za Watumiaji", path: "users", key: "users",
+            columns: ["JINA", "USERNAME", "NAFASI", "HALI"],
+            row: r => [nameOf(r.memberId), r.username, r.role, r.status]
+        }
+    };
+
+    let latest = 0;
+
+    function message(text, columns) {
+        $("reportTableBody").innerHTML =
+            `<tr><td colspan="${columns}" class="report-empty">${esc(text)}</td></tr>`;
+    }
+
+    window.selectReport = function (type) {
+        const config = REPORTS[type];
+        if (!config) return;
+        latest++;
+        $("reportType").value = type;
+        $("selectedReportTitle").textContent = config.title;
+        $("selectedReportDescription").textContent = "Bofya Angalia Ripoti.";
+        $("reportTableHead").innerHTML =
+            "<tr>" + ["#", ...config.columns].map(c => `<th>${c}</th>`).join("") + "</tr>";
+        message("Bofya Angalia Ripoti ili kupata taarifa.", config.columns.length + 1);
+    };
+
+    window.generateReport = async function () {
+        const type = $("reportType").value;
+        const config = REPORTS[type];
+        const from = $("reportStartDate").value;
+        const to = $("reportEndDate").value;
+        const search = $("reportSearch").value.trim().toLowerCase();
+        if (from && to && from > to) {
+            return alert("Tarehe ya kuanzia iko mbele ya tarehe ya mwisho.");
+        }
+
+        window.selectReport(type);
+        const mine = latest;
+        const width = config.columns.length + 1;
+        message("Inapakua… server inaweza kuchelewa kidogo.", width);
+
+        try {
+            let records = await get(config.path, config.key);
+
+            if (type === "vikundi") {
+                const members = await get("members", "members");
+                const field = { Jumuia: "jumuia", Kikundi: "kikundi", Idara: "idara" };
+                records.forEach(g => {
+                    const name = String(g.name || g.groupName || "").toLowerCase();
+                    g.count = members.filter(m =>
+                        String(m[field[g.groupCategory]] || "").toLowerCase() === name).length;
+                });
+            }
+            if (mine !== latest) return;
+
+            // Majina ya safu tu (si data), kwa ajili ya kurekebisha safu tupu
+            if (records[0]) console.log("Safu za", type, Object.keys(records[0]).join(", "));
+
+            if (config.date && (from || to)) {
+                records = records.filter(r => {
+                    const d = day(config.date(r));
+                    return d && (!from || d >= from) && (!to || d <= to);
+                });
+            }
+
+            let rows = records.map(r => ({ record: r, cells: config.row(r).map(v => v || v === 0 ? v : "-") }));
+            if (search) {
+                rows = rows.filter(x => x.cells.join(" ").toLowerCase().includes(search));
+            }
+
+            const period = !config.date ? "Taarifa za sasa"
+                : from || to ? `Kipindi: ${from ? show(from) : "mwanzo"} hadi ${to ? show(to) : "leo"}`
+                : "Kipindi: taarifa zote";
+            let summary = `${period}. Rekodi: ${rows.length}.`;
+            if (config.total) {
+                summary += ` Jumla: ${money(rows.reduce((s, x) => s + Number(config.total(x.record) || 0), 0))} TZS.`;
+            }
+            $("selectedReportDescription").textContent = summary;
+
+            if (!rows.length) return message("Hakuna rekodi zilizopatikana.", width);
+            $("reportTableBody").innerHTML = rows.map((x, i) =>
+                `<tr><td>${i + 1}</td>${x.cells.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+        } catch (error) {
+            if (mine === latest) message(error.message, width);
+        }
+    };
+
+    window.resetReportFilters = function () {
+        $("reportStartDate").value = "";
+        $("reportEndDate").value = "";
+        $("reportSearch").value = "";
+        window.selectReport($("reportType").value);
+    };
+
+    async function loadSummary() {
+        const total = list => list.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const [members, income, expenses] = await Promise.allSettled([
+            get("members", "members"), get("offerings", "offerings"), get("expenses", "expenses")
+        ]);
+        const ok = r => r.status === "fulfilled";
+        if (ok(members)) $("summaryMembers").textContent = money(members.value.length);
+        if (ok(income)) $("summaryIncome").textContent = money(total(income.value));
+        if (ok(expenses)) $("summaryExpenses").textContent = money(total(expenses.value));
+        if (ok(income) && ok(expenses)) {
+            $("summaryBalance").textContent = money(total(income.value) - total(expenses.value));
+        }
+    }
+
+    // Ili jedwali refu lisikatwe wakati wa ku-print
+    const style = document.createElement("style");
+    style.textContent = `@media print {
+        .top-bar, .sidebar { display: none !important; }
+        .main-container, .content-area, .report-center, .report-table-wrap {
+            display: block !important; height: auto !important; overflow: visible !important;
+            margin: 0 !important; padding: 0 !important; }
+        .report-table { min-width: 0; }
+    }`;
+    document.head.appendChild(style);
+
+    $("reportType").addEventListener("change", e => window.selectReport(e.target.value));
+    $("reportToday").textContent = new Date().toLocaleDateString("sw-TZ",
+        { day: "numeric", month: "long", year: "numeric" });
+    window.selectReport("washarika");
+    loadSummary();
+})();
+
+</script>
 </body>
 </html>
