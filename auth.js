@@ -100,7 +100,8 @@ const pagePermissions = {
     'check.html': 'systemHealth',
     'matangazo.html': 'matangazo',
     'matumizi.html': 'matumizi',
-    'trash.html': 'trash',
+'report.html': 'report',
+'trash.html': 'trash',
     'backup.html': 'backup'
 };
 
