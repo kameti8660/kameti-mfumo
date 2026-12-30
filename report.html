@@ -53,7 +53,10 @@
         }
 
          </style>
-         
+                  <script src="auth.js"></script>
+<script>
+if (!sessionStorage.getItem('adminToken')) window.location.replace('login.html');
+</script>
 </head>
 <body>
 
